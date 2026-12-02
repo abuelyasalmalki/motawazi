@@ -2100,17 +2100,19 @@
       </div>
 
       <div class="picker-search-bar">
-        <input type="text" id="pickerSearchInput" class="picker-input" placeholder="🔍 ابحث بالاسم أو المكون (مثال: كبسة، سمك، دجاج، كفتة، بيض، فول)..." autocomplete="off" />
+        <input type="text" id="pickerSearchInput" class="picker-input" placeholder="🔍 ابحث بأي أكلة أو مطعم (مثال: بيتزا، شاورما، منتو، كبسة، كليجا، سبانش لاتيه)..." autocomplete="off" />
       </div>
 
       <div class="picker-filter-pills" id="pickerFilterPills">
         <button type="button" class="filter-pill active" data-filter="all">الكل</button>
-        <button type="button" class="filter-pill" data-filter="شعبي">🇸🇦 شعبي</button>
+        <button type="button" class="filter-pill" data-filter="شعبي|تراثي">🇸🇦 شعبي وتراثي</button>
+        <button type="button" class="filter-pill" data-filter="خارج_البيت|مطاعم">🍽️ مطاعم وخارج البيت</button>
+        <button type="button" class="filter-pill" data-filter="قهوة_سعودية|جمعات|كافيهات">☕ قهوة وجمعات</button>
+        <button type="button" class="filter-pill" data-filter="عالي_البروتين">🥩 عالي البروتين</button>
         <button type="button" class="filter-pill" data-filter="بحري">🐟 بحري</button>
         <button type="button" class="filter-pill" data-filter="إيدام">🍲 إيدامات</button>
-        <button type="button" class="filter-pill" data-filter="مشاوي">🥩 مشاوي</button>
-        <button type="button" class="filter-pill" data-filter="شامي">🫒 شامي</button>
-        <button type="button" class="filter-pill" data-filter="سريع">⚡ سريع وصحي</button>
+        <button type="button" class="filter-pill" data-filter="قليل_الكارب|كيتو">🥑 قليل الكارب</button>
+        <button type="button" class="filter-pill" data-filter="سريع">⚡ سريع</button>
       </div>
 
       <div class="picker-results-meta">
@@ -4165,8 +4167,8 @@
   }
 
   function loadMealsDB() {
-    return fetch("/config/meals.json")
-      .catch(function() { return fetch("/meals.json"); })
+    return fetch("/config/meals.json?v=20261202_v5")
+      .catch(function() { return fetch("/meals.json?v=20261202_v5"); })
       .then(function(res) { return res.json(); })
       .then(function(data) { MEALS_DATA = data.meals; })
       .catch(function(e) { console.warn("[متوازي] تعذر جلب الوجبات:", e); });
@@ -4181,6 +4183,7 @@
       category: meal.category,
       description: meal.description,
       portion: meal.portion,
+      tags: meal.tags || [],
       scaleWeightText: meal.scaleWeightText || "",
       scaleWeights: meal.scaleWeights || [],
       prepTimeMinutes: meal.prepTimeMinutes || 15,
@@ -4287,11 +4290,13 @@
 
       var hasPrep = !!(meal.preparationSteps && meal.preparationSteps.length > 0);
       var prepMin = meal.prepTimeMinutes || 15;
+      var isOutMeal = Array.isArray(meal.tags) && (meal.tags.indexOf("خارج_البيت") !== -1 || meal.tags.indexOf("مطاعم") !== -1 || meal.tags.indexOf("كافيهات") !== -1 || meal.tags.indexOf("بقالة") !== -1);
+      var prepBtnLabel = isOutMeal ? "💡 نصائح الطلب الذكي" : ("👨‍🍳 التحضير (" + prepMin + " د)");
       var stepsHtml = "";
       if (hasPrep) {
         stepsHtml =
           '<div class="prep-accordion" id="prep_' + slotKey + '" style="display:none;">' +
-            '<div class="prep-badge">⏱️ مدة التحضير والطهي: <strong>' + prepMin + ' دقيقة</strong></div>' +
+            '<div class="prep-badge">' + (isOutMeal ? '💡 <strong>كيف تطلبها وتتناولها بذكاء بدون تخريب يومك:</strong>' : ('⏱️ مدة التحضير والطهي: <strong>' + prepMin + ' دقيقة</strong>')) + '</div>' +
             '<ol class="prep-steps-list">' +
               meal.preparationSteps.map(function(s) { return '<li>' + s + '</li>'; }).join('') +
             '</ol>' +
@@ -4326,7 +4331,7 @@
           '<span class="macro-tag">🥑 ' + meal.macros.fat + ' جم دهون</span>' +
         '</div>' +
         '<div class="meal-slot__actions ' + (hasPrep ? '' : 'single-action') + '">' +
-          (hasPrep ? '<button type="button" class="btn-prep" data-slot="' + slotKey + '" data-min="' + prepMin + '"><span>👨‍🍳 التحضير (' + prepMin + ' د)</span></button>' : '') +
+          (hasPrep ? '<button type="button" class="btn-prep" data-slot="' + slotKey + '" data-label="' + prepBtnLabel + '"><span>' + prepBtnLabel + '</span></button>' : '') +
           '<button type="button" class="btn-swap ' + (slotInfo.isLunch ? 'lunch' : '') + '" data-slot="' + slotKey + '">' +
             '<span>🔄 بدّل على ذوقك</span>' +
           '</button>' +
@@ -4358,19 +4363,19 @@
     // تمرين اليوم الرياضي الموازي
     renderWorkout(dayIdx);
 
-    // أزرار طريقة التحضير
+    // أزرار طريقة التحضير أو نصائح الطلب الذكي
     var prepBtns = container.querySelectorAll(".btn-prep");
     prepBtns.forEach(function(b) {
       b.addEventListener("click", function() {
         var sKey = b.getAttribute("data-slot");
-        var pMin = b.getAttribute("data-min") || "15";
+        var defaultLbl = b.getAttribute("data-label") || "👨‍🍳 التحضير";
         var panel = $("prep_" + sKey);
         if (!panel) return;
         var isOpen = (panel.style.display !== "none");
         panel.style.display = isOpen ? "none" : "block";
         b.classList.toggle("active", !isOpen);
         var spanEl = b.querySelector("span");
-        if (spanEl) spanEl.textContent = isOpen ? ("👨‍🍳 التحضير (" + pMin + " د)") : "إخفاء الخطوات ✕";
+        if (spanEl) spanEl.textContent = isOpen ? defaultLbl : "إخفاء التفاصيل ✕";
       });
     });
 
@@ -4479,34 +4484,41 @@
     }
   }
 
-  function renderPickerList() {
-    if (!activePickerSlot || !MEALS_DATA) return;
-    var pool = MEALS_DATA[activePickerSlot] || [];
-    var targetSlotKcal = Math.round(userTargetKcal * SLOT_NAMES[activePickerSlot].ratio);
-    var curMeal = dayPlansCache[currentDayIndex] ? dayPlansCache[currentDayIndex][activePickerSlot] : null;
-
+  function filterMealsForPicker(pool) {
     var normSearch = normalizeArabic(searchQuery.trim().toLowerCase());
-
-    var filtered = pool.filter(function(meal) {
+    return pool.filter(function(meal) {
       if (activeFilterCategory !== "all") {
-        var inCat = (meal.category === activeFilterCategory);
-        var inTags = Array.isArray(meal.tags) && meal.tags.some(function(t) {
-          return t.indexOf(activeFilterCategory) !== -1;
+        var filterParts = activeFilterCategory.split("|");
+        var matchedAny = filterParts.some(function(fp) {
+          var inCat = (meal.category === fp);
+          var inTags = Array.isArray(meal.tags) && meal.tags.some(function(t) {
+            return t.indexOf(fp) !== -1;
+          });
+          var inText = (meal.name + " " + (meal.description || "")).indexOf(fp.replace(/_/g, " ")) !== -1;
+          return inCat || inTags || inText;
         });
-        var inText = (meal.name + " " + (meal.description || "")).indexOf(activeFilterCategory) !== -1;
-        if (!inCat && !inTags && !inText) return false;
+        if (!matchedAny) return false;
       }
 
       if (normSearch) {
         var nName = normalizeArabic(meal.name.toLowerCase());
         var nDesc = normalizeArabic((meal.description || "").toLowerCase());
-        var nTags = normalizeArabic((meal.tags || []).join(" ").toLowerCase());
+        var nTags = normalizeArabic((meal.tags || []).join(" ").replace(/_/g, " ").toLowerCase());
         if (nName.indexOf(normSearch) === -1 && nDesc.indexOf(normSearch) === -1 && nTags.indexOf(normSearch) === -1) {
           return false;
         }
       }
       return true;
     });
+  }
+
+  function renderPickerList() {
+    if (!activePickerSlot || !MEALS_DATA) return;
+    var pool = MEALS_DATA[activePickerSlot] || [];
+    var targetSlotKcal = Math.round(userTargetKcal * SLOT_NAMES[activePickerSlot].ratio);
+    var curMeal = dayPlansCache[currentDayIndex] ? dayPlansCache[currentDayIndex][activePickerSlot] : null;
+
+    var filtered = filterMealsForPicker(pool);
 
     var countText = $("pickerCountText");
     if (countText) {
@@ -4531,10 +4543,11 @@
       var isCurrent = (curMeal && curMeal.id === meal.id);
       var scaled = scaleMeal(meal, targetSlotKcal);
 
+      var isOutCard = Array.isArray(meal.tags) && (meal.tags.indexOf("خارج_البيت") !== -1 || meal.tags.indexOf("مطاعم") !== -1 || meal.tags.indexOf("كافيهات") !== -1 || meal.tags.indexOf("بقالة") !== -1);
       var tagsHtml = "";
       if (meal.tags && meal.tags.length) {
         tagsHtml = meal.tags.map(function(t) {
-          return '<span class="picker-item-tag">' + t + '</span>';
+          return '<span class="picker-item-tag">' + t.replace(/_/g, " ") + '</span>';
         }).join("");
       }
 
@@ -4552,7 +4565,7 @@
           '</div>' +
           '<div class="picker-item-tags">' +
             tagsHtml +
-            '<span class="picker-item-tag">⏱️ ' + (meal.prepTimeMinutes || 15) + ' دقيقة</span>' +
+            '<span class="picker-item-tag">' + (isOutCard ? '💡 نصيحة طلب ذكي' : ('⏱️ ' + (meal.prepTimeMinutes || 15) + ' دقيقة')) + '</span>' +
           '</div>' +
           '<div class="picker-item-footer">' +
             '<div class="meal-slot__metrics" style="margin-bottom:0;">' +
@@ -5319,7 +5332,15 @@
       var pool = MEALS_DATA[activePickerSlot] || [];
       if (!pool.length) return;
       var curMeal = dayPlansCache[currentDayIndex] ? dayPlansCache[currentDayIndex][activePickerSlot] : null;
-      var choices = pool.filter(function(m) { return m.id !== (curMeal ? curMeal.id : ""); });
+      var basePool = filterMealsForPicker(pool);
+      if (activeFilterCategory === "all" && !searchQuery.trim()) {
+        var homeBalanced = basePool.filter(function(m) {
+          var t = m.tags || [];
+          return t.indexOf("بقالة") === -1 && t.indexOf("سينما") === -1 && t.indexOf("وجبات_سريعة") === -1;
+        });
+        if (homeBalanced.length) basePool = homeBalanced;
+      }
+      var choices = basePool.filter(function(m) { return m.id !== (curMeal ? curMeal.id : ""); });
       if (!choices.length) choices = pool;
       var pick = choices[Math.floor(Math.random() * choices.length)];
       if (pick) {
