@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCJPGDHS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -270,7 +277,7 @@
 
   function nextUrl() {
     var n = new URLSearchParams(location.search).get("next") || "";
-    return /^\/[a-z0-9\-\/#?=&]*$/i.test(n) && n.indexOf("//") !== 0 ? n : "/account";
+    return /^\/[a-z0-9_\-\/#?=&.%+]*$/i.test(n) && n.indexOf("//") !== 0 ? n : "/account";
   }
 
   function say(text, kind) {
