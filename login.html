@@ -255,6 +255,23 @@
     </div>
   </div>
 </main>
+<script>
+(function () {
+  var n = new URLSearchParams(location.search).get("next") || "";
+  if (n.indexOf("/start") === 0 && n.indexOf("edit=1") === -1) {
+    document.getElementById("title").textContent = "إنشاء حساب جديد";
+    document.getElementById("subtitle").textContent = "خطوة سريعة لحفظ استمارتك واستلام جدولك المتوازي";
+    document.getElementById("submit").textContent = "إنشاء الحساب والمتابعة";
+    document.getElementById("nameRow").classList.remove("hidden");
+    document.getElementById("pw").setAttribute("autocomplete", "new-password");
+    document.getElementById("toggle").textContent = "عندك حساب؟ سجّل دخولك";
+    document.getElementById("tabSignIn").classList.remove("active");
+    document.getElementById("tabSignIn").setAttribute("aria-selected", "false");
+    document.getElementById("tabSignUp").classList.add("active");
+    document.getElementById("tabSignUp").setAttribute("aria-selected", "true");
+  }
+})();
+</script>
 
 <footer class="app-footer">
   <div class="app-footer__inner">
