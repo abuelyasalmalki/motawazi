@@ -1,27 +1,69 @@
 /* ============================================================
    متوازي · الاستمارة الصحية على خطوات (المتصفح)
    ============================================================
+   يستطيع الزائر تعبئة الاستمارة كاملة بدون تسجيل دخول مسبق، وفي الخطوة
+   الأخيرة ينشئ حسابه (بريد وكلمة مرور جديدة) أو يدخل مباشرة عبر Google
+   لحفظ طلبه وإرساله للأخصائي — مع خيار تسجيل الدخول لمن لديه حساب سابق،
+   واكتشاف أي استمارة سابقة تلقائياً لإتاحة استعراضها وتعديلها.
+
    المتصفح يجمع الإجابات ويرسلها لدالّة submitIntake — هي وحدها تتحقّق
    وتحسب السعرات وتفرز وتحفظ. التحقّق هنا للراحة فقط.
 
    الحدود (العمر، الطول، الوزن…) تُقرأ من /config/nutrition.json — نفس
    ملف الإعداد الذي يقرؤه الخادم (ينسخه build_site.sh). لا أرقام هنا.
-
-   الإجابات تُحفظ مؤقتاً في sessionStorage (تنمسح بإغلاق التبويب أو بعد
-   الإرسال) عشان تحديث الصفحة ما يضيّع اللي انكتب.
    ============================================================ */
 (function () {
   "use strict";
 
-  var REGION = "europe-west1";   // نفس REGION في functions/config.js (يطابق إقليم Firestore eur3)
+  var REGION = "europe-west1";   // نفس REGION في functions/config.js
+  var GUEST_KEY = "mtz_intake_guest";
   var $ = function (id) { return document.getElementById(id); };
 
-  var CFG = null;        // nutrition.json
-  var COUNTRIES = [];    // countries.json
-  var UID = null;
-  var A = blank();       // الإجابات
-  var idx = 0;           // الخطوة الحالية
+  var CFG = null;                // nutrition.json
+  var COUNTRIES = [];            // countries.json
+  var UID = null;                // معرّف المستخدم المسجّل أو null للزائر
+  var A = blank();               // الإجابات
+  var idx = 0;                   // الخطوة الحالية
   var sending = false;
+  var inlineAuthBusy = false;    // يمنع تداخل onAuthStateChanged أثناء الدخول المباشر
+  var hasExistingProfile = false;
+  var existingProfileDoc = null;
+  var editingFromReview = false;
+  var historyDepth = 0;
+
+  /* حالة خطوة الحساب الأخيرة للزائر */
+  var authStepMode = "signup";   // "signup" | "signin"
+  var authCreds = { email: "", pw: "" };
+
+  var AUTH_ERRORS = {
+    "auth/invalid-email": "البريد الإلكتروني غير صحيح.",
+    "auth/missing-password": "اكتب كلمة المرور.",
+    "auth/weak-password": "كلمة المرور قصيرة — اكتب ٦ أحرف أو أرقام على الأقل.",
+    "auth/email-already-in-use": "هذا البريد مسجّل مسبقاً — حوّلناك لتسجيل الدخول، أدخل كلمة مرورك للمتابعة.",
+    "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "auth/wrong-password": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "auth/user-not-found": "لا يوجد حساب بهذا البريد — يمكنك إنشاء حساب جديد.",
+    "auth/too-many-requests": "محاولات كثيرة — انتظر قليلاً ثم جرّب مرة ثانية.",
+    "auth/popup-closed-by-user": "أُغلقت نافذة Google قبل اكتمال الدخول — اضغط الزر للمحاولة مجدداً.",
+    "auth/popup-blocked": "المتصفح منع نافذة Google — اسمح بالنوافذ المنبثقة أو أكمل بالبريد الإلكتروني.",
+    "auth/unauthorized-domain": "هذا النطاق غير مضاف في إعدادات الدخول بـ Firebase.",
+    "auth/operation-not-allowed": "طريقة الدخول هذه غير مفعّلة حالياً.",
+    "auth/network-request-failed": "تعذّر الاتصال — تأكد من الإنترنت وحاول مجدداً."
+  };
+  function authErrText(e) {
+    return AUTH_ERRORS[e && e.code] || "تعذّر إتمام الدخول حالياً، حاول مرة ثانية.";
+  }
+
+  var GOOGLE_SVG =
+    '<svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>' +
+    '<path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>' +
+    '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>' +
+    '<path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>' +
+    '</svg>';
+
+  var EYE_OPEN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_CLOSED_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 
   function blank() {
     return {
@@ -45,6 +87,11 @@
       .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
       .replace(/[\s\-()]/g, "")
       .trim();
+  }
+
+  function hasMeaningfulAnswers(ans) {
+    if (!ans) return false;
+    return Boolean(ans.country || ans.sex || ans.weightKg || ans.heightCm || ans.goal || ans.activity);
   }
 
   /* ===== أدوات ===== */
@@ -79,16 +126,30 @@
     return "too_young";
   }
 
-  function storeKey() { return "mtz_intake_" + UID; }
+  function storeKey() { return UID ? ("mtz_intake_" + UID) : GUEST_KEY; }
   function save() {
     try { sessionStorage.setItem(storeKey(), JSON.stringify({ a: A, i: idx })); } catch (e) {}
   }
-  function restore() {
+  function readDraft(key) {
     try {
-      var s = JSON.parse(sessionStorage.getItem(storeKey()) || "null");
-      if (s && s.a) { A = merge(blank(), s.a); return s.i || 0; }
+      var s = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (s && s.a) return s;
     } catch (e) {}
+    return null;
+  }
+  function restore() {
+    var s = readDraft(storeKey()) || (UID ? readDraft(GUEST_KEY) : null);
+    if (s && s.a) {
+      A = merge(blank(), s.a);
+      return typeof s.i === "number" ? s.i : 0;
+    }
     return 0;
+  }
+  function clearStoredDrafts() {
+    try {
+      sessionStorage.removeItem(GUEST_KEY);
+      if (UID) sessionStorage.removeItem("mtz_intake_" + UID);
+    } catch (e) {}
   }
   function merge(base, src) {
     Object.keys(base).forEach(function (k) {
@@ -97,6 +158,13 @@
       else base[k] = src[k];
     });
     return base;
+  }
+
+  function updateHeaderAuthUI() {
+    var signInBtn = $("headerSignInBtn");
+    var accLink = $("headerAccountLink");
+    if (signInBtn) signInBtn.classList.toggle("hidden", !!UID);
+    if (accLink) accLink.classList.toggle("hidden", !UID);
   }
 
   /* ===== مكوّنات ===== */
@@ -154,7 +222,19 @@
       title: "قبل ما نبدأ",
       render: function (box) {
         box.appendChild(el("p", { text: "بنسألك عن جسمك ونشاطك وصحتك وأكلك، عشان نحسب احتياجك اليومي التقريبي ويبني الأخصائي جدولك على أساسه." }));
-        box.appendChild(el("p", { class: "muted small", text: "تاخذ الاستمارة تقريباً ٣ دقائق. إجاباتك الصحية سرية، ويطّلع عليها فريق متوازي المختص (أخصائي التغذية ومدرب اللياقة) فقط." }));
+        box.appendChild(el("p", { class: "muted small", text: "إجاباتك الصحية سرية، ويطّلع عليها فريق متوازي المختص (أخصائي التغذية ومدرب اللياقة) فقط. تقدر تعبّي الاستمارة كاملة الآن وتحفظ طلبك في آخر خطوة." }));
+        if (!UID) {
+          box.appendChild(el("div", { class: "intro-returning-box" }, [
+            el("span", { text: "سجّلت استمارة سابقاً أو عندك حساب؟" }),
+            el("button", {
+              type: "button",
+              class: "link-btn",
+              style: "font-weight:800;",
+              text: "سجّل دخولك لاستعراضها أو تعديلها",
+              onclick: function () { openQuickLogin(); }
+            })
+          ]));
+        }
       },
       check: function () { return null; },
       next: "ابدأ"
@@ -361,8 +441,8 @@
     },
     {
       id: "contact",
-      title: "خطوة أخيرة لإظهار سعراتك وحفظ ملفك 🎯",
-      hint: "اكتب اسمك ورقم الواتساب لنربط نتيجتك باسمك ونرسل لك إشعار اعتماد الأخصائي لجدولك.",
+      title: "بيانات التواصل لإشعارك باعتماد جدولك 🎯",
+      hint: "اكتب اسمك ورقم الواتساب لنربط خطتك باسمك ونرسل لك إشعار اعتماد الأخصائي لجدولك.",
       render: function (box) {
         box.appendChild(field("الاسم الكريم", el("input", {
           id: "f_name", type: "text", maxlength: "80", autocomplete: "name",
@@ -411,11 +491,173 @@
     },
     {
       id: "review",
-      title: "راجع إجاباتك",
-      hint: "اضغط «تعديل» عند أي إجابة تبي تغيّرها.",
+      title: function () {
+        return hasExistingProfile ? "استمارتك المسجّلة — راجع أو عدّل إجاباتك" : "راجع إجاباتك";
+      },
+      hint: function () {
+        return hasExistingProfile
+          ? "اضغط «تعديل» بجانب أي إجابة ترغب بتحديثها، ثم اضغط «حفظ التعديلات وإرسالها»."
+          : "اضغط «تعديل» عند أي إجابة تبي تغيّرها.";
+      },
       render: function (box) { box.appendChild(reviewList()); },
       check: function () { return null; },
-      next: "إرسال"
+      next: function () {
+        if (!UID) return "التالي: حفظ الطلب وإرساله";
+        return hasExistingProfile ? "حفظ التعديلات وإرسالها" : "إرسال الاستمارة";
+      }
+    },
+    {
+      id: "account",
+      when: function () { return !UID; },
+      badge: "✅ اكتملت إجاباتك بنجاح — خطوة أخيرة",
+      title: function () {
+        return authStepMode === "signup"
+          ? "احفظ طلبك وأرسله للأخصائي"
+          : "سجّل دخولك لحفظ وإرسال طلبك";
+      },
+      hint: function () {
+        return authStepMode === "signup"
+          ? "لحفظ استمارتك الصحية وإرسالها لأخصائي التغذية ومتابعة اعتماد جدولك، أنشئ حسابك الآن ببريدك الإلكتروني وكلمة مرور جديدة — أو ادخل مباشرةً بحساب Google."
+          : "سجّل دخولك بحسابك الحالي لحفظ طلبك وإرساله للأخصائي (وإذا كانت لديك استمارة سابقة ستظهر لك لتتمكن من استعراضها وتعديلها).";
+      },
+      render: function (box) {
+        var isUp = authStepMode === "signup";
+
+        /* محوّل التبويب بين حساب جديد وحساب حالي */
+        var tabs = el("div", { class: "intake-auth-tabs", role: "tablist" }, [
+          el("button", {
+            type: "button",
+            class: "intake-auth-tab" + (isUp ? " active" : ""),
+            text: "إنشاء حساب جديد",
+            onclick: function () {
+              if (sending || inlineAuthBusy || authStepMode === "signup") return;
+              authStepMode = "signup";
+              authCreds.pw = "";
+              render();
+            }
+          }),
+          el("button", {
+            type: "button",
+            class: "intake-auth-tab" + (!isUp ? " active" : ""),
+            text: "عندي حساب سابق",
+            onclick: function () {
+              if (sending || inlineAuthBusy || authStepMode === "signin") return;
+              authStepMode = "signin";
+              authCreds.pw = "";
+              render();
+            }
+          })
+        ]);
+        box.appendChild(tabs);
+
+        /* زر الدخول المباشر عبر Google */
+        var gBtn = el("button", {
+          type: "button",
+          id: "btnStepGoogle",
+          class: "btn--google-modern",
+          html: GOOGLE_SVG + '<span>' + (isUp ? "حفظ وإرسال الطلب مباشرة عبر Google" : "تسجيل الدخول السريع عبر Google") + '</span>',
+          onclick: function () { handleStepGoogleAuth(); }
+        });
+        box.appendChild(gBtn);
+
+        box.appendChild(el("div", { class: "divider", text: "أو بالبريد الإلكتروني" }));
+
+        /* حقل البريد الإلكتروني */
+        var emailInp = el("input", {
+          id: "f_auth_email",
+          type: "email",
+          inputmode: "email",
+          autocomplete: "email",
+          dir: "ltr",
+          placeholder: "name@example.com",
+          value: authCreds.email || "",
+          oninput: function (e) { authCreds.email = e.target.value; },
+          onkeydown: function (e) { if (e.key === "Enter") { e.preventDefault(); onNext(); } }
+        });
+        box.appendChild(field("البريد الإلكتروني", emailInp));
+
+        /* حقل كلمة المرور مع زر إظهار/إخفاء */
+        var pwInp = el("input", {
+          id: "f_auth_pw",
+          type: "password",
+          autocomplete: isUp ? "new-password" : "current-password",
+          dir: "ltr",
+          placeholder: isUp ? "٦ أحرف أو أرقام على الأقل" : "••••••••",
+          value: authCreds.pw || "",
+          oninput: function (e) { authCreds.pw = e.target.value; },
+          onkeydown: function (e) { if (e.key === "Enter") { e.preventDefault(); onNext(); } }
+        });
+        var eyeBtn = el("button", {
+          type: "button",
+          class: "btn-pw-eye",
+          "aria-label": "إظهار أو إخفاء كلمة المرور",
+          html: EYE_OPEN_SVG,
+          onclick: function () {
+            var show = pwInp.type === "password";
+            pwInp.type = show ? "text" : "password";
+            eyeBtn.innerHTML = show ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+          }
+        });
+        var pwWrap = el("div", { class: "pw-field-wrap" }, [pwInp, eyeBtn]);
+        box.appendChild(el("div", {}, [
+          el("label", { for: "f_auth_pw", text: isUp ? "كلمة المرور الجديدة" : "كلمة المرور" }),
+          pwWrap
+        ]));
+
+        if (!isUp) {
+          var forgotRow = el("div", { style: "margin-top:8px; text-align:left;" }, [
+            el("button", {
+              type: "button",
+              class: "link-btn",
+              style: "font-size:0.84rem;",
+              text: "نسيت كلمة المرور؟",
+              onclick: function () {
+                var em = (authCreds.email || "").trim();
+                if (!em) {
+                  $("err").textContent = "اكتب بريدك الإلكتروني أولاً ثم اضغط «نسيت كلمة المرور».";
+                  emailInp.focus();
+                  return;
+                }
+                Auth.resetPassword(em).then(function () {
+                  $("err").style.color = "var(--ok)";
+                  $("err").textContent = "إذا كان البريد مسجّلاً، سيصلك رابط تعيين كلمة مرور جديدة.";
+                }).catch(function (err) {
+                  $("err").style.color = "";
+                  $("err").textContent = authErrText(err);
+                });
+              }
+            })
+          ]);
+          box.appendChild(forgotRow);
+        }
+
+        /* زر بارز وواضح للتبديل لمن لديه حساب سابق */
+        box.appendChild(el("button", {
+          type: "button",
+          class: "btn-switch-account-mode",
+          text: isUp
+            ? "👤 عندك حساب من قبل؟ اضغط هنا لتسجيل دخولك"
+            : "✨ ما عندك حساب؟ اضغط هنا لإنشاء حساب جديد",
+          onclick: function () {
+            if (sending || inlineAuthBusy) return;
+            authStepMode = isUp ? "signin" : "signup";
+            authCreds.pw = "";
+            render();
+          }
+        }));
+      },
+      check: function () {
+        var em = (authCreds.email || "").trim();
+        if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return "اكتب بريدك الإلكتروني بشكل صحيح.";
+        if (!authCreds.pw) return "اكتب كلمة المرور.";
+        if (authStepMode === "signup" && authCreds.pw.length < 6) {
+          return "كلمة المرور الجديدة قصيرة — اكتب ٦ أحرف أو أرقام على الأقل.";
+        }
+        return null;
+      },
+      next: function () {
+        return authStepMode === "signup" ? "إنشاء الحساب وإرسال الطلب" : "تسجيل الدخول والمتابعة";
+      }
     }
   ];
 
@@ -424,6 +666,20 @@
     return 0;
   }
   function visible(i) { var s = STEPS[i]; return !s.when || s.when(); }
+
+  /* يعيد فهرس أول خطوة بيانات غير مكتملة قبل المراجعة، أو -1 إذا كانت كلها سليمة */
+  function firstInvalidDataStep() {
+    var revIdx = stepIndex("review");
+    for (var i = 0; i < revIdx; i++) {
+      if (!visible(i)) continue;
+      if (STEPS[i].check()) return i;
+      if (STEPS[i].id === "sexAge" && eligibility(toNum(A.age)) === "too_young") return i;
+    }
+    return -1;
+  }
+  function allDataStepsValid() {
+    return firstInvalidDataStep() === -1;
+  }
 
   /* ===== المراجعة ===== */
   var LBL = {
@@ -441,12 +697,12 @@
     var h = A.health;
     var rows = [
       ["country", "الدولة", countryName(A.country)],
-      ["sexAge", "الجنس والعمر", LBL.sex[A.sex] + "، " + toNum(A.age) + " سنة"],
+      ["sexAge", "الجنس والعمر", (LBL.sex[A.sex] || "—") + "، " + toNum(A.age) + " سنة"],
       ["body", "الطول والوزن", toNum(A.heightCm) + " سم، " + toNum(A.weightKg) + " كجم"],
-      ["goal", "الهدف", LBL.goal[A.goal] + (A.goal === "lose" ? " — " + LBL.pace[A.pace] : "")]
+      ["goal", "الهدف", (LBL.goal[A.goal] || "—") + (A.goal === "lose" ? " — " + (LBL.pace[A.pace] || "") : "")]
     ];
     if (A.goal === "lose") rows.push(["target", "الوزن المستهدف", toNum(A.targetKg) + " كجم"]);
-    rows.push(["activity", "النشاط", LBL.activity[A.activity]]);
+    rows.push(["activity", "النشاط", LBL.activity[A.activity] || "—"]);
     rows.push(["health1", "السكري / الضغط / القلب / الكلى والكبد",
       [h.diabetes, h.hypertension, h.heart, h.kidneyLiver].map(yn).join(" / ")]);
     if (A.sex === "female") rows.push(["health2", "حمل أو رضاعة", yn(h.pregnancy)]);
@@ -461,7 +717,10 @@
     var dl = el("dl", { class: "review" });
     rows.forEach(function (r) {
       dl.appendChild(el("dt", {}, [r[1] + " · ", el("button", { type: "button", class: "link-btn edit", text: "تعديل",
-        onclick: function () { go(stepIndex(r[0]), true); } })]));
+        onclick: function () {
+          editingFromReview = true;
+          go(stepIndex(r[0]), true);
+        } })]));
       dl.appendChild(el("dd", { text: r[2] }));
     });
     return dl;
@@ -469,6 +728,10 @@
 
   /* ===== التنقّل ===== */
   function render() {
+    if (!visible(idx)) {
+      idx = nextVisible(idx, -1);
+      if (idx < 0) idx = 0;
+    }
     var s = STEPS[idx];
     var total = STEPS.filter(function (_, i) { return visible(i); }).length;
     var pos = STEPS.slice(0, idx + 1).filter(function (_, i) { return visible(i); }).length;
@@ -477,17 +740,40 @@
     if ($("stepCounterText")) $("stepCounterText").textContent = "الخطوة " + pos + " من " + total;
     if ($("stepPercentText")) $("stepPercentText").textContent = pct + "%";
 
+    /* تحديث شريط الاستمارة السابقة وأزراره السريعة */
+    var notice = $("editNotice");
+    if (notice) {
+      notice.classList.toggle("hidden", !hasExistingProfile);
+      var btnJump = $("btnJumpToReview");
+      var btnRestart = $("btnRestartStepByStep");
+      if (btnJump) btnJump.classList.toggle("hidden", !hasExistingProfile || s.id === "review" || !allDataStepsValid());
+      if (btnRestart) btnRestart.classList.toggle("hidden", !hasExistingProfile || s.id !== "review");
+    }
+
     var box = $("step");
     box.innerHTML = "";
-    box.appendChild(el("h1", { class: "step-title", text: s.title }));
+    var badge = typeof s.badge === "function" ? s.badge() : s.badge;
+    if (badge) box.appendChild(el("div", { class: "intake-ready-banner", text: badge }));
+    var title = typeof s.title === "function" ? s.title() : s.title;
+    box.appendChild(el("h1", { class: "step-title", text: title }));
     var hint = typeof s.hint === "function" ? s.hint() : s.hint;
     if (hint) box.appendChild(el("p", { class: "step-hint", text: hint }));
     var body = el("div");
     s.render(body);
     box.appendChild(body);
+
+    $("err").style.color = "";
     $("err").textContent = "";
+
+    var btnReturn = $("btnReturnReview");
+    if (btnReturn) {
+      btnReturn.classList.toggle("hidden", !(editingFromReview && s.id !== "review" && s.id !== "account"));
+    }
+
     $("back").classList.toggle("hidden", idx === 0);
-    $("next").textContent = s.next || "التالي";
+    $("back").disabled = false;
+    var nextLabel = typeof s.next === "function" ? s.next() : (s.next || "التالي");
+    $("next").textContent = nextLabel;
     $("next").disabled = false;
     window.scrollTo(0, 0);
     var first = box.querySelector("input,select,textarea");
@@ -497,7 +783,10 @@
   function go(i, push) {
     idx = i;
     save();
-    if (push) history.pushState({ step: i }, "");
+    if (push) {
+      historyDepth++;
+      history.pushState({ step: i }, "");
+    }
     render();
   }
 
@@ -509,32 +798,432 @@
 
   function onNext() {
     var s = STEPS[idx];
+    $("err").style.color = "";
     var e = s.check();
     if (e) { $("err").textContent = e; return; }
     if (s.after && !s.after()) return;
-    if (s.id === "review") { submit(); return; }
+
+    if (s.id === "review") {
+      if (UID) {
+        submit();
+      } else {
+        go(nextVisible(idx, 1), true);
+      }
+      return;
+    }
+    if (s.id === "account") {
+      handleAccountStepEmailAuth();
+      return;
+    }
     go(nextVisible(idx, 1), true);
   }
 
   function onBack() {
-    if (idx > 0) history.back();
+    if (sending || inlineAuthBusy) return;
+    if (idx <= 0) return;
+    if (historyDepth > 0) {
+      history.back();
+    } else {
+      var prev = nextVisible(idx, -1);
+      if (prev >= 0) {
+        idx = prev;
+        save();
+        history.replaceState({ step: idx }, "");
+        render();
+      }
+    }
+  }
+
+  function onReturnToReview() {
+    if (sending || inlineAuthBusy) return;
+    var s = STEPS[idx];
+    var e = s.check();
+    if (e) { $("err").textContent = e; return; }
+    if (s.after && !s.after()) return;
+    var bad = firstInvalidDataStep();
+    if (bad >= 0) {
+      go(bad, true);
+    } else {
+      go(stepIndex("review"), true);
+    }
   }
 
   window.addEventListener("popstate", function (ev) {
+    if (historyDepth > 0) historyDepth--;
     if ($("tooYoung") && !$("tooYoung").classList.contains("hidden")) {
       $("tooYoung").classList.add("hidden");
       $("form").classList.remove("hidden");
     }
     var i = ev.state && typeof ev.state.step === "number" ? ev.state.step : 0;
-    if (i >= 0 && i < STEPS.length) { idx = visible(i) ? i : nextVisible(i, -1); save(); render(); }
+    if (i >= 0 && i < STEPS.length) {
+      idx = visible(i) ? i : nextVisible(i, -1);
+      if (idx < 0) idx = 0;
+      save();
+      render();
+    }
   });
 
   /* ===== أقل من السن المسموح ===== */
   function showTooYoung() {
     $("form").classList.add("hidden");
     $("tooYoung").classList.remove("hidden");
+    historyDepth++;
     history.pushState({ step: idx, tooYoung: true }, "");
     window.scrollTo(0, 0);
+  }
+
+  /* ============================================================
+     التعامل مع الاستمارة السابقة ودخول الحساب المباشر
+     ============================================================ */
+  function statusLabelAr(st) {
+    if (st === "approved" || st === "delivered") return "معتمدة ومفعّلة ✓";
+    if (st === "under_review") return "قيد مراجعة الأخصائي";
+    return "تم استلام الطلب وقيد المراجعة";
+  }
+
+  function loadExistingProfileForEdit(profileDoc) {
+    hasExistingProfile = true;
+    existingProfileDoc = profileDoc || {};
+    clearStoredDrafts();
+    A = merge(blank(), existingProfileDoc.answers || {});
+    /* الاستمارة السابقة محفوظة بموافقة مسبقة؛ نُبقي مربّعَي الموافقة مفعّلين لتسهيل التعديل المباشر */
+    A.consent = { terms: true, health: true };
+
+    var bad = firstInvalidDataStep();
+    if (bad === -1) {
+      idx = stepIndex("review");
+      editingFromReview = true;
+    } else {
+      idx = bad;
+      editingFromReview = false;
+    }
+
+    $("boot").classList.add("hidden");
+    if ($("quickLoginCard")) $("quickLoginCard").classList.add("hidden");
+    if ($("existingIntakeCard")) $("existingIntakeCard").classList.add("hidden");
+    $("form").classList.remove("hidden");
+    history.replaceState({ step: idx }, "");
+    render();
+  }
+
+  function showExistingIntakeChoiceCard(profileDoc) {
+    hasExistingProfile = true;
+    existingProfileDoc = profileDoc || {};
+    var prevAns = existingProfileDoc.answers || {};
+    var metaBox = $("existingIntakeMeta");
+    if (metaBox) {
+      metaBox.innerHTML = "";
+      var lines = [];
+      if (prevAns.name) lines.push("👤 الاسم المسجّل: " + prevAns.name);
+      if (prevAns.weightKg) {
+        var goalTxt = prevAns.goal === "lose" ? "نزول الوزن" : (prevAns.goal === "maintain" ? "المحافظة على الوزن" : "");
+        lines.push("⚖️ الوزن في الاستمارة السابقة: " + prevAns.weightKg + " كجم" + (goalTxt ? " (" + goalTxt + ")" : ""));
+      }
+      lines.push("📌 حالة الطلب الحالي: " + statusLabelAr(existingProfileDoc.status));
+      lines.forEach(function (t) {
+        metaBox.appendChild(el("div", { text: t }));
+      });
+    }
+    if ($("existingIntakeErr")) $("existingIntakeErr").textContent = "";
+    $("boot").classList.add("hidden");
+    $("form").classList.add("hidden");
+    if ($("quickLoginCard")) $("quickLoginCard").classList.add("hidden");
+    $("existingIntakeCard").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function syncUserDisplayName(user) {
+    var trimmed = (A.name || "").trim();
+    if (!user || !trimmed) return;
+    if (!user.displayName) {
+      user.updateProfile({ displayName: trimmed }).catch(function () {});
+    }
+    firebase.firestore().collection("users").doc(user.uid).set({
+      name: user.displayName || trimmed,
+      email: user.email || "",
+      updated: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true }).catch(function () {});
+  }
+
+  /* يُستدعى بعد نجاح الدخول/التسجيل في الخطوة الأخيرة لإرسال الطلب أو إظهار الاستمارة السابقة */
+  function afterEndStepAuth(user) {
+    UID = user.uid;
+    updateHeaderAuthUI();
+    syncUserDisplayName(user);
+
+    return firebase.firestore().collection("profiles").doc(user.uid).get().then(function (snap) {
+      inlineAuthBusy = false;
+      if (snap.exists) {
+        /* الحساب يملك استمارة سابقة بالفعل ➔ نخبر العميل ونخيّره بين تعديل استمارته السابقة أو اعتماد إجاباته الجديدة */
+        sending = false;
+        showExistingIntakeChoiceCard(snap.data() || {});
+        return;
+      }
+      /* لا توجد استمارة سابقة ➔ حفظ وإرسال الاستمارة مباشرةً */
+      submitAnswersForUser(user);
+    }).catch(function () {
+      inlineAuthBusy = false;
+      submitAnswersForUser(user);
+    });
+  }
+
+  function setAccountStepBusy(busy, label) {
+    inlineAuthBusy = busy;
+    $("next").disabled = busy;
+    $("back").disabled = busy;
+    var gBtn = $("btnStepGoogle");
+    if (gBtn) gBtn.disabled = busy;
+    if (busy && label) {
+      $("next").textContent = label;
+    } else if (!busy && STEPS[idx]) {
+      var nl = STEPS[idx].next;
+      $("next").textContent = typeof nl === "function" ? nl() : (nl || "التالي");
+    }
+  }
+
+  function handleAccountStepEmailAuth() {
+    if (sending || inlineAuthBusy) return;
+    var bad = firstInvalidDataStep();
+    if (bad >= 0) {
+      go(bad, true);
+      $("err").textContent = STEPS[bad].check() || "أكمل هذه الخطوة أولاً.";
+      return;
+    }
+    var em = (authCreds.email || "").trim();
+    var pw = authCreds.pw;
+    $("err").style.color = "";
+    $("err").textContent = "";
+
+    var isUp = authStepMode === "signup";
+    setAccountStepBusy(true, isUp ? "جاري إنشاء الحساب وإرسال طلبك…" : "جاري تسجيل الدخول…");
+
+    var p = isUp
+      ? Auth.signUpEmail((A.name || "").trim() || "عميل متوازي", em, pw)
+      : Auth.signInEmail(em, pw);
+
+    p.then(function () {
+      var u = firebase.auth().currentUser;
+      if (!u) throw new Error("no_user");
+      return afterEndStepAuth(u);
+    }).catch(function (e) {
+      setAccountStepBusy(false);
+      if (isUp && e && e.code === "auth/email-already-in-use") {
+        authStepMode = "signin";
+        authCreds.pw = "";
+        render();
+        $("err").textContent = AUTH_ERRORS["auth/email-already-in-use"];
+        var pwField = $("f_auth_pw");
+        if (pwField) pwField.focus();
+        return;
+      }
+      $("err").textContent = authErrText(e);
+    });
+  }
+
+  function handleStepGoogleAuth() {
+    if (sending || inlineAuthBusy) return;
+    var bad = firstInvalidDataStep();
+    if (bad >= 0) {
+      go(bad, true);
+      $("err").textContent = STEPS[bad].check() || "أكمل هذه الخطوة أولاً.";
+      return;
+    }
+    $("err").style.color = "";
+    $("err").textContent = "";
+    setAccountStepBusy(true, "جاري المتابعة عبر Google…");
+
+    Auth.signInGoogle().then(function () {
+      var u = firebase.auth().currentUser;
+      if (!u) throw new Error("no_user");
+      return afterEndStepAuth(u);
+    }).catch(function (e) {
+      setAccountStepBusy(false);
+      $("err").textContent = authErrText(e);
+    });
+  }
+
+  /* ===== بطاقة الدخول السريع (لمن ضغط «عندك حساب؟ دخول» قبل إكمال الاستمارة) ===== */
+  function openQuickLogin() {
+    if (!$("quickLoginCard")) return;
+    $("boot").classList.add("hidden");
+    $("form").classList.add("hidden");
+    if ($("tooYoung")) $("tooYoung").classList.add("hidden");
+    if ($("existingIntakeCard")) $("existingIntakeCard").classList.add("hidden");
+    $("qlMsg").textContent = "";
+    $("qlMsg").className = "msg";
+    $("quickLoginCard").classList.remove("hidden");
+    window.scrollTo(0, 0);
+    if ($("qlEmail")) $("qlEmail").focus();
+  }
+
+  function closeQuickLogin() {
+    if (!$("quickLoginCard")) return;
+    $("quickLoginCard").classList.add("hidden");
+    $("form").classList.remove("hidden");
+    render();
+  }
+
+  function handleQuickLoginSuccess(user) {
+    UID = user.uid;
+    updateHeaderAuthUI();
+    return firebase.firestore().collection("profiles").doc(user.uid).get().then(function (snap) {
+      inlineAuthBusy = false;
+      $("quickLoginCard").classList.add("hidden");
+      if (snap.exists) {
+        var docData = snap.data() || {};
+        if (hasMeaningfulAnswers(A)) {
+          showExistingIntakeChoiceCard(docData);
+        } else {
+          loadExistingProfileForEdit(docData);
+        }
+      } else {
+        if (!A.name && user.displayName && !/@/.test(user.displayName)) {
+          A.name = user.displayName.trim();
+        }
+        if (STEPS[idx] && STEPS[idx].id === "account") {
+          idx = stepIndex("review");
+        }
+        save();
+        $("form").classList.remove("hidden");
+        render();
+      }
+    }).catch(function () {
+      inlineAuthBusy = false;
+      $("quickLoginCard").classList.add("hidden");
+      $("form").classList.remove("hidden");
+      render();
+    });
+  }
+
+  function setupQuickLoginEvents() {
+    var signInBtn = $("headerSignInBtn");
+    if (signInBtn) signInBtn.addEventListener("click", openQuickLogin);
+
+    var backBtn = $("qlBackToForm");
+    if (backBtn) backBtn.addEventListener("click", function () {
+      if (!inlineAuthBusy) closeQuickLogin();
+    });
+
+    var qlTogglePw = $("qlTogglePw");
+    var qlPw = $("qlPw");
+    if (qlTogglePw && qlPw) {
+      qlTogglePw.addEventListener("click", function () {
+        var show = qlPw.type === "password";
+        qlPw.type = show ? "text" : "password";
+        qlTogglePw.innerHTML = show ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+      });
+    }
+
+    var qlForgot = $("qlForgot");
+    if (qlForgot) {
+      qlForgot.addEventListener("click", function () {
+        var em = ($("qlEmail").value || "").trim();
+        if (!em) {
+          $("qlMsg").className = "msg err";
+          $("qlMsg").textContent = "اكتب بريدك الإلكتروني أولاً ثم اضغط «نسيت كلمة المرور».";
+          return;
+        }
+        Auth.resetPassword(em).then(function () {
+          $("qlMsg").className = "msg ok";
+          $("qlMsg").textContent = "إذا كان البريد مسجّلاً، سيصلك رابط لتعيين كلمة مرور جديدة.";
+        }).catch(function (e) {
+          $("qlMsg").className = "msg err";
+          $("qlMsg").textContent = authErrText(e);
+        });
+      });
+    }
+
+    function runQuickAuth(promise) {
+      if (inlineAuthBusy) return;
+      inlineAuthBusy = true;
+      $("qlSubmit").disabled = true;
+      $("qlGoogle").disabled = true;
+      $("qlMsg").className = "msg";
+      $("qlMsg").textContent = "جاري تسجيل الدخول وفحص استمارتك…";
+      promise.then(function () {
+        var u = firebase.auth().currentUser;
+        if (!u) throw new Error("no_user");
+        return handleQuickLoginSuccess(u);
+      }).catch(function (e) {
+        inlineAuthBusy = false;
+        $("qlMsg").className = "msg err";
+        $("qlMsg").textContent = authErrText(e);
+      }).then(function () {
+        $("qlSubmit").disabled = false;
+        $("qlGoogle").disabled = false;
+      });
+    }
+
+    var qlGoogle = $("qlGoogle");
+    if (qlGoogle) {
+      qlGoogle.addEventListener("click", function () {
+        runQuickAuth(Auth.signInGoogle());
+      });
+    }
+
+    var qlForm = $("qlForm");
+    if (qlForm) {
+      qlForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var em = ($("qlEmail").value || "").trim();
+        var pw = $("qlPw").value || "";
+        if (!em || !pw) {
+          $("qlMsg").className = "msg err";
+          $("qlMsg").textContent = "اكتب البريد الإلكتروني وكلمة المرور.";
+          return;
+        }
+        runQuickAuth(Auth.signInEmail(em, pw));
+      });
+    }
+
+    /* أزرار بطاقة الاستمارة السابقة */
+    var btnLoadExisting = $("btnLoadExistingIntake");
+    if (btnLoadExisting) {
+      btnLoadExisting.addEventListener("click", function () {
+        if (sending) return;
+        loadExistingProfileForEdit(existingProfileDoc);
+      });
+    }
+
+    var btnUseNew = $("btnUseNewGuestAnswers");
+    if (btnUseNew) {
+      btnUseNew.addEventListener("click", function () {
+        if (sending) return;
+        var u = firebase.auth().currentUser;
+        if (!u) return;
+        var bad = firstInvalidDataStep();
+        if (bad >= 0) {
+          $("existingIntakeCard").classList.add("hidden");
+          $("form").classList.remove("hidden");
+          go(bad, true);
+          return;
+        }
+        btnUseNew.disabled = true;
+        btnUseNew.textContent = "جاري تحديث وإرسال استمارتك…";
+        if (btnLoadExisting) btnLoadExisting.disabled = true;
+        submitAnswersForUser(u, function (errMsg) {
+          btnUseNew.disabled = false;
+          btnUseNew.textContent = "🔄 تحديث استمارتي بالإجابات التي عبّأتها الآن";
+          if (btnLoadExisting) btnLoadExisting.disabled = false;
+          if ($("existingIntakeErr")) $("existingIntakeErr").textContent = errMsg || "تعذّر التحديث، حاول مجدداً.";
+        });
+      });
+    }
+
+    /* أزرار شريط التنبيه العلوي للاستمارة السابقة */
+    var btnJump = $("btnJumpToReview");
+    if (btnJump) {
+      btnJump.addEventListener("click", function () {
+        if (allDataStepsValid()) go(stepIndex("review"), true);
+      });
+    }
+    var btnRestart = $("btnRestartStepByStep");
+    if (btnRestart) {
+      btnRestart.addEventListener("click", function () {
+        editingFromReview = true;
+        go(0, true);
+      });
+    }
   }
 
   /* ===== الإرسال ===== */
@@ -577,7 +1266,7 @@
     return out;
   }
 
-  /* ===== حساب السعرات والفرز في المتصفح ===== */
+  /* ===== حساب السعرات والفرز في المتصفح (احتياط عند غياب الدالة السحابية) ===== */
   function bmiOf(weightKg, heightCm) {
     var m = heightCm / 100;
     return Math.round((weightKg / (m * m)) * 10) / 10;
@@ -601,7 +1290,7 @@
     var grams = {};
     var macros = (cfg.macros) || { protein: 0.25, carbs: 0.45, fat: 0.30 };
     var kcalPerGram = (cfg.kcalPerGram) || { protein: 4, carbs: 4, fat: 9 };
-    ["protein", "carbs", "fat"].forEach(function(k) {
+    ["protein", "carbs", "fat"].forEach(function (k) {
       grams[k] = Math.round((kcal * macros[k]) / kcalPerGram[k]);
     });
 
@@ -622,7 +1311,7 @@
   function computeClientTriage(a, calc, cfg, elig) {
     var reasons = [];
     var healthKeys = ["diabetes", "hypertension", "heart", "kidneyLiver", "pregnancy", "surgery", "eatingDisorder"];
-    healthKeys.forEach(function(k) {
+    healthKeys.forEach(function (k) {
       if (a.health && a.health[k]) reasons.push(k);
     });
     if (a.medications && a.medications.has) reasons.push("medications");
@@ -634,107 +1323,143 @@
     return { flagged: reasons.length > 0, reasons: reasons };
   }
 
+  function resetSubmitButtons() {
+    sending = false;
+    inlineAuthBusy = false;
+    $("next").disabled = false;
+    $("back").disabled = false;
+    var gBtn = $("btnStepGoogle");
+    if (gBtn) gBtn.disabled = false;
+    if (STEPS[idx]) {
+      var nl = STEPS[idx].next;
+      $("next").textContent = typeof nl === "function" ? nl() : (nl || "التالي");
+    }
+  }
+
   function submit() {
     if (sending) return;
-    sending = true;
-    $("next").disabled = true;
-    $("next").textContent = "جاري الإرسال…";
-    $("err").textContent = "";
-
     var user = firebase.auth().currentUser;
     if (!user) {
-      sending = false;
-      $("next").disabled = false;
-      $("next").textContent = "إرسال";
-      $("err").textContent = "انتهت الجلسة، سجّل دخولك أولاً للمتابعة.";
+      UID = null;
+      updateHeaderAuthUI();
+      go(stepIndex("account"), true);
       return;
     }
+    submitAnswersForUser(user);
+  }
+
+  function submitAnswersForUser(user, onErrorCb) {
+    sending = true;
+    $("next").disabled = true;
+    $("back").disabled = true;
+    $("next").textContent = "جاري حفظ وإرسال طلبك…";
+    $("err").textContent = "";
 
     var answersPayload = payload();
 
-    // محاولة الإرسال لدالة السحابة submitIntake أولاً إذا كانت منشورة
     firebase.app().functions(REGION).httpsCallable("submitIntake")({ answers: answersPayload })
       .then(function () {
-        try { sessionStorage.removeItem(storeKey()); } catch (e) {}
+        clearStoredDrafts();
         location.replace("/summary");
       })
       .catch(function (e) {
         var d = (e && e.details) || {};
         if (d.code === "age_not_eligible") {
-          sending = false;
-          $("next").disabled = false;
-          $("next").textContent = "إرسال";
+          resetSubmitButtons();
           showTooYoung();
           return;
         }
         if (d.code === "locked") {
-          sending = false;
-          $("next").disabled = false;
-          $("next").textContent = "إرسال";
+          resetSubmitButtons();
+          var lockMsg = "طلبك قيد المراجعة حالياً — لتعديل بياناتك تواصل مع الأخصائي.";
+          if (onErrorCb) { onErrorCb(lockMsg); return; }
           $("err").innerHTML = "";
-          $("err").appendChild(el("span", {}, ["طلبك قيد المراجعة، وما تقدر تعدّله الحين. ",
+          $("err").appendChild(el("span", {}, [lockMsg + " ",
             el("a", { href: "/summary", text: "شوف حالة طلبك" })]));
           return;
         }
+        if (d.errors && Array.isArray(d.errors) && d.errors.length) {
+          resetSubmitButtons();
+          var targetStepId = ERR_STEP[d.errors[0]];
+          if ($("existingIntakeCard")) $("existingIntakeCard").classList.add("hidden");
+          $("form").classList.remove("hidden");
+          if (targetStepId) go(stepIndex(targetStepId), true);
+          $("err").textContent = "يرجى مراجعة البيانات في هذه الخطوة وإكمالها بشكل صحيح.";
+          return;
+        }
 
-        // إذا كانت دالة السحابة غير منشورة في فايربيس، يتم الحفظ المباشر فوراً
+        // إذا كانت دالة السحابة غير متاحة، يتم الحفظ الاحتياطي في قاعدة البيانات
         console.warn("[متوازي] دالة السحابة غير متاحة، جاري الحفظ المباشر في قاعدة البيانات:", e);
-        directFirestoreSave(user, answersPayload);
+        directFirestoreSave(user, answersPayload, onErrorCb);
       });
   }
 
-  function directFirestoreSave(user, p) {
+  function directFirestoreSave(user, p, onErrorCb) {
     try {
       var calc = computeClientCalc(p, CFG || {});
       var tri = computeClientTriage(p, calc, CFG || {}, eligibility(p.age));
       var now = firebase.firestore.FieldValue.serverTimestamp();
       var db = firebase.firestore();
+      var docRef = db.collection("profiles").doc(user.uid);
 
-      var profileDoc = {
-        uid: user.uid,
-        answers: p,
-        calc: calc,
-        triage: tri,
-        status: "received",
-        consent: {
-          terms: true,
-          health: true,
-          version: "v1-2026-11",
-          at: now
-        },
-        createdAt: now,
-        updatedAt: now
-      };
+      var writePromise;
+      if (hasExistingProfile && existingProfileDoc && (existingProfileDoc.status || "received") === "received") {
+        writePromise = docRef.update({
+          answers: p,
+          consent: {
+            terms: true,
+            health: true,
+            version: "v1-2026-11",
+            at: now
+          },
+          updatedAt: now
+        });
+      } else {
+        var profileDoc = {
+          uid: user.uid,
+          answers: p,
+          calc: calc,
+          triage: tri,
+          status: "received",
+          consent: {
+            terms: true,
+            health: true,
+            version: "v1-2026-11",
+            at: now
+          },
+          createdAt: now,
+          updatedAt: now
+        };
+        writePromise = docRef.set(profileDoc);
+      }
 
-      db.collection("profiles").doc(user.uid).set(profileDoc)
-        .then(function() {
+      writePromise
+        .then(function () {
           return db.collection("weights").doc(user.uid).collection("entries").doc("intake").set({
             weightKg: p.weightKg,
             source: "intake",
             date: now
-          }).catch(function() {});
+          }).catch(function () {});
         })
-        .then(function() {
-          try { sessionStorage.removeItem(storeKey()); } catch (e) {}
+        .then(function () {
+          clearStoredDrafts();
           location.replace("/summary");
         })
-        .catch(function(err) {
+        .catch(function (err) {
           console.error("[متوازي] خطأ عند حفظ الاستمارة في فايرستور:", err);
-          sending = false;
-          $("next").disabled = false;
-          $("next").textContent = "إرسال";
-          if (err && err.code === "permission-denied") {
-            $("err").textContent = "تعذّر الحفظ: يرجى التأكد من نشر وتفعيل قواعد Firestore في فايربيس.";
-          } else {
-            $("err").textContent = "تعذّر الإرسال، تأكد من اتصال الإنترنت وحاول مرة ثانية.";
-          }
+          resetSubmitButtons();
+          var msg = (err && err.code === "permission-denied")
+            ? "تعذّر حفظ التعديل حالياً — تأكد من اتصال الإنترنت أو تواصل مع الدعم."
+            : "تعذّر الإرسال، تأكد من اتصال الإنترنت وحاول مرة ثانية.";
+          if (onErrorCb) onErrorCb(msg);
+          else $("err").textContent = msg;
         });
     } catch (ex) {
       console.error("[متوازي] استثناء أثناء إعداد البيانات:", ex);
-      sending = false;
-      $("next").disabled = false;
-      $("next").textContent = "إرسال";
-      $("err").textContent = "حدث خطأ غير متوقع، حاول مرة ثانية.";
+      resetSubmitButtons();
+      var fallbackMsg = "حدث خطأ غير متوقع، حاول مرة ثانية.";
+      if (onErrorCb) onErrorCb(fallbackMsg);
+      else $("err").textContent = fallbackMsg;
     }
   }
 
@@ -753,13 +1478,17 @@
 
   function startForm(prefill) {
     if (prefill) {
-      try { sessionStorage.removeItem(storeKey()); } catch (e) {}
+      clearStoredDrafts();
       A = merge(blank(), prefill);
-      A.consent = { terms: false, health: false };
-      idx = 0;
+      A.consent = { terms: true, health: true };
+      idx = allDataStepsValid() ? stepIndex("review") : 0;
     } else {
       var i = restore();
-      if (!visible(i)) i = 0;
+      if (i < 0 || i >= STEPS.length || !visible(i)) i = 0;
+      if ((STEPS[i].id === "review" || STEPS[i].id === "account") && !allDataStepsValid()) {
+        i = firstInvalidDataStep();
+        if (i < 0) i = 0;
+      }
       idx = i;
     }
     history.replaceState({ step: idx }, "");
@@ -770,30 +1499,56 @@
 
   function start() {
     if (!window.Auth || !Auth.ready) { fail("الخدمة غير متاحة حالياً."); return; }
+    setupQuickLoginEvents();
+
+    var cfgPromise = loadConfig();
     var begun = false;
+
     Auth.onChange(function (u) {
-      if (!u) { location.replace("/login?next=" + encodeURIComponent("/start" + location.search)); return; }
-      if (begun) return;
+      if (inlineAuthBusy) return;
+      if (begun) {
+        UID = u ? u.uid : null;
+        updateHeaderAuthUI();
+        return;
+      }
       begun = true;
-      UID = u.uid;
+      UID = u ? u.uid : null;
+      updateHeaderAuthUI();
+
+      /* ١ — زائر جديد (غير مسجّل دخول): يفتح الاستمارة فوراً بدون إجباره على تسجيل الدخول أولاً */
+      if (!u) {
+        cfgPromise.then(function () {
+          startForm(null);
+          if (new URLSearchParams(location.search).get("edit") === "1") {
+            openQuickLogin();
+          }
+        }).catch(function (err) {
+          console.error("[متوازي] فشل تحميل إعداد الاستمارة:", err);
+          fail("تعذّر التحميل، حدّث الصفحة.");
+        });
+        return;
+      }
+
+      /* ٢ — مستخدم مسجّل دخول مسبقاً: نفحص إن كانت لديه استمارة سابقة لعرضها وإتاحة تعديلها */
       Promise.all([
-        loadConfig(),
+        cfgPromise,
         firebase.firestore().collection("profiles").doc(u.uid).get()
       ]).then(function (res) {
         var snap = res[1];
         if (snap.exists) {
-          var p = snap.data();
-          /* المستخدم عنده ملف سابق ➔ نفتح له الاستمارة للتعديل مع إظهار شريط التنبيه */
-          var notice = $("editNotice");
-          if (notice) {
-            notice.classList.remove("hidden");
-            notice.style.display = "block";
+          var p = snap.data() || {};
+          var guestDraft = readDraft(GUEST_KEY);
+          if (guestDraft && hasMeaningfulAnswers(guestDraft.a) && new URLSearchParams(location.search).get("edit") !== "1") {
+            A = merge(blank(), guestDraft.a);
+            showExistingIntakeChoiceCard(p);
+          } else {
+            loadExistingProfileForEdit(p);
           }
-          startForm(p.answers || null);
         } else {
           startForm(null);
           if (!A.name && u.displayName && !/@/.test(u.displayName)) {
             A.name = u.displayName.trim();
+            save();
             render();
           }
         }
@@ -806,5 +1561,6 @@
 
   $("next").addEventListener("click", onNext);
   $("back").addEventListener("click", onBack);
+  if ($("btnReturnReview")) $("btnReturnReview").addEventListener("click", onReturnToReview);
   window.addEventListener("load", start);
 })();

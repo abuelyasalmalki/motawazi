@@ -33,8 +33,8 @@ if (cfgErrors.length) {
    على terms.html أو privacy.html */
 const CONSENT_VERSION = "v1-2026-11";
 
-/* الطلب يُعاد إرساله (تعديل الإجابات) ما دام لم تبدأ مراجعته */
-const EDITABLE_STATUSES = ["received"];
+/* يُسمح للعميل بتعديل استمارته السابقة وإعادة إرسالها لمراجعة الأخصائي في كل الحالات */
+const EDITABLE_STATUSES = ["received", "under_review", "approved", "delivered"];
 
 exports.submitIntake = onCall(
   {
@@ -68,13 +68,15 @@ exports.submitIntake = onCall(
     const now = FieldValue.serverTimestamp();
 
     let result;
+    let isUpdate = false;
     await db.runTransaction(async (tx) => {
       const snap = await tx.get(profileRef);
       const prev = snap.exists ? snap.data() : null;
-      if (prev && EDITABLE_STATUSES.indexOf(prev.status) < 0) {
+      if (prev && prev.status && EDITABLE_STATUSES.indexOf(prev.status) < 0) {
         throw new HttpsError("failed-precondition",
           "طلبك قيد المراجعة — لتعديل بياناتك تواصل مع الأخصائي.", { code: "locked" });
       }
+      isUpdate = !!prev;
 
       const doc = {
         uid: uid,
@@ -92,6 +94,9 @@ exports.submitIntake = onCall(
         createdAt: prev && prev.createdAt ? prev.createdAt : now,
         updatedAt: now
       };
+      if (prev && prev.freeGrant) {
+        doc.freeGrant = true;
+      }
       /* استبدالٌ كامل لا دمج: فلا تبقى إجابةٌ قديمة عالقة من إرسالٍ سابق */
       tx.set(profileRef, doc);
 
@@ -133,11 +138,12 @@ exports.submitIntake = onCall(
         });
 
         const flagPrefix = tri.flagged ? "⚠️ [حالة خاصة] " : "📋 ";
+        const actionLabel = isUpdate ? "تعديل استمارة" : "استمارة جديدة";
         await Notify.sendResendEmail({
           apiKey: apiKey,
           from: String(cfg.RESEND_FROM.value() || "متوازي <onboarding@resend.dev>"),
           to: notifyTo,
-          subject: `${flagPrefix}استمارة جديدة: ${a.name} (${a.weightKg} كجم)`,
+          subject: `${flagPrefix}${actionLabel}: ${a.name} (${a.weightKg} كجم)`,
           html: html
         });
         logger.info("تم إرسال بريد الاستمارة للأخصائي", { uid: uid, to: notifyTo });
