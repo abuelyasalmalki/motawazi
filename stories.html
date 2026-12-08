@@ -32,19 +32,56 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "متوازي",
-        "item": "https://motawazi.com/"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "متوازي",
+            "item": "https://motawazi.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "قصص النجاح والتقييمات الموثقة",
+            "item": "https://motawazi.com/stories"
+          }
+        ]
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "قصص النجاح والتقييمات الموثقة",
-        "item": "https://motawazi.com/stories"
+        "@type": "CollectionPage",
+        "@id": "https://motawazi.com/stories#page",
+        "url": "https://motawazi.com/stories",
+        "name": "قصص النجاح والتقييمات الموثقة (40 تجربة) — متوازي",
+        "inLanguage": "ar-SA",
+        "description": "أرشيف موثق لـ 40 تجربة واقعية في نزول الوزن وكسر الثبات والالتزام بتنظيم الأكل والحركة اليومية. النتائج تختلف من شخص لآخر حسب الالتزام.",
+        "isPartOf": {
+          "@id": "https://motawazi.com/#website"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "name": "أبرز تجارب نزول الوزن وكسر الثبات",
+          "numberOfItems": 3,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "تجربة التزام بنزول 78 كجم (من 156 كجم إلى 78 كجم خلال 15 شهراً) مع ترتيب الأكل والرياضة — النتائج تختلف حسب الالتزام"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "تجربة كسر حاجز الـ 100 بنزول 57 كجم (من 143 كجم إلى 86 كجم) عبر التدرج والاستمرار — النتائج تختلف حسب الالتزام"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "تجربة نزول 55 كجم (من 143 كجم إلى 88 كجم خلال 11 شهراً) مع المشي وتنظيم أكل البيت — النتائج تختلف حسب الالتزام"
+            }
+          ]
+        }
       }
     ]
   }
@@ -454,7 +491,8 @@
         <span class="logo__text">متوازي</span>
       </a>
       <nav class="app-header__actions" aria-label="روابط سريعة">
-        <a href="/" class="btn btn--ghost" style="padding: 7px 12px; font-size: 0.86rem;">الرئيسية</a>
+        <a href="/" class="btn btn--ghost" style="padding: 7px 10px; font-size: 0.84rem;">الرئيسية</a>
+        <a href="/calculator" class="btn btn--ghost" style="padding: 7px 10px; font-size: 0.84rem;">حاسبة السعرات</a>
         <a href="/start" class="btn btn--primary" id="storiesHeaderCta" style="padding: 7px 16px; font-size: 0.88rem; font-weight: 800;">ابدأ الآن</a>
       </nav>
     </div>
@@ -624,7 +662,7 @@
   <footer class="app-footer">
     <div class="app-footer__inner">
       <span>© 2026 متوازي (motawazi.com)</span>
-      <nav aria-label="روابط قانونية"><a href="/terms">الشروط والأحكام</a><a href="/privacy">سياسة الخصوصية</a></nav>
+      <nav aria-label="روابط قانونية"><a href="/calculator">حاسبة السعرات</a><a href="/terms">الشروط والأحكام</a><a href="/privacy">سياسة الخصوصية</a></nav>
     </div>
   </footer>
 
