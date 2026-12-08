@@ -897,6 +897,18 @@
 
       function renderResult(inputs, res) {
         lastResult = { inputs: inputs, res: res };
+        try {
+          localStorage.setItem("mtz_user_calc", JSON.stringify({
+            kcal: res.kcal,
+            sex: inputs.sex,
+            age: inputs.age,
+            heightCm: inputs.heightCm,
+            weightKg: inputs.weightKg,
+            activity: inputs.activity,
+            goal: inputs.goal,
+            pace: inputs.pace
+          }));
+        } catch (e) {}
         var goalLabel = inputs.goal === "lose" ? "سعراتك اليومية المقترحة لنزول الوزن" : "سعراتك اليومية للمحافظة على وزنك";
         var shareText =
           "حسبت احتياجي اليومي في حاسبة متوازي ⚡\n" +
