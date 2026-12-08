@@ -18,6 +18,7 @@ mkdir -p "$OUT"
 PUBLIC_FILES=(
   index.html
   calculator.html
+  bmi.html
   login.html
   account.html
   plan.html
@@ -42,6 +43,7 @@ PUBLIC_FILES=(
   robots.txt
   sitemap.xml
   llms.txt
+  e7a4c9f12b8d46309a51c7e3b208f4d6.txt
   favicon.svg
 )
 

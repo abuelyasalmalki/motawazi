@@ -464,6 +464,7 @@ function renderFooterLinksHtml() {
     <a href="/" style="color:#0f766e; font-weight:800; text-decoration:none;">الرئيسية</a> ·
     <a href="/calories" style="color:#0f766e; font-weight:800; text-decoration:none;">دليل سعرات الأكلات (400 وجبة)</a> ·
     <a href="/calculator" style="color:#0f766e; font-weight:800; text-decoration:none;">حاسبة السعرات</a> ·
+    <a href="/bmi" style="color:#0f766e; font-weight:800; text-decoration:none;">حاسبة الوزن المثالي (BMI)</a> ·
     <a href="/stories" style="color:#0f766e; font-weight:800; text-decoration:none;">قصص النجاح</a> ·
     <a href="/start" style="color:#0f766e; font-weight:800; text-decoration:none;">ابدأ الاستمارة الصحية</a> ·
     <a href="/terms" style="color:#64748b; text-decoration:none;">الشروط</a> ·
@@ -1160,6 +1161,7 @@ function buildSitemap() {
   const urls = [
     { loc: "https://motawazi.com/", lastmod: TODAY, changefreq: "weekly", priority: "1.0" },
     { loc: "https://motawazi.com/calculator", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
+    { loc: "https://motawazi.com/bmi", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
     { loc: "https://motawazi.com/calories", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
     { loc: "https://motawazi.com/stories", lastmod: TODAY, changefreq: "monthly", priority: "0.9" },
     { loc: "https://motawazi.com/start", lastmod: TODAY, changefreq: "monthly", priority: "0.85" }

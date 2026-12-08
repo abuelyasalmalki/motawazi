@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCJPGDHS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>حاسبة الوزن المثالي للطول ومؤشر كتلة الجسم (BMI) — متوازي</title>
+  <meta name="description" content="احسب وزنك المثالي حسب طولك ومؤشر كتلة الجسم (BMI) مجاناً، واعرف كم كيلو يفصلك عن النطاق الصحي والمدة التقريبية الآمنة لنزول الوزن بدون حرمان.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="canonical" href="https://motawazi.com/bmi">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="متوازي">
+  <meta property="og:url" content="https://motawazi.com/bmi">
+  <meta property="og:title" content="حاسبة الوزن المثالي للطول ومؤشر كتلة الجسم (BMI) — متوازي">
+  <meta property="og:description" content="اعرف نطاق وزنك الصحي حسب الطول ومؤشر كتلة الجسم وكم كيلو يفصلك عن هدفك في ثوانٍ.">
+  <meta property="og:image" content="https://motawazi.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="حاسبة الوزن المثالي للطول ومؤشر كتلة الجسم (BMI) — متوازي">
+  <meta name="twitter:description" content="اعرف نطاق وزنك الصحي حسب الطول ومؤشر كتلة الجسم وكم كيلو يفصلك عن هدفك.">
+  <meta name="twitter:image" content="https://motawazi.com/og-image.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "متوازي",
+            "item": "https://motawazi.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "حاسبة الوزن المثالي وكتلة الجسم (BMI)",
+            "item": "https://motawazi.com/bmi"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://motawazi.com/bmi#app",
+        "name": "حاسبة الوزن المثالي ومؤشر كتلة الجسم (BMI) من متوازي",
+        "url": "https://motawazi.com/bmi",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ar-SA",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "SAR"
+        },
+        "description": "أداة مجانية لحساب مؤشر كتلة الجسم (BMI) ونطاق الوزن الصحي المناسب للطول للرجال والنساء البالغين مع تقدير الفارق عن الوزن المستهدف.",
+        "publisher": {
+          "@id": "https://motawazi.com/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "كيف يُحسب الوزن المثالي للطول ومؤشر كتلة الجسم (BMI)؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "يُحسب مؤشر كتلة الجسم بقسمة الوزن بالكيلوجرام على مربع الطول بالمتر. ويُعد النطاق الصحي للبالغين وفق منظمة الصحة العالمية بين مؤشر 18.5 و24.9، ومنه يُشتق نطاق الوزن الصحي المناسب لكل طول."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "كم كيلو أقدر أنزل في الشهر بشكل صحي وآمن بدون ترهل؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "المعدل التدريجي المتوازن في التغذية الإكلينيكية يتراوح غالباً بين 0.5 إلى 1 كيلوجرام أسبوعياً تقريباً (نحو 2 إلى 4 كجم شهرياً) عند الجمع بين عجز سعرات معتدل وتمارين مقاومة آمنة تحفظ الكتلة العضلية، وتختلف النتائج من شخص لآخر حسب الالتزام وطبيعة الجسم."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "هل مؤشر كتلة الجسم (BMI) يكفي وحده لتقييم الجسم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "مؤشر كتلة الجسم أداة فحص أولية مفيدة للبالغين، لكنه لا يفرّق بين وزن العضلات ووزن الدهون ولا يغني عن التقييم الصحي الشامل. لذلك في منصة متوازي يراجع أخصائي التغذية المرخص استمارتك الصحية الكاملة قبل اعتماد خطتك."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=20261126d">
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --accent: #f97316;
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    body.bmi-page {
+      background: #f8fafc;
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      color: var(--text-dark);
+      margin: 0;
+    }
+
+    .bmi-hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(15, 118, 110, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(249, 115, 22, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 20px 30px;
+      text-align: center;
+    }
+
+    .bmi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .bmi-hero h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin: 0 auto 10px;
+      max-width: 700px;
+    }
+
+    .bmi-hero p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 610px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .bmi-container {
+      max-width: 980px;
+      margin: 26px auto 56px;
+      padding: 0 16px;
+    }
+
+    .bmi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .bmi-grid { grid-template-columns: 1fr; }
+      .bmi-hero h1 { font-size: 1.5rem; }
+    }
+
+    .bmi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .bmi-card__title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 0 0 16px;
+    }
+
+    .bmi-field { margin-bottom: 16px; }
+    .bmi-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .bmi-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bmi-seg-btn {
+      appearance: none;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .bmi-seg-btn[aria-pressed="true"] {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .bmi-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .bmi-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .bmi-submit {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .bmi-submit:hover { background: var(--primary-dark); }
+
+    .bmi-err {
+      color: #dc2626;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 1.2em;
+    }
+
+    .bmi-res-card {
+      background: linear-gradient(165deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
+    }
+
+    .bmi-score-box {
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .bmi-score-num {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--primary);
+    }
+
+    .bmi-cat-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    /* شريط المؤشر البصري */
+    .bmi-scale-bar {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 32%, #10b981 62%, #38bdf8 100%);
+      margin: 14px 4px 22px;
+    }
+
+    .bmi-scale-marker {
+      position: absolute;
+      top: -5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      transform: translateX(50%);
+      transition: right 0.25s ease;
+    }
+
+    .bmi-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bmi-stat {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .bmi-stat span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .bmi-stat strong {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-top: 3px;
+    }
+
+    .bmi-bridge {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px;
+    }
+
+    .bmi-bridge h3 {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .bmi-bridge p {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .btn-bmi-start {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-bmi-start:hover { background: #ea580c; }
+
+    .bmi-share-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-wa {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1.5px solid #22c55e;
+      color: #15803d;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .bmi-table-card {
+      margin-top: 30px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .bmi-table-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      font-weight: 900;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .ref-table th, .ref-table td {
+      text-align: right;
+      padding: 10px 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .ref-table th {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body class="bmi-page">
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="/" class="logo" aria-label="متوازي — الرئيسية">
+        <span class="logo__symbol" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="21" cy="9" r="2.5" fill="#0F766E"/>
+            <circle cx="25" cy="13" r="2.5" fill="#F97316"/>
+          </svg>
+        </span>
+        <span class="logo__text">متوازي</span>
+      </a>
+      <nav class="app-header__actions" aria-label="روابط سريعة">
+        <a href="/calories">دليل السعرات</a>
+        <a href="/calculator">حاسبة السعرات</a>
+        <a href="/start" class="btn btn--primary" style="padding:7px 14px; font-size:0.84rem; color:#fff;">ابدأ خطتك</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="bmi-hero">
+    <div class="bmi-badge">⚖️ أداة فحص الوزن المثالي وكتلة الجسم (BMI)</div>
+    <h1>حاسبة الوزن المثالي للطول ومؤشر كتلة الجسم</h1>
+    <p>اعرف نطاق وزنك الصحي المناسب لطولك، وكم كيلو يفصلك عن هدفك، والمدة التقريبية الواقعية للوصول إليه بنظام متوازن بدون حرمان.</p>
+  </section>
+
+  <main class="bmi-container">
+    <div class="bmi-grid">
+      <div class="bmi-card">
+        <h2 class="bmi-card__title">📏 أدخل طولك ووزنك الحالي</h2>
+
+        <div class="bmi-field">
+          <span class="bmi-label">الجنس</span>
+          <div class="bmi-seg" role="group" aria-label="الجنس">
+            <button type="button" class="bmi-seg-btn" data-sex="male" aria-pressed="true">ذكر</button>
+            <button type="button" class="bmi-seg-btn" data-sex="female" aria-pressed="false">أنثى</button>
+          </div>
+        </div>
+
+        <div class="bmi-field">
+          <label class="bmi-label" for="b_age">العمر (سنة)</label>
+          <input class="bmi-input" id="b_age" type="text" inputmode="numeric" dir="ltr" value="30" placeholder="مثال: 30">
+        </div>
+
+        <div class="bmi-field">
+          <label class="bmi-label" for="b_height">الطول (سم)</label>
+          <input class="bmi-input" id="b_height" type="text" inputmode="decimal" dir="ltr" value="168" placeholder="مثال: 168">
+        </div>
+
+        <div class="bmi-field">
+          <label class="bmi-label" for="b_weight">الوزن الحالي (كجم)</label>
+          <input class="bmi-input" id="b_weight" type="text" inputmode="decimal" dir="ltr" value="86" placeholder="مثال: 86">
+        </div>
+
+        <button type="button" class="bmi-submit" id="btnCalcBmi">احسب وزني المثالي الآن ⚖️</button>
+        <div class="bmi-err" id="bmiErr" role="alert"></div>
+      </div>
+
+      <div class="bmi-res-card" id="bmiResCard" aria-live="polite">
+        <div id="bmiResBody"></div>
+      </div>
+    </div>
+
+    <!-- جدول مرجعي قابل للأرشفة لكلمات "الوزن المثالي حسب الطول" -->
+    <section class="bmi-table-card" aria-labelledby="tbl-ideal-h">
+      <h2 id="tbl-ideal-h">جدول نطاق الوزن الصحي حسب الطول للبالغين (مؤشر كتلة 18.5 – 24.9)</h2>
+      <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-muted); line-height:1.7;">يوضّح الجدول التالي النطاق الصحي التقديري للوزن بالكيلوجرام حسب الطول بالسنتيمتر للبالغين، مع متوسط الوزن المتوازن في منتصف النطاق:</p>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>الطول (سم)</th>
+              <th>الحد الأدنى الصحي</th>
+              <th>الوزن المتوسط المتوازن</th>
+              <th>الحد الأعلى الصحي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>155 سم</strong></td><td>44.5 كجم</td><td>53 كجم</td><td>59.8 كجم</td></tr>
+            <tr><td><strong>160 سم</strong></td><td>47.4 كجم</td><td>56.5 كجم</td><td>63.7 كجم</td></tr>
+            <tr><td><strong>165 سم</strong></td><td>50.4 كجم</td><td>60 كجم</td><td>67.8 كجم</td></tr>
+            <tr><td><strong>170 سم</strong></td><td>53.5 كجم</td><td>63.5 كجم</td><td>72.0 كجم</td></tr>
+            <tr><td><strong>175 سم</strong></td><td>56.7 كجم</td><td>67.5 كجم</td><td>76.3 كجم</td></tr>
+            <tr><td><strong>180 سم</strong></td><td>59.9 كجم</td><td>71.5 كجم</td><td>80.7 كجم</td></tr>
+            <tr><td><strong>185 سم</strong></td><td>63.3 كجم</td><td>75.5 كجم</td><td>85.2 كجم</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- أسئلة شائعة -->
+    <section class="bmi-table-card" aria-labelledby="bmi-faq-h">
+      <h2 id="bmi-faq-h">أسئلة شائعة حول الوزن المثالي ونزول الوزن</h2>
+      <div style="border-bottom:1px solid #f1f5f9; padding:10px 0;">
+        <h3 style="margin:0 0 5px; font-size:0.95rem; font-weight:800;">هل لازم أوصل لنفس رقم «الوزن المثالي» بالضبط؟</h3>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-muted); line-height:1.7;">لا، الوزن الصحي هو <strong>نطاق مرن</strong> وليس رقماً واحداً جامداً. كثير من المشتركين يشعرون بأفضل نشاط وشكل وتناسق عند الوصول للثلث الأعلى من النطاق الصحي مع الحفاظ على الكتلة العضلية بتمارين المقاومة.</p>
+      </div>
+      <div style="border-bottom:1px solid #f1f5f9; padding:10px 0;">
+        <h3 style="margin:0 0 5px; font-size:0.95rem; font-weight:800;">كم سعرة أحتاج يومياً عشان أوصل لوزني الصحي؟</h3>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-muted); line-height:1.7;">يمكنك معرفة احتياجك اليومي فوراً عبر <a href="/calculator" style="color:var(--primary); font-weight:800;">حاسبة السعرات الحرارية المجانية</a>، أو تصفّح <a href="/calories" style="color:var(--primary); font-weight:800;">دليل سعرات الـ 400 أكلة سعودية ومطاعم</a>، أو البدء مباشرة بتعبئة استمارتك في متوازي.</p>
+      </div>
+      <div style="padding-top:10px;">
+        <h3 style="margin:0 0 5px; font-size:0.95rem; font-weight:800;">كيف يساعدني متوازي لو كان مؤشر كتلة الجسم عندي مرتفعاً؟</h3>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-muted); line-height:1.7;">في الأوزان العالية، القفز والتمارين الأرضية قد تجهد الركب، والدايت القاسي يسبب ثبات الوزن. متوازي يجمع لك أكل بيتك موزوناً مع تمارين آمنة للمفاصل بدون نزول للأرض، وبمراجعة مباشرة من أخصائي التغذية ومدرب اللياقة.</p>
+      </div>
+    </section>
+
+    <div style="text-align:center; margin-top:24px; font-size:0.84rem; color:var(--text-muted);">
+      <a href="/" style="color:var(--primary); font-weight:800; text-decoration:none;">الرئيسية</a> ·
+      <a href="/calories" style="color:var(--primary); font-weight:800; text-decoration:none;">دليل سعرات الأكلات (400 وجبة)</a> ·
+      <a href="/calculator" style="color:var(--primary); font-weight:800; text-decoration:none;">حاسبة السعرات</a> ·
+      <a href="/stories" style="color:var(--primary); font-weight:800; text-decoration:none;">قصص النجاح</a> ·
+      <a href="/start" style="color:var(--primary); font-weight:800; text-decoration:none;">ابدأ الاستمارة الصحية</a> ·
+      <a href="/terms" style="color:var(--text-muted); text-decoration:none;">الشروط</a> ·
+      <a href="/privacy" style="color:var(--text-muted); text-decoration:none;">الخصوصية</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var CFG = null;
+      var sex = "male";
+      function $(id) { return document.getElementById(id); }
+
+      function toNum(v) {
+        var s = String(v == null ? "" : v).trim()
+          .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+          .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+          .replace(/[٫,]/g, ".");
+        if (!s) return NaN;
+        var n = Number(s);
+        return isFinite(n) ? n : NaN;
+      }
+
+      function categoryInfo(bmi) {
+        if (bmi < 18.5) return { label: "أقل من النطاق الطبيعي (نحافة)", bg: "#e0f2fe", color: "#0369a1" };
+        if (bmi < 25) return { label: "ضمن نطاق الوزن الصحي ✓", bg: "#dcfce7", color: "#15803d" };
+        if (bmi < 30) return { label: "زيادة في الوزن", bg: "#fef3c7", color: "#b45309" };
+        if (bmi < 35) return { label: "سمنة (الدرجة الأولى)", bg: "#ffedd5", color: "#c2410c" };
+        return { label: "سمنة تتطلب عناية مختصة", bg: "#fee2e2", color: "#b91c1c" };
+      }
+
+      function markerRightPct(bmi) {
+        /* تدريج بصري من BMI 15 (يمين 5%) إلى BMI 42 (يسار 95%) في اتجاه RTL */
+        var clamped = Math.max(15, Math.min(42, bmi));
+        /* في شريطنا من اليسار لليمين: أحمر (سمنة) يسار 0%، أخضر يمين؛ لذا في RTL نضع النحافة يمين والسمنة يسار */
+        var pctFromRight = ((clamped - 15) / (42 - 15)) * 90 + 5;
+        return Math.round(pctFromRight);
+      }
+
+      function prefillAndStart(data) {
+        try {
+          var existing = JSON.parse(sessionStorage.getItem("mtz_intake_guest") || "null");
+          var a = (existing && existing.a) ? existing.a : {
+            name: "", phone: "",
+            country: "SA", sex: "", age: "", heightCm: "", weightKg: "",
+            goal: "", pace: "", targetKg: "", activity: "",
+            health: { diabetes: null, hypertension: null, heart: null, kidneyLiver: null,
+                      pregnancy: null, surgery: null, eatingDisorder: null },
+            surgeryNote: "",
+            medications: { has: null, text: "" },
+            allergies: { has: null, text: "" },
+            dislikes: "", vegetarian: null,
+            consent: { terms: false, health: false },
+            guardian: { name: "", relation: "", phone: "", consent: false }
+          };
+          if (!a.country) a.country = "SA";
+          a.sex = data.sex;
+          a.age = String(data.age);
+          a.heightCm = String(data.heightCm);
+          a.weightKg = String(data.weightKg);
+          if (data.needLoseKg > 0) {
+            a.goal = "lose";
+            a.pace = "moderate";
+            a.targetKg = String(data.suggestedTargetKg);
+          } else {
+            a.goal = "maintain";
+            a.pace = "";
+            a.targetKg = "";
+          }
+          /* نقف عند خطوة النشاط اليومي (6) لأن الطول والوزن والهدف والوزن المستهدف تعبّأت */
+          sessionStorage.setItem("mtz_intake_guest", JSON.stringify({ a: a, i: 6 }));
+        } catch (e) {}
+        window.location.href = "/start";
+      }
+
+      function calculate(scrollMobile) {
+        $("bmiErr").textContent = "";
+        var minAge = (CFG && CFG.minAge) || 18;
+        var L = (CFG && CFG.limits) || { age: [13, 100], heightCm: [120, 230], weightKg: [30, 300] };
+
+        var age = toNum($("b_age").value);
+        var h = toNum($("b_height").value);
+        var w = toNum($("b_weight").value);
+
+        if (!Number.isInteger(age) || age < minAge || age > L.age[1]) {
+          $("bmiErr").textContent = "هذه الحاسبة للبالغين من عمر " + minAge + " إلى " + L.age[1] + " سنة.";
+          return;
+        }
+        if (!(h >= L.heightCm[0] && h <= L.heightCm[1])) {
+          $("bmiErr").textContent = "أدخل الطول بالسنتيمتر بين " + L.heightCm[0] + " و" + L.heightCm[1] + " سم.";
+          return;
+        }
+        if (!(w >= L.weightKg[0] && w <= L.weightKg[1])) {
+          $("bmiErr").textContent = "أدخل الوزن بالكيلوجرام بين " + L.weightKg[0] + " و" + L.weightKg[1] + " كجم.";
+          return;
+        }
+
+        var m = h / 100;
+        var bmi = Math.round((w / (m * m)) * 10) / 10;
+        var minHealthy = Math.round(18.5 * m * m * 10) / 10;
+        var maxHealthy = Math.round(24.9 * m * m * 10) / 10;
+        var midHealthy = Math.round(22.0 * m * m);
+
+        var needLoseKg = w > maxHealthy ? Math.round((w - maxHealthy) * 10) / 10 : 0;
+        /* هدف مرحلي ذكي ومحفّز: الأعلى الصحي أو أقل بـ 2 كجم من الوزن الحالي إن كان داخل النطاق ويرغب بالتحسين */
+        var suggestedTargetKg = needLoseKg > 0 ? Math.round(maxHealthy) : midHealthy;
+        if (suggestedTargetKg >= w) suggestedTargetKg = Math.max(Math.ceil(minHealthy), Math.floor(w - 2));
+
+        var estWeeksMin = needLoseKg > 0 ? Math.max(2, Math.round(needLoseKg / 0.9)) : 0;
+        var estWeeksMax = needLoseKg > 0 ? Math.max(3, Math.round(needLoseKg / 0.5)) : 0;
+
+        var cat = categoryInfo(bmi);
+        var rightPct = markerRightPct(bmi);
+
+        var diffTitle = needLoseKg > 0 ? "الفارق لدخول النطاق الصحي" : "حالة وزنك الحالي";
+        var diffVal = needLoseKg > 0 ? ("−" + needLoseKg + " كجم") : "ضمن النطاق ✓";
+
+        var timelineBox = needLoseKg > 0
+          ? '<div style="background:#ffffff; border:1px dashed #99f6e4; border-radius:12px; padding:11px 12px; margin-bottom:14px; font-size:0.86rem; line-height:1.6;">' +
+              '🗓️ <strong>المدة التدريجية الواقعية للوصول للنطاق الصحي (' + Math.round(maxHealthy) + ' كجم):</strong> ' +
+              'نحو <strong>' + estWeeksMin + ' إلى ' + estWeeksMax + ' أسبوعاً</strong> تقريباً بمعدل متوازن يحفظ العضلات بدون تجويع.' +
+            '</div>'
+          : '';
+
+        var reviewAlert = (CFG && CFG.bmi && (bmi < CFG.bmi.reviewBelow || bmi >= CFG.bmi.reviewAtOrAbove))
+          ? '<div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:10px 12px; margin-bottom:14px; font-size:0.82rem; color:#9a3412; font-weight:700;">👨‍⚕️ في متوازي تُحوّل حالتك مباشرة لمراجعة خاصة من أخصائي التغذية المرخص لبناء خطة آمنة تماماً لوضعك.</div>'
+          : '';
+
+        var waText =
+          "حسبت نطاق وزني الصحي في حاسبة متوازي ⚖️\n" +
+          "📊 مؤشر كتلة الجسم (BMI): " + bmi + "\n" +
+          "🎯 نطاق الوزن الصحي لطولي: " + minHealthy + " – " + maxHealthy + " كجم\n\n" +
+          "احسب وزنك المثالي لطولك مجاناً:\nhttps://motawazi.com/bmi";
+
+        $("bmiResBody").innerHTML =
+          '<div class="bmi-score-box">' +
+            '<span style="font-size:0.84rem; font-weight:800; color:var(--text-muted); display:block;">مؤشر كتلة الجسم (BMI)</span>' +
+            '<div class="bmi-score-num">' + bmi + '</div>' +
+            '<span class="bmi-cat-pill" style="background:' + cat.bg + '; color:' + cat.color + ';">' + cat.label + '</span>' +
+            '<div class="bmi-scale-bar" aria-hidden="true">' +
+              '<span class="bmi-scale-marker" style="right:' + rightPct + '%;"></span>' +
+            '</div>' +
+            '<div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); font-weight:700;">' +
+              '<span>نحافة</span><span>نطاق صحي</span><span>زيادة</span><span>سمنة</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bmi-stats-grid">' +
+            '<div class="bmi-stat"><span>نطاق الوزن الصحي لطولك</span><strong>' + minHealthy + ' – ' + maxHealthy + ' كجم</strong></div>' +
+            '<div class="bmi-stat"><span>' + diffTitle + '</span><strong>' + diffVal + '</strong></div>' +
+          '</div>' +
+          timelineBox +
+          reviewAlert +
+          '<div class="bmi-bridge">' +
+            '<h3>جاهز تبدأ خطة متوازية توصلك لوزنك الصحي بدون حرمان؟</h3>' +
+            '<p>ننقل طولك ووزنك وهدفك تلقائياً للاستمارة، ليفصّل لك أخصائي التغذية ومدرب اللياقة جدول أكل بيتك ومسار تمارين آمن لمفاصلك.</p>' +
+            '<button type="button" class="btn-bmi-start" id="btnBmiToStart">' +
+              '<span>ابدأ خطتي نحو ' + (needLoseKg > 0 ? (Math.round(maxHealthy) + " كجم") : "الحفاظ على وزني") + '</span>' +
+              '<span>←</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="bmi-share-row">' +
+            '<a class="btn-wa" href="https://wa.me/?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener noreferrer">📲 مشاركة النتيجة في واتساب</a>' +
+            '<a class="btn-wa" href="/calculator" style="border-color:var(--primary-border); color:var(--primary-dark);">🧮 احسب سعراتي</a>' +
+          '</div>' +
+          '<p style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin:12px 0 0; line-height:1.6;">تقدير إرشادي للبالغين (18+)، والنتائج والمدة الفعلية تختلف من شخص لآخر حسب الالتزام والبيانات الصحية.</p>';
+
+        var btnStart = $("btnBmiToStart");
+        if (btnStart) {
+          btnStart.addEventListener("click", function () {
+            prefillAndStart({
+              sex: sex,
+              age: age,
+              heightCm: Math.round(h * 10) / 10,
+              weightKg: Math.round(w * 10) / 10,
+              needLoseKg: needLoseKg,
+              suggestedTargetKg: suggestedTargetKg
+            });
+          });
+        }
+
+        if (scrollMobile && window.innerWidth < 840) {
+          $("bmiResCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      document.querySelectorAll("[data-sex]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-sex]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          sex = btn.getAttribute("data-sex");
+          calculate(false);
+        });
+      });
+
+      $("btnCalcBmi").addEventListener("click", function () { calculate(true); });
+
+      fetch("/config/nutrition.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (cfg) { CFG = cfg; calculate(false); })
+        .catch(function () { calculate(false); });
+    })();
+  </script>
+</body>
+</html>
