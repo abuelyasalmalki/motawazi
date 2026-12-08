@@ -65,8 +65,11 @@ cp "$ROOT/config/workouts.json"            "$OUT/config/workouts.json"
 [ -d "$ROOT/assets" ] && cp -R "$ROOT/assets" "$OUT/assets"
 [ -d "$ROOT/img" ]    && cp -R "$ROOT/img"    "$OUT/img"
 
+# توليد صفحات الأرشفة البرمجية (دليل سعرات الـ 400 وجبة + التصنيفات + تحديث dist/sitemap.xml)
+node "$ROOT/scripts/build_seo_pages.js"
+
 # حارس أمان: لا يتسرّب إلى dist ما ليس واجهة.
-for forbidden in functions tests .github firestore.rules firebase.json .firebaserc \
+for forbidden in functions scripts tests .github firestore.rules firebase.json .firebaserc \
                  CLAUDE.md STACK.md build_site.sh; do
   if [ -e "$OUT/$forbidden" ]; then
     echo "خطأ: تسرّب ملف محظور إلى dist/$forbidden — أُلغي البناء." >&2
