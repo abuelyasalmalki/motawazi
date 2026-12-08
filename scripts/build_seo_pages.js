@@ -953,6 +953,175 @@ function buildIndividualMealPages() {
       color: var(--text-muted);
       line-height: 1.7;
     }
+    /* شريط ضبط الحصة التفاعلي ومطابقة الجسم */
+    .portion-scaler-bar {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .portion-scaler-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .portion-scaler-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .portion-active-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .portion-btns-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .portion-btn {
+      appearance: none;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .portion-btn:hover {
+      border-color: var(--primary);
+    }
+    .portion-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .portion-btn--fit {
+      border-color: #fdba74;
+      background: #fff7ed;
+      color: #c2410c;
+    }
+    .portion-btn--fit.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .body-fit-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--primary-border);
+    }
+    .body-fit-drawer.is-open {
+      display: block;
+    }
+    .bf-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      align-items: end;
+    }
+    @media (max-width: 760px) {
+      .bf-inputs-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .bf-inputs-grid .bf-act-col {
+        grid-column: 1 / -1;
+      }
+    }
+    .bf-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .bf-input, .bf-select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text-dark);
+    }
+    .bf-apply-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .bf-apply-btn:hover { background: var(--primary-dark); }
+    .bf-result-banner {
+      display: none;
+      margin-top: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+    .bf-result-banner.is-visible {
+      display: block;
+    }
+    .bf-upsell-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .bf-upsell-btn:hover { background: #ea580c; }
+    .weight-scaled-val {
+      font-weight: 800;
+      color: var(--primary-dark);
+      transition: background 0.2s ease;
+    }
+    .weight-scaled-val.is-changed {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
   `;
 
   allMeals.forEach((meal) => {
@@ -1022,9 +1191,11 @@ function buildIndividualMealPages() {
     const weightsRowsHtml = (meal.scaleWeights || []).map((w) => `
       <tr>
         <td><strong>${esc(w.item)}</strong></td>
-        <td>${esc(w.weight)}</td>
-        <td>${esc(w.household)}</td>
+        <td><span class="weight-scaled-val" data-base-weight="${esc(w.weight)}">${esc(w.weight)}</span></td>
+        <td><span data-base-house="${esc(w.household)}">${esc(w.household)}</span></td>
       </tr>`).join("");
+
+    const mealRatio = { breakfast: 0.25, lunch: 0.40, dinner: 0.25, snack: 0.10 }[meal.category] || 0.30;
 
     const stepsHtml = (meal.preparationSteps || []).map((s) =>
       `<li>${esc(s)}</li>`
@@ -1055,7 +1226,14 @@ function buildIndividualMealPages() {
       <span>${esc(meal.name)}</span>
     </nav>
 
-    <article class="meal-detail-card">
+    <article class="meal-detail-card" id="mealCardRoot"
+             data-base-kcal="${meal.baseCalories}"
+             data-base-p="${meal.macros.protein}"
+             data-base-c="${meal.macros.carbs}"
+             data-base-f="${meal.macros.fat}"
+             data-meal-ratio="${mealRatio}"
+             data-meal-cat-ar="${esc(cm.fullAr)}"
+             data-meal-name="${esc(meal.name)}">
       <div class="meal-detail-top">
         <div>
           <span class="cal-pill-badge" style="margin-bottom:4px;">${cm.icon} ${esc(cm.fullAr)} · حصة موزونة للدايت</span>
@@ -1063,37 +1241,98 @@ function buildIndividualMealPages() {
           <p class="meal-detail-desc">${esc(meal.description)}</p>
         </div>
         <div class="kcal-big-badge" aria-label="إجمالي السعرات الحرارية">
-          <span class="kcal-big-badge__num">${meal.baseCalories}</span>
-          <span class="kcal-big-badge__lbl">سعرة حرارية</span>
+          <span class="kcal-big-badge__num" id="dispKcal">${meal.baseCalories}</span>
+          <span class="kcal-big-badge__lbl" id="dispKcalLbl">سعرة حرارية</span>
         </div>
       </div>
 
       <div class="detail-macros-row" aria-label="توزيع الماكروز">
         <div class="detail-macro-pill">
           <span>🥩 البروتين</span>
-          <strong>${meal.macros.protein} جم</strong>
+          <strong id="dispP">${meal.macros.protein} جم</strong>
         </div>
         <div class="detail-macro-pill">
           <span>🌾 الكربوهيدرات</span>
-          <strong>${meal.macros.carbs} جم</strong>
+          <strong id="dispC">${meal.macros.carbs} جم</strong>
         </div>
         <div class="detail-macro-pill">
           <span>🥑 الدهون</span>
-          <strong>${meal.macros.fat} جم</strong>
+          <strong id="dispF">${meal.macros.fat} جم</strong>
         </div>
       </div>
+
+      <!-- أداة ضبط الحصة التفاعلية ومطابقة سعرات الجسم -->
+      <section class="portion-scaler-bar" aria-label="ضبط مقادير وسعرات الوجبة على احتياجك">
+        <div class="portion-scaler-head">
+          <span class="portion-scaler-title">🎚️ ما تناسبك الـ ${meal.baseCalories} سعرة؟ اضبط الحصة والمقادير فوراً:</span>
+          <span class="portion-active-pill" id="portionActiveLabel">الحصة القياسية (100%)</span>
+        </div>
+        <div class="portion-btns-row" role="group" aria-label="خيارات حجم الحصة">
+          <button type="button" class="portion-btn" data-mult="0.75">حصة خفيفة (−25%)</button>
+          <button type="button" class="portion-btn is-active" data-mult="1">الحصة القياسية</button>
+          <button type="button" class="portion-btn" data-mult="1.25">حصة أكبر (+25%)</button>
+          <button type="button" class="portion-btn" data-mult="1.5">حصة مشبعة (+50%)</button>
+          <button type="button" class="portion-btn portion-btn--fit" id="btnToggleBodyFit">🎯 اضبطها على مقاس جسمي</button>
+        </div>
+
+        <!-- شريط الترحيب التلقائي لمن سبق له حساب سعراته في الموقع -->
+        <div id="savedCalcQuickBar" style="display:none; margin-top:10px; padding:9px 12px; background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; font-size:0.84rem; font-weight:700; color:#9a3412; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <span id="savedCalcQuickText"></span>
+          <button type="button" id="btnApplySavedCalc" style="background:#f97316; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-family:inherit; font-size:0.8rem; font-weight:800; cursor:pointer;">اضبط المقادير على سعراتي ⚡</button>
+        </div>
+
+        <!-- درج إدخال بيانات الجسم لضبط الحصة تلقائياً -->
+        <div class="body-fit-drawer" id="bodyFitDrawer">
+          <p style="margin:0 0 10px; font-size:0.84rem; color:var(--text-muted); font-weight:700;">أدخل بياناتك في ثوانٍ لنحسب احتياجك اليومي ونعدّل أوزان «${esc(meal.name)}» في الجدول أدناه لتناسب سعراتك بالضبط:</p>
+          <div class="bf-inputs-grid">
+            <div class="bf-field">
+              <label for="bf_sex">الجنس</label>
+              <select id="bf_sex" class="bf-select">
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+              </select>
+            </div>
+            <div class="bf-field">
+              <label for="bf_age">العمر</label>
+              <input id="bf_age" class="bf-input" type="text" inputmode="numeric" dir="ltr" value="30" placeholder="30">
+            </div>
+            <div class="bf-field">
+              <label for="bf_h">الطول (سم)</label>
+              <input id="bf_h" class="bf-input" type="text" inputmode="decimal" dir="ltr" value="170" placeholder="170">
+            </div>
+            <div class="bf-field">
+              <label for="bf_w">الوزن (كجم)</label>
+              <input id="bf_w" class="bf-input" type="text" inputmode="decimal" dir="ltr" value="85" placeholder="85">
+            </div>
+            <div class="bf-field bf-act-col">
+              <label for="bf_act">النشاط اليومي</label>
+              <select id="bf_act" class="bf-select">
+                <option value="sedentary">خامل (مكتبي)</option>
+                <option value="light" selected>خفيف (1–3 أيام)</option>
+                <option value="moderate">متوسط (3–5 أيام)</option>
+                <option value="high">عالي (6–7 أيام)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="bf-apply-btn" id="btnCalcMealFit">احسب واضبط مقادير هذي الأكلة لجسمي ⚡</button>
+          <div id="bfErr" style="color:#dc2626; font-size:0.8rem; font-weight:700; margin-top:6px;"></div>
+        </div>
+
+        <!-- نتيجة التخصيص + جسر البيع الذكي لاشتراك متوازي -->
+        <div class="bf-result-banner" id="bfResultBanner"></div>
+      </section>
 
       <div class="detail-two-cols">
         <section class="detail-subbox" aria-labelledby="portion-h">
           <h2 id="portion-h">⚖️ الحصة الموزونة (بالميزان والمقياس المنزلي)</h2>
-          <p style="margin:0 0 10px; font-size:0.88rem; color:#0f766e; font-weight:800;">الحصة الكاملة: ${esc(meal.portion)}</p>
+          <p id="portionSummaryLine" data-base-portion="${esc(meal.portion)}" style="margin:0 0 10px; font-size:0.88rem; color:#0f766e; font-weight:800;">الحصة الكاملة: ${esc(meal.portion)}</p>
           ${weightsRowsHtml ? `
           <table class="weights-table">
             <thead>
               <tr><th>المكوّن</th><th>وزن الميزان</th><th>المقياس المنزلي</th></tr>
             </thead>
             <tbody>${weightsRowsHtml}</tbody>
-          </table>` : `<p style="font-size:0.88rem;">${esc(meal.scaleWeightText || meal.portion)}</p>`}
+          </table>` : `<p style="font-size:0.88rem;" id="fallbackScaleText" data-base-scale="${esc(meal.scaleWeightText || meal.portion)}">${esc(meal.scaleWeightText || meal.portion)}</p>`}
         </section>
 
         <section class="detail-subbox" aria-labelledby="steps-h">
@@ -1106,7 +1345,7 @@ function buildIndividualMealPages() {
 
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-top:12px; border-top:1px solid #f1f5f9;">
         <div class="tags-wrap" style="margin-top:0;">${tagsHtml}</div>
-        <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; background:#f0fdf4; border:1px solid #86efac; color:#15803d; text-decoration:none; padding:8px 14px; border-radius:10px; font-size:0.84rem; font-weight:800;">📲 شارك البطاقة في واتساب</a>
+        <a href="${waHref}" id="waShareMealLink" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; background:#f0fdf4; border:1px solid #86efac; color:#15803d; text-decoration:none; padding:8px 14px; border-radius:10px; font-size:0.84rem; font-weight:800;">📲 شارك البطاقة في واتساب</a>
       </div>
     </article>
 
@@ -1147,6 +1386,231 @@ function buildIndividualMealPages() {
     <p class="legal-line">القيم الغذائية تقديرية للحصة الموضحة، وتختلف باختلاف المكونات وطريقة الطهي. النتائج تختلف من شخص لآخر حسب الالتزام والحالة الصحية.</p>
     ${renderFooterLinksHtml()}
   </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var root = document.getElementById("mealCardRoot");
+      if (!root) return;
+
+      var baseKcal = Number(root.getAttribute("data-base-kcal")) || 400;
+      var baseP = Number(root.getAttribute("data-base-p")) || 0;
+      var baseC = Number(root.getAttribute("data-base-c")) || 0;
+      var baseF = Number(root.getAttribute("data-base-f")) || 0;
+      var mealRatio = Number(root.getAttribute("data-meal-ratio")) || 0.3;
+      var mealCatAr = root.getAttribute("data-meal-cat-ar") || "هذه الوجبة";
+      var mealName = root.getAttribute("data-meal-name") || "";
+      var CFG = null;
+
+      function $(id) { return document.getElementById(id); }
+
+      function toNum(v) {
+        var s = String(v == null ? "" : v).trim()
+          .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+          .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+          .replace(/[٫,]/g, ".");
+        if (!s) return NaN;
+        var n = Number(s);
+        return isFinite(n) ? n : NaN;
+      }
+
+      /* تقريب أوزان الميزان لأقرب 5 جم للأوزان الكبيرة ولأقرب 1 جم للأوزان الصغيرة */
+      function scaleWeightString(str, mult) {
+        if (Math.abs(mult - 1) < 0.02) return str;
+        return String(str).replace(/(\\d+(?:\\.\\d+)?)(\\s*(?:جم|مل|جرام|كجم))/g, function (_, numStr, unit) {
+          var v = Number(numStr) * mult;
+          var rounded = v >= 35 ? Math.round(v / 5) * 5 : Math.max(1, Math.round(v));
+          return rounded + unit;
+        });
+      }
+
+      function applyMultiplier(mult, labelText) {
+        var newKcal = Math.round((baseKcal * mult) / 5) * 5;
+        var newP = Math.round(baseP * mult);
+        var newC = Math.round(baseC * mult);
+        var newF = Math.round(baseF * mult);
+
+        $("dispKcal").textContent = newKcal;
+        $("dispP").textContent = newP + " جم";
+        $("dispC").textContent = newC + " جم";
+        $("dispF").textContent = newF + " جم";
+        $("portionActiveLabel").textContent = labelText;
+
+        var changed = Math.abs(mult - 1) >= 0.03;
+        document.querySelectorAll("[data-base-weight]").forEach(function (el) {
+          var orig = el.getAttribute("data-base-weight");
+          el.textContent = scaleWeightString(orig, mult);
+          el.classList.toggle("is-changed", changed);
+        });
+
+        var sumLine = $("portionSummaryLine");
+        if (sumLine) {
+          var basePortion = sumLine.getAttribute("data-base-portion");
+          var pct = Math.round(mult * 100);
+          sumLine.textContent = changed
+            ? ("الحصة المعدّلة (" + pct + "% من القياسية): عدّلنا أوزان الميزان في الجدول أدناه لتطابق " + newKcal + " سعرة")
+            : ("الحصة الكاملة: " + basePortion);
+        }
+
+        var fb = $("fallbackScaleText");
+        if (fb) {
+          fb.textContent = scaleWeightString(fb.getAttribute("data-base-scale"), mult);
+        }
+        return newKcal;
+      }
+
+      var multBtns = document.querySelectorAll(".portion-btn[data-mult]");
+      multBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          multBtns.forEach(function (b) { b.classList.remove("is-active"); });
+          $("btnToggleBodyFit").classList.remove("is-active");
+          btn.classList.add("is-active");
+          var m = Number(btn.getAttribute("data-mult")) || 1;
+          var pct = Math.round(m * 100);
+          applyMultiplier(m, m === 1 ? "الحصة القياسية (100%)" : ("حصة معدّلة (" + pct + "%)"));
+        });
+      });
+
+      var drawer = $("bodyFitDrawer");
+      var btnToggle = $("btnToggleBodyFit");
+      btnToggle.addEventListener("click", function () {
+        var open = drawer.classList.toggle("is-open");
+        if (open) {
+          ensureConfig();
+        }
+      });
+
+      function ensureConfig() {
+        if (CFG) return Promise.resolve(CFG);
+        return fetch("/config/nutrition.json", { cache: "no-cache" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (c) { CFG = c; return c; })
+          .catch(function () { return null; });
+      }
+
+      function computeDailyKcal(u, cfg) {
+        var bmr = 10 * u.weightKg + 6.25 * u.heightCm - 5 * u.age + (u.sex === "male" ? 5 : -161);
+        var factors = (cfg && cfg.activityFactors) || { sedentary: 1.2, light: 1.375, moderate: 1.55, high: 1.725 };
+        var tdee = bmr * (factors[u.activity] || 1.375);
+        var deficit = (cfg && cfg.paceDeficits && cfg.paceDeficits.moderate) || 500;
+        var minMap = (cfg && cfg.minCalories) || { female: 1200, male: 1500 };
+        var minKcal = minMap[u.sex] || 1200;
+        var step = (cfg && cfg.roundKcalTo) || 10;
+        var floored = Math.max(tdee - deficit, minKcal);
+        var kcal = Math.round(floored / step) * step;
+        if (kcal < minKcal) kcal = Math.ceil(minKcal / step) * step;
+        return kcal;
+      }
+
+      function applyUserFit(u, dailyKcal) {
+        var targetMealKcal = Math.round(dailyKcal * mealRatio);
+        /* نقيّد معامل الحصة بين 0.5x و 1.85x لتبقى الوجبة واقعية ومنطقية */
+        var rawMult = targetMealKcal / baseKcal;
+        var mult = Math.max(0.5, Math.min(1.85, rawMult));
+
+        multBtns.forEach(function (b) { b.classList.remove("is-active"); });
+        btnToggle.classList.add("is-active");
+        var actualScaledKcal = applyMultiplier(mult, "مضبوطة على سعراتك (" + Math.round(mult * 100) + "%)");
+
+        var banner = $("bfResultBanner");
+        banner.classList.add("is-visible");
+        banner.innerHTML =
+          '<div>✅ <strong>ضبطنا مقادير «' + mealName + '» على مقاس جسمك!</strong></div>' +
+          '<div style="color:#cbd5e1; margin-top:4px;">احتياجك اليومي التقريبي لنزول الوزن هو <strong style="color:#5eead4;">' + dailyKcal.toLocaleString("en-US") + ' سعرة</strong>، وحصتك المناسبة لـ (' + mealCatAr + ') هي نحو <strong style="color:#fdba74;">' + actualScaledKcal + ' سعرة</strong> — حدّثنا أوزان الميزان في الجدول أدناه تلقائياً!</div>' +
+          '<button type="button" class="bf-upsell-btn" id="btnFitToIntake">' +
+            '<span>🤩 استلم جدول يومك كامل (فطور + غداء + عشاء + تمارين) على ' + dailyKcal.toLocaleString("en-US") + ' سعرة</span>' +
+            '<span>←</span>' +
+          '</button>';
+
+        var btnIntake = $("btnFitToIntake");
+        if (btnIntake) {
+          btnIntake.addEventListener("click", function () {
+            try {
+              var existing = JSON.parse(sessionStorage.getItem("mtz_intake_guest") || "null");
+              var a = (existing && existing.a) ? existing.a : {
+                name: "", phone: "",
+                country: "SA", sex: "", age: "", heightCm: "", weightKg: "",
+                goal: "lose", pace: "moderate", targetKg: "", activity: "",
+                health: { diabetes: null, hypertension: null, heart: null, kidneyLiver: null,
+                          pregnancy: null, surgery: null, eatingDisorder: null },
+                surgeryNote: "",
+                medications: { has: null, text: "" },
+                allergies: { has: null, text: "" },
+                dislikes: "", vegetarian: null,
+                consent: { terms: false, health: false },
+                guardian: { name: "", relation: "", phone: "", consent: false }
+              };
+              if (!a.country) a.country = "SA";
+              a.sex = u.sex;
+              a.age = String(u.age);
+              a.heightCm = String(u.heightCm);
+              a.weightKg = String(u.weightKg);
+              a.goal = "lose";
+              a.pace = "moderate";
+              a.activity = u.activity;
+              sessionStorage.setItem("mtz_intake_guest", JSON.stringify({ a: a, i: 5 }));
+            } catch (e) {}
+            window.location.href = "/start";
+          });
+        }
+      }
+
+      $("btnCalcMealFit").addEventListener("click", function () {
+        $("bfErr").textContent = "";
+        ensureConfig().then(function (cfg) {
+          var minAge = (cfg && cfg.minAge) || 18;
+          var L = (cfg && cfg.limits) || { age: [13, 100], heightCm: [120, 230], weightKg: [30, 300] };
+          var age = toNum($("bf_age").value);
+          var h = toNum($("bf_h").value);
+          var w = toNum($("bf_w").value);
+          var sex = $("bf_sex").value;
+          var act = $("bf_act").value;
+
+          if (!Number.isInteger(age) || age < minAge || age > L.age[1]) {
+            $("bfErr").textContent = "أدخل عمراً صحيحاً للبالغين (" + minAge + "+ سنة).";
+            return;
+          }
+          if (!(h >= L.heightCm[0] && h <= L.heightCm[1]) || !(w >= L.weightKg[0] && w <= L.weightKg[1])) {
+            $("bfErr").textContent = "تأكد من إدخال الطول (سم) والوزن (كجم) بشكل صحيح.";
+            return;
+          }
+
+          var u = { sex: sex, age: age, heightCm: h, weightKg: w, activity: act, goal: "lose", pace: "moderate" };
+          var dailyKcal = computeDailyKcal(u, cfg);
+          try {
+            localStorage.setItem("mtz_user_calc", JSON.stringify(Object.assign({ kcal: dailyKcal }, u)));
+          } catch (e) {}
+          drawer.classList.remove("is-open");
+          if ($("savedCalcQuickBar")) $("savedCalcQuickBar").style.display = "none";
+          applyUserFit(u, dailyKcal);
+        });
+      });
+
+      /* فحص إن كان الزائر قد حسب سعراته سابقاً في الموقع لتسهيل التخصيص بضغطة واحدة */
+      try {
+        var saved = JSON.parse(localStorage.getItem("mtz_user_calc") || "null");
+        if (saved && saved.kcal && saved.weightKg) {
+          $("bf_sex").value = saved.sex || "male";
+          $("bf_age").value = saved.age || 30;
+          $("bf_h").value = saved.heightCm || 170;
+          $("bf_w").value = saved.weightKg || 85;
+          $("bf_act").value = saved.activity || "light";
+
+          var qBar = $("savedCalcQuickBar");
+          var qTxt = $("savedCalcQuickText");
+          if (qBar && qTxt) {
+            var targetForSlot = Math.round(saved.kcal * mealRatio);
+            qTxt.textContent = "👋 احتياجك المحفوظ هو (" + saved.kcal.toLocaleString("en-US") + " سعرة/يوم) — حصتك المناسبة هنا نحو " + targetForSlot + " سعرة:";
+            qBar.style.display = "flex";
+            $("btnApplySavedCalc").addEventListener("click", function () {
+              qBar.style.display = "none";
+              applyUserFit(saved, saved.kcal);
+            });
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>`;
 
