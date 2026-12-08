@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCJPGDHS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>حاسبة السعرات الحرارية ونزول الوزن المجانية (مع البروتين والماكروز) — متوازي</title>
+  <meta name="description" content="احسب سعراتك الحرارية اليومية مجاناً لنزول الوزن أو المحافظة عليه بمعادلة Mifflin-St Jeor العلمية المعتمدة، مع توزيع البروتين والكارب والدهون ومؤشر كتلة الجسم.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="canonical" href="https://motawazi.com/calculator">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="متوازي">
+  <meta property="og:url" content="https://motawazi.com/calculator">
+  <meta property="og:title" content="حاسبة السعرات الحرارية ونزول الوزن المجانية — متوازي">
+  <meta property="og:description" content="اعرف احتياجك اليومي من السعرات والبروتين لنزول الوزن بدون حرمان وبحدود آمنة، وحوّل نتيجتك لجدول أكل وتمارين بإشراف مختصين.">
+  <meta property="og:image" content="https://motawazi.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="حاسبة السعرات الحرارية ونزول الوزن المجانية — متوازي">
+  <meta name="twitter:description" content="احسب سعراتك اليومية لنزول الوزن وتوزيع البروتين والكارب والدهون في ثوانٍ.">
+  <meta name="twitter:image" content="https://motawazi.com/og-image.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "متوازي",
+            "item": "https://motawazi.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "حاسبة السعرات الحرارية ونزول الوزن",
+            "item": "https://motawazi.com/calculator"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://motawazi.com/calculator#app",
+        "name": "حاسبة السعرات الحرارية ونزول الوزن من متوازي",
+        "url": "https://motawazi.com/calculator",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ar-SA",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "SAR"
+        },
+        "description": "أداة مجانية لحساب السعرات الحرارية اليومية ومعدل الأيض الأساسي (BMR) وإجمالي الطاقة اليومية (TDEE) وتوزيع الماكروز لنزول الوزن بحدود آمنة وفق معادلة Mifflin-St Jeor.",
+        "publisher": {
+          "@id": "https://motawazi.com/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "كيف أحسب السعرات الحرارية لنزول الوزن؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "يُحسب أولاً معدل الأيض الأساسي (BMR) بمعادلة Mifflin-St Jeor بناءً على الجنس والعمر والطول والوزن، ثم يُضرب في معامل النشاط اليومي لمعرفة سعرات الثبات (TDEE)، وبعدها يُخصم عجز معتدل وآمن لنزول الوزن دون النزول تحت الحد الأدنى الآمن للسعرات."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ما هو الحد الأدنى الآمن للسعرات الحرارية يومياً؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "وفق الإرشادات الغذائية المعتمدة، يُنصح بألا تقل السعرات اليومية للبالغين عن حد آمن يحفظ الطاقة والكتلة العضلية، وفي الحالات الصحية الخاصة أو الأوزان التي تتطلب عناية إضافية يتولى أخصائي التغذية المرخص تحديد الاحتياج المناسب."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "كم جرام بروتين أحتاج يومياً مع جدول الدايت؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "تخصيص نسبة متوازنة من السعرات اليومية للبروتين يساعد على الشبع وحماية العضلات أثناء نزول الدهون، خصوصاً عند دمجه بتمارين مقاومة آمنة للمفاصل في مسار متوازٍ مع التغذية."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "كيف أحوّل رقم السعرات إلى جدول أكل سعودي بدون حرمان؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "معرفة رقم السعرات هي الخطوة الأولى، وفي منصة متوازي نحمل عنك عناء الحساب اليومي ببناء جدول غذائي من أكلات البيت والمطاعم بحصص واضحة مع جدول تمارين آمن بمراجعة أخصائي تغذية ومدرب لياقة معتمدين."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=20261126d">
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --accent: #f97316;
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --card-bg: #ffffff;
+    }
+
+    body.calc-page {
+      background: #f8fafc;
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      color: var(--text-dark);
+      margin: 0;
+    }
+
+    .calc-hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(15, 118, 110, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(249, 115, 22, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 20px 30px;
+      text-align: center;
+    }
+
+    .calc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.06);
+    }
+
+    .calc-hero h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin: 0 auto 10px;
+      max-width: 680px;
+      color: var(--text-dark);
+    }
+
+    .calc-hero p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .calc-container {
+      max-width: 980px;
+      margin: 26px auto 56px;
+      padding: 0 16px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-hero h1 {
+        font-size: 1.52rem;
+      }
+    }
+
+    .calc-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .calc-card__title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-dark);
+    }
+
+    .calc-field {
+      margin-bottom: 16px;
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 7px;
+      color: var(--text-dark);
+    }
+
+    .calc-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .calc-seg--three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .calc-seg-btn {
+      appearance: none;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .calc-seg-btn small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .calc-seg-btn[aria-pressed="true"] {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.1);
+    }
+
+    .calc-seg-btn[aria-pressed="true"] small {
+      color: var(--primary);
+    }
+
+    .calc-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .calc-row-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .calc-row-3 .calc-field:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .calc-input, .calc-select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+
+    .calc-input:focus, .calc-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .calc-submit-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.1s ease;
+      margin-top: 4px;
+    }
+
+    .calc-submit-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .calc-err {
+      color: #dc2626;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 1.2em;
+    }
+
+    /* بطاقة النتائج */
+    .result-card {
+      background: linear-gradient(165deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
+    }
+
+    .result-placeholder {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+    }
+
+    .result-placeholder__icon {
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .result-main-kcal {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      margin-bottom: 14px;
+    }
+
+    .result-main-kcal__label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .result-main-kcal__num {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .result-main-kcal__unit {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-inline-start: 4px;
+    }
+
+    .result-floor-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 5px 10px;
+      display: inline-block;
+    }
+
+    .macros-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .macro-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .macro-box__name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .macro-box__val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .sub-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sub-metric {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    .sub-metric strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-top: 2px;
+    }
+
+    .convert-bridge {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-top: 10px;
+    }
+
+    .convert-bridge__badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.22);
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      color: #fdba74;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .convert-bridge h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.4;
+      color: #ffffff;
+    }
+
+    .convert-bridge p {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .btn-convert-start {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .btn-convert-start:hover {
+      background: #ea580c;
+    }
+
+    .share-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-wa-share {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1.5px solid #22c55e;
+      color: #15803d;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-copy-res {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text-dark);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .calc-disclaimer {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 12px 0 0;
+      text-align: center;
+    }
+
+    /* المحتوى التثقيفي القابل للأرشفة أسفل الحاسبة */
+    .seo-guide {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .seo-guide {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .seo-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .seo-box h2 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      margin: 0 0 10px;
+      color: var(--text-dark);
+    }
+
+    .seo-box p, .seo-box li {
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.75;
+    }
+
+    .seo-box ul {
+      margin: 8px 0 0;
+      padding-inline-start: 18px;
+    }
+
+    .faq-section {
+      margin-top: 26px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .faq-section h2 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin: 0 0 14px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #f1f5f9;
+      padding: 12px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-item h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--text-dark);
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body class="calc-page">
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="/" class="logo" aria-label="متوازي — الرئيسية">
+        <span class="logo__symbol" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="21" cy="9" r="2.5" fill="#0F766E"/>
+            <circle cx="25" cy="13" r="2.5" fill="#F97316"/>
+          </svg>
+        </span>
+        <span class="logo__text">متوازي</span>
+      </a>
+      <nav class="app-header__actions" aria-label="روابط سريعة">
+        <a href="/stories">قصص النجاح</a>
+        <a href="/start" class="btn btn--primary" style="padding:7px 14px; font-size:0.84rem; color:#fff;">ابدأ خطتك</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="calc-hero">
+    <div class="calc-badge">🧮 أداة مجانية معتمدة على معادلة Mifflin-St Jeor</div>
+    <h1>حاسبة السعرات الحرارية ونزول الوزن</h1>
+    <p>اعرف احتياجك اليومي التقريبي من السعرات، البروتين، الكارب، والدهون بحدود آمنة — وحوّل نتيجتك بضغطة زر إلى خطة أكل وتمارين متوازية بإشراف المختصين.</p>
+  </section>
+
+  <main class="calc-container">
+    <div class="calc-grid">
+      <!-- نموذج الإدخال -->
+      <div class="calc-card">
+        <h2 class="calc-card__title">📋 أدخل بياناتك الأساسية</h2>
+
+        <div class="calc-field">
+          <span class="calc-label">الجنس</span>
+          <div class="calc-seg" role="group" aria-label="الجنس">
+            <button type="button" class="calc-seg-btn" data-sex="male" aria-pressed="true">ذكر</button>
+            <button type="button" class="calc-seg-btn" data-sex="female" aria-pressed="false">أنثى</button>
+          </div>
+        </div>
+
+        <div class="calc-row-3">
+          <div class="calc-field">
+            <label class="calc-label" for="c_age">العمر (سنة)</label>
+            <input class="calc-input" id="c_age" type="text" inputmode="numeric" dir="ltr" placeholder="مثال: 30" value="30">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="c_height">الطول (سم)</label>
+            <input class="calc-input" id="c_height" type="text" inputmode="decimal" dir="ltr" placeholder="مثال: 170" value="170">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="c_weight">الوزن (كجم)</label>
+            <input class="calc-input" id="c_weight" type="text" inputmode="decimal" dir="ltr" placeholder="مثال: 85" value="85">
+          </div>
+        </div>
+
+        <div class="calc-field">
+          <label class="calc-label" for="c_activity">مستوى النشاط اليومي</label>
+          <select class="calc-select" id="c_activity">
+            <option value="sedentary">خامل — أغلب اليوم جالس بدون رياضة</option>
+            <option value="light" selected>خفيف — مشي أو حركة خفيفة 1–3 أيام بالأسبوع</option>
+            <option value="moderate">متوسط — رياضة متوسطة 3–5 أيام بالأسبوع</option>
+            <option value="high">عالي — رياضة قوية 6–7 أيام أو عمل بدني</option>
+          </select>
+        </div>
+
+        <div class="calc-field">
+          <span class="calc-label">هدفك</span>
+          <div class="calc-seg" role="group" aria-label="الهدف">
+            <button type="button" class="calc-seg-btn" data-goal="lose" aria-pressed="true">نزول الوزن</button>
+            <button type="button" class="calc-seg-btn" data-goal="maintain" aria-pressed="false">المحافظة على وزني</button>
+          </div>
+        </div>
+
+        <div class="calc-field" id="paceWrap">
+          <span class="calc-label">سرعة النزول المفضّلة</span>
+          <div class="calc-seg calc-seg--three" role="group" aria-label="سرعة النزول">
+            <button type="button" class="calc-seg-btn" data-pace="slow" aria-pressed="false">
+              هادئ
+              <small id="hintSlow">أسهل التزاماً</small>
+            </button>
+            <button type="button" class="calc-seg-btn" data-pace="moderate" aria-pressed="true">
+              متوسط
+              <small id="hintModerate">متوازن وموصى به</small>
+            </button>
+            <button type="button" class="calc-seg-btn" data-pace="faster" aria-pressed="false">
+              أسرع
+              <small id="hintFaster">التزام أعلى</small>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="calc-submit-btn" id="btnCalcNow">احسب سعراتي الآن ⚡</button>
+        <div class="calc-err" id="calcErr" role="alert"></div>
+      </div>
+
+      <!-- بطاقة النتيجة والتحويل -->
+      <div class="result-card" id="resultCard" aria-live="polite">
+        <div id="resultContent">
+          <div class="result-placeholder">
+            <span class="result-placeholder__icon">🎯</span>
+            <strong>اضغط «احسب سعراتي الآن»</strong>
+            <p style="font-size:0.88rem; margin:6px 0 0;">ستظهر سعراتك اليومية وتوزيع البروتين والكارب والدهون فوراً.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- دليل السيو والمحتوى القابل للأرشفة -->
+    <section class="seo-guide" aria-label="معلومات علمية حول حساب السعرات ونزول الوزن">
+      <article class="seo-box">
+        <h2>ليش رقم السعرات وحده ما يكفي لنزول الوزن؟</h2>
+        <p>كثير يعرفون رقم سعراتهم من أي حاسبة سعرات، لكن يوقفون بعد أسبوعين بسبب حيرة <strong>«وش آكل اليوم؟ وكم جرام أحط في الصحن؟»</strong> أو بسبب تمارين قاسية تتعب الركب والمفاصل.</p>
+        <ul>
+          <li><strong>أكل بيتك موزون:</strong> في متوازي تتحول سعراتك إلى وجبات سعودية وعربية ومطاعم بمقادير واضحة (بالميزان وبالكوب والملعقة) مع زر «بدّل».</li>
+          <li><strong>حركة تحمي العضل والمفاصل:</strong> مسار تمارين منزلي أو نادي بدون قفز أو ضغط على الركبة يمشي بتوازي مع أكلك.</li>
+          <li><strong>مراجعة بشرية مرخصة:</strong> أخصائي التغذية ومدرب اللياقة يراجعون استمارتك الصحية قبل اعتماد الخطة.</li>
+        </ul>
+      </article>
+
+      <article class="seo-box">
+        <h2>كيف تعمل معادلة Mifflin-St Jeor العلمية؟</h2>
+        <p>تُعد معادلة <strong>Mifflin-St Jeor</strong> من أدق المعادلات المعتمدة في التغذية الإكلينيكية لتقدير احتياج الجسم للبالغين، وتمر بثلاث خطوات:</p>
+        <ul>
+          <li><strong>معدل الأيض الأساسي (BMR):</strong> الطاقة التي يستهلكها جسمك في الراحة التامة للوظائف الحيوية.</li>
+          <li><strong>سعرات الثبات (TDEE):</strong> حاصل ضرب الأيض الأساسي في معامل نشاطك اليومي الفعلي.</li>
+          <li><strong>سعرات الهدف الآمنة:</strong> خصم عجز مدروس لنزول الوزن مع ضمان عدم النزول أبداً تحت الحد الأدنى الآمن للسعرات.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="faq-section" aria-labelledby="calc-faq-title">
+      <h2 id="calc-faq-title">أسئلة شائعة حول حساب السعرات الحرارية</h2>
+      <div class="faq-item">
+        <h3>كيف أحسب السعرات الحرارية لنزول الوزن؟</h3>
+        <p>أدخل جنسك وعمرك وطولك ووزنك ومستوى حركتك اليومية في الحاسبة أعلاه، واختر «نزول الوزن» بسرعة متوسطة أو هادئة لتحصل على احتياجك اليومي التقريبي وتوزيع الماكروز فوراً.</p>
+      </div>
+      <div class="faq-item">
+        <h3>ماذا لو كان عندي سكري أو ضغط أو خمول غدة أو تكميم سابق؟</h3>
+        <p>الحاسبات العامة تعطي تقديراً مبدئياً للأصحاء فقط. عند وجود أي حالة صحية أو أدوية أو حمل ورضاعة، عبّئ <a href="/start" style="color:var(--primary); font-weight:800;">الاستمارة الصحية في متوازي</a> ليتولى أخصائي التغذية المرخص مراجعة حالتك بنفسه دون الاعتماد على الحساب التلقائي.</p>
+      </div>
+      <div class="faq-item">
+        <h3>هل أقدر أنقل بياناتي من هذي الحاسبة للاستمارة مباشرة؟</h3>
+        <p>نعم! بمجرد ظهور نتيجتك اضغط زر «فصّل لي جدول أكل وتمارين على هذي السعرات» وستنتقل بياناتك تلقائياً إلى الاستمارة لتكمل الأسئلة الصحية فقط بدون إعادة كتابة أرقامك.</p>
+      </div>
+    </section>
+
+    <div style="text-align:center; margin-top:24px; font-size:0.84rem; color:var(--text-muted);">
+      <a href="/" style="color:var(--primary); font-weight:800; text-decoration:none;">الرئيسية</a> ·
+      <a href="/stories" style="color:var(--primary); font-weight:800; text-decoration:none;">قصص النجاح (40 تجربة)</a> ·
+      <a href="/start" style="color:var(--primary); font-weight:800; text-decoration:none;">ابدأ الاستمارة الصحية</a> ·
+      <a href="/terms" style="color:var(--text-muted); text-decoration:none;">الشروط</a> ·
+      <a href="/privacy" style="color:var(--text-muted); text-decoration:none;">الخصوصية</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* الإعداد يُقرأ من نفس مصدر الحقيقة الرسمي /config/nutrition.json */
+      var CFG = null;
+      var state = {
+        sex: "male",
+        goal: "lose",
+        pace: "moderate"
+      };
+      var lastResult = null;
+
+      function $(id) { return document.getElementById(id); }
+
+      function toNum(v) {
+        var s = String(v == null ? "" : v).trim()
+          .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+          .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+          .replace(/[٫,]/g, ".");
+        if (!s) return NaN;
+        var n = Number(s);
+        return isFinite(n) ? n : NaN;
+      }
+
+      function bmiCategoryAr(bmi) {
+        if (bmi < 18.5) return "نحافة";
+        if (bmi < 25) return "نطاق طبيعي";
+        if (bmi < 30) return "زيادة وزن";
+        return "سمنة";
+      }
+
+      function compute(a, cfg) {
+        var bmr = 10 * a.weightKg + 6.25 * a.heightCm - 5 * a.age + (a.sex === "male" ? 5 : -161);
+        var factor = cfg.activityFactors[a.activity];
+        var tdee = bmr * factor;
+        var deficit = a.goal === "lose" ? cfg.paceDeficits[a.pace] : cfg.maintainDeficit;
+        var raw = tdee - deficit;
+        var minKcal = cfg.minCalories[a.sex];
+        var floored = Math.max(raw, minKcal);
+        var step = cfg.roundKcalTo;
+        var kcal = Math.round(floored / step) * step;
+        if (kcal < minKcal) kcal = Math.ceil(minKcal / step) * step;
+
+        var grams = {};
+        ["protein", "carbs", "fat"].forEach(function (k) {
+          grams[k] = Math.round((kcal * cfg.macros[k]) / cfg.kcalPerGram[k]);
+        });
+
+        var m = a.heightCm / 100;
+        var bmi = Math.round((a.weightKg / (m * m)) * 10) / 10;
+
+        return {
+          kcal: kcal,
+          bmr: Math.round(bmr),
+          tdee: Math.round(tdee),
+          deficit: deficit,
+          raisedToMin: raw < minKcal,
+          minKcal: minKcal,
+          macros: grams,
+          bmi: bmi
+        };
+      }
+
+      function prefillAndGoToStart(inputs) {
+        try {
+          var existing = JSON.parse(sessionStorage.getItem("mtz_intake_guest") || "null");
+          var a = (existing && existing.a) ? existing.a : {
+            name: "", phone: "",
+            country: "SA", sex: "", age: "", heightCm: "", weightKg: "",
+            goal: "", pace: "", targetKg: "", activity: "",
+            health: { diabetes: null, hypertension: null, heart: null, kidneyLiver: null,
+                      pregnancy: null, surgery: null, eatingDisorder: null },
+            surgeryNote: "",
+            medications: { has: null, text: "" },
+            allergies: { has: null, text: "" },
+            dislikes: "", vegetarian: null,
+            consent: { terms: false, health: false },
+            guardian: { name: "", relation: "", phone: "", consent: false }
+          };
+
+          if (!a.country) a.country = "SA";
+          a.sex = inputs.sex;
+          a.age = String(inputs.age);
+          a.heightCm = String(inputs.heightCm);
+          a.weightKg = String(inputs.weightKg);
+          a.goal = inputs.goal;
+          a.pace = inputs.goal === "lose" ? inputs.pace : "";
+          a.activity = inputs.activity;
+
+          /* إذا كان الهدف نزول الوزن نقف عند خطوة الوزن المستهدف (5)، وإلا ننتقل مباشرة للأسئلة الصحية (7) */
+          var nextStepIdx = inputs.goal === "lose" ? 5 : 7;
+          sessionStorage.setItem("mtz_intake_guest", JSON.stringify({ a: a, i: nextStepIdx }));
+        } catch (e) {}
+        window.location.href = "/start";
+      }
+
+      function renderResult(inputs, res) {
+        lastResult = { inputs: inputs, res: res };
+        var goalLabel = inputs.goal === "lose" ? "سعراتك اليومية المقترحة لنزول الوزن" : "سعراتك اليومية للمحافظة على وزنك";
+        var shareText =
+          "حسبت احتياجي اليومي في حاسبة متوازي ⚡\n" +
+          "🔥 السعرات اليومية: " + res.kcal.toLocaleString("en-US") + " سعرة\n" +
+          "🥩 البروتين: " + res.macros.protein + " جم | 🌾 الكارب: " + res.macros.carbs + " جم | 🥑 الدهون: " + res.macros.fat + " جم\n\n" +
+          "احسب سعراتك مجاناً هنا:\nhttps://motawazi.com/calculator";
+
+        var waUrl = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+        var floorHtml = res.raisedToMin
+          ? '<span class="result-floor-note">🛡️ تم تثبيت السعرات عند الحد الأدنى الآمن (' + res.minKcal + ' سعرة) لحماية صحتك وعضلاتك</span>'
+          : '';
+
+        var reviewNote = (CFG && CFG.bmi && (res.bmi < CFG.bmi.reviewBelow || res.bmi >= CFG.bmi.reviewAtOrAbove))
+          ? '<div style="margin-bottom:12px; padding:9px 12px; background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; font-size:0.8rem; color:#9a3412; font-weight:700;">👨‍⚕️ ملاحظة: مؤشر كتلة الجسم لديك يُفضّل معه مراجعة مباشرة من أخصائي التغذية في متوازي لتفصيل خطة تناسبك بدقة.</div>'
+          : '';
+
+        $("resultContent").innerHTML =
+          '<div class="result-main-kcal">' +
+            '<span class="result-main-kcal__label">' + goalLabel + '</span>' +
+            '<div><span class="result-main-kcal__num">' + res.kcal.toLocaleString("en-US") + '</span><span class="result-main-kcal__unit">سعرة / يوم</span></div>' +
+            floorHtml +
+          '</div>' +
+          '<div class="macros-grid">' +
+            '<div class="macro-box"><span class="macro-box__name">🥩 البروتين</span><span class="macro-box__val">' + res.macros.protein + ' جم</span></div>' +
+            '<div class="macro-box"><span class="macro-box__name">🌾 الكربوهيدرات</span><span class="macro-box__val">' + res.macros.carbs + ' جم</span></div>' +
+            '<div class="macro-box"><span class="macro-box__name">🥑 الدهون الصحية</span><span class="macro-box__val">' + res.macros.fat + ' جم</span></div>' +
+          '</div>' +
+          '<div class="sub-metrics">' +
+            '<div class="sub-metric">سعرات الثبات<strong>' + res.tdee.toLocaleString("en-US") + '</strong></div>' +
+            '<div class="sub-metric">الأيض الأساسي<strong>' + res.bmr.toLocaleString("en-US") + '</strong></div>' +
+            '<div class="sub-metric">مؤشر الكتلة (' + bmiCategoryAr(res.bmi) + ')<strong>' + res.bmi + '</strong></div>' +
+          '</div>' +
+          reviewNote +
+          '<div class="convert-bridge">' +
+            '<span class="convert-bridge__badge">✨ بدل حيرة الحساب اليومي</span>' +
+            '<h3>تبغى جدول أكل من بيتك ومطاعمك + تمارين آمنة على (' + res.kcal.toLocaleString("en-US") + ' سعرة) بالضبط؟</h3>' +
+            '<p>ننقل أرقامك هذه تلقائياً للاستمارة، ويراجعها أخصائي تغذية مرخص ومدرب لياقة معتمد ليفصّلا جدولك اليومي مع بدائل فورية.</p>' +
+            '<button type="button" class="btn-convert-start" id="btnGoIntake">' +
+              '<span>فصّل لي خطتي على هذي السعرات</span>' +
+              '<span>←</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="share-row">' +
+            '<a class="btn-wa-share" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">📲 شارك نتيجتك في واتساب</a>' +
+            '<button type="button" class="btn-copy-res" id="btnCopyRes">نسخ النتيجة</button>' +
+          '</div>' +
+          '<p class="calc-disclaimer">تقدير إرشادي للبالغين الأصحاء (18+)، وليس تشخيصاً طبياً. النتائج تختلف من شخص لآخر حسب الالتزام والحالة الصحية.</p>';
+
+        var btnGo = $("btnGoIntake");
+        if (btnGo) {
+          btnGo.addEventListener("click", function () {
+            prefillAndGoToStart(inputs);
+          });
+        }
+
+        var btnCopy = $("btnCopyRes");
+        if (btnCopy) {
+          btnCopy.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareText).then(function () {
+                btnCopy.textContent = "تم النسخ ✓";
+                setTimeout(function () { btnCopy.textContent = "نسخ النتيجة"; }, 1800);
+              });
+            }
+          });
+        }
+      }
+
+      function runCalculation(scrollOnMobile) {
+        $("calcErr").textContent = "";
+        if (!CFG) {
+          $("calcErr").textContent = "جاري تحميل معايير الحساب… جرّب بعد لحظة.";
+          return;
+        }
+
+        var age = toNum($("c_age").value);
+        var heightCm = toNum($("c_height").value);
+        var weightKg = toNum($("c_weight").value);
+        var activity = $("c_activity").value;
+        var L = CFG.limits;
+
+        if (!Number.isInteger(age) || age < CFG.minAge || age > L.age[1]) {
+          $("calcErr").textContent = "الحاسبة مخصّصة للبالغين من عمر " + CFG.minAge + " إلى " + L.age[1] + " سنة.";
+          return;
+        }
+        if (!(heightCm >= L.heightCm[0] && heightCm <= L.heightCm[1])) {
+          $("calcErr").textContent = "أدخل الطول بالسنتيمتر بين " + L.heightCm[0] + " و" + L.heightCm[1] + " سم.";
+          return;
+        }
+        if (!(weightKg >= L.weightKg[0] && weightKg <= L.weightKg[1])) {
+          $("calcErr").textContent = "أدخل الوزن بالكيلوجرام بين " + L.weightKg[0] + " و" + L.weightKg[1] + " كجم.";
+          return;
+        }
+
+        var inputs = {
+          sex: state.sex,
+          age: age,
+          heightCm: Math.round(heightCm * 10) / 10,
+          weightKg: Math.round(weightKg * 10) / 10,
+          activity: activity,
+          goal: state.goal,
+          pace: state.pace
+        };
+
+        var res = compute(inputs, CFG);
+        renderResult(inputs, res);
+
+        if (scrollOnMobile && window.innerWidth < 840) {
+          $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function setupSegButtons(attr, onPick) {
+        var btns = document.querySelectorAll("[" + attr + "]");
+        btns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            btns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", "true");
+            onPick(btn.getAttribute(attr));
+          });
+        });
+      }
+
+      setupSegButtons("data-sex", function (v) {
+        state.sex = v;
+        if (lastResult) runCalculation(false);
+      });
+
+      setupSegButtons("data-goal", function (v) {
+        state.goal = v;
+        $("paceWrap").style.display = v === "lose" ? "" : "none";
+        if (lastResult) runCalculation(false);
+      });
+
+      setupSegButtons("data-pace", function (v) {
+        state.pace = v;
+        if (lastResult) runCalculation(false);
+      });
+
+      $("c_activity").addEventListener("change", function () {
+        if (lastResult) runCalculation(false);
+      });
+
+      $("btnCalcNow").addEventListener("click", function () {
+        runCalculation(true);
+      });
+
+      fetch("/config/nutrition.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw r; return r.json(); })
+        .then(function (cfg) {
+          CFG = cfg;
+          if (cfg.paceDeficits) {
+            if ($("hintSlow")) $("hintSlow").textContent = "−" + cfg.paceDeficits.slow + " سعرة/يوم";
+            if ($("hintModerate")) $("hintModerate").textContent = "−" + cfg.paceDeficits.moderate + " سعرة/يوم";
+            if ($("hintFaster")) $("hintFaster").textContent = "−" + cfg.paceDeficits.faster + " سعرة/يوم";
+          }
+          runCalculation(false);
+        })
+        .catch(function () {
+          $("calcErr").textContent = "تعذّر تحميل إعداد التغذية، حدّث الصفحة.";
+        });
+    })();
+  </script>
+</body>
+</html>

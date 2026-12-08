@@ -17,6 +17,7 @@ mkdir -p "$OUT"
 # قائمة السماح: صفحات الواجهة وسكربتاتها فقط.
 PUBLIC_FILES=(
   index.html
+  calculator.html
   login.html
   account.html
   plan.html
@@ -40,6 +41,7 @@ PUBLIC_FILES=(
   meals.json
   robots.txt
   sitemap.xml
+  llms.txt
   favicon.svg
 )
 
