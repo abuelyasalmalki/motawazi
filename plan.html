@@ -1811,18 +1811,26 @@
 
   <!-- كارت يظهر إذا لم يتم اعتماد الجدول بعد من الأخصائي في فايربيس -->
   <div id="lockedPlanState" class="card hidden" style="text-align:center; padding:36px 20px;">
-    <div style="font-size:3rem; margin-bottom:12px;">⏳</div>
-    <h1 class="step-title" style="margin-bottom:8px;">جدولك قيد المراجعة والاعتماد</h1>
-    <p class="muted" style="max-width:440px; margin:0 auto 20px; line-height:1.6;">
+    <div id="lockedIcon" style="font-size:3rem; margin-bottom:12px;">⏳</div>
+    <h1 id="lockedTitle" class="step-title" style="margin-bottom:8px;">جدولك قيد المراجعة والاعتماد</h1>
+    <p id="lockedDesc" class="muted" style="max-width:480px; margin:0 auto 20px; line-height:1.65;">
       أخصائي التغذية ومدرب اللياقة يراجعان إجاباتك الصحية لإعداد خطتك المتوازية. فور اعتماد الجدول، ستفتح لك هذه الصفحة تلقائياً لتصفح وجباتك وتمارينك.
     </p>
-    <div style="display:flex; justify-content:center; gap:10px;">
-      <a href="/account" class="btn ghost" style="width:auto; margin:0; padding:10px 24px;">الرجوع لحسابي</a>
-      <a href="/summary" class="btn btn--outline" style="width:auto; margin:0; padding:10px 24px;">متابعة حالة الطلب</a>
+    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+      <a href="/account#plans" id="lockedPrimaryBtn" class="btn btn--primary" style="width:auto; margin:0; padding:11px 24px;">استعراض الباقات في حسابي</a>
+      <a href="/summary" class="btn btn--outline" style="width:auto; margin:0; padding:11px 24px;">تفاصيل طلبي وسعراتي</a>
     </div>
   </div>
 
   <div id="planContent" class="hidden">
+    <!-- شريط حالة باقة الانطلاقة المجانية -->
+    <div id="starterStatusBanner" class="hidden" style="background:linear-gradient(135deg, #f0fdfa 0%, #fff7ed 100%); border:1.5px solid #99f6e4; border-radius:16px; padding:11px 15px; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.84rem;">
+      <div style="font-weight:800; color:#115e59;">
+        🚀 <span id="starterBannerText">باقة الانطلاقة المجانية نشطة (أول 3 كجم أو 14 يوماً علينا)</span>
+      </div>
+      <a href="/account#plans" style="background:#0f766e; color:#ffffff; text-decoration:none; padding:6px 13px; border-radius:999px; font-size:0.78rem; font-weight:800; white-space:nowrap;">⭐ ترقية للمتابعة وقروب التحفيز ←</a>
+    </div>
+
     <!-- الهيدر العلوي المدمج (الترحيب + تصدير PDF) -->
     <div class="plan-hero-bar" id="dailyGreetingCard">
       <div class="plan-hero-main">
@@ -5423,7 +5431,12 @@
         location.replace("/login?next=/plan");
         return;
       }
-      firebase.firestore().collection("profiles").doc(u.uid).get().then(function(snap) {
+      Promise.all([
+        firebase.firestore().collection("profiles").doc(u.uid).get(),
+        firebase.firestore().collection("weights").doc(u.uid).collection("entries").get().catch(function() { return null; })
+      ]).then(function(res) {
+        var snap = res[0];
+        var wSnap = res[1];
         if (!snap.exists) {
           location.replace("/start");
           return;
@@ -5432,9 +5445,54 @@
         var p = snap.data();
         var status = p.status || "received";
         var isApproved = (status === "approved" || status === "delivered");
+        var flagged = !p.triage || p.triage.flagged !== false;
+        var isSub = !!(window.Auth && Auth.isSubscribed);
 
-        if (!isApproved) {
+        function tsToMs(ts) {
+          if (!ts) return 0;
+          if (typeof ts.toMillis === "function") return ts.toMillis();
+          if (typeof ts.seconds === "number") return ts.seconds * 1000;
+          if (typeof ts === "number") return ts;
+          return 0;
+        }
+
+        var startMs = tsToMs(p.createdAt) || tsToMs(p.approvedAt) || Date.now();
+        var endsMs = startMs + 14 * 86400000;
+        var daysLeft = Math.max(0, Math.ceil((endsMs - Date.now()) / 86400000));
+
+        var startW = (p.answers && Number(p.answers.weightKg)) || 0;
+        var latestW = 0, latestMs = -1;
+        if (wSnap && wSnap.docs) {
+          wSnap.docs.forEach(function(doc) {
+            var wd = doc.data() || {};
+            var wVal = Number(wd.weightKg);
+            var dMs = tsToMs(wd.date) || (doc.id === "intake" ? 0 : 1);
+            if (wVal > 0 && dMs >= latestMs) { latestMs = dMs; latestW = wVal; }
+          });
+        }
+        var lostKg = (startW > 0 && latestW > 0 && latestW < startW) ? Math.round((startW - latestW) * 10) / 10 : 0;
+        var kgReached = lostKg >= 3;
+        var daysExpired = Date.now() >= endsMs;
+        var starterActive = !flagged && !kgReached && !daysExpired;
+
+        var canAccessPlan = isSub ? (isApproved || !flagged) : (isApproved || starterActive);
+
+        if (!canAccessPlan) {
           $("boot").classList.add("hidden");
+          var lIcon = $("lockedIcon"), lTitle = $("lockedTitle"), lDesc = $("lockedDesc"), lBtn = $("lockedPrimaryBtn");
+          if (flagged && !isSub) {
+            if (lIcon) lIcon.textContent = "👨‍⚕️";
+            if (lTitle) lTitle.textContent = "حالتك الصحية تتطلب إشراف الأخصائي";
+            if (lDesc) lDesc.textContent = "حفاظاً على سلامتك، الحالات الصحية مستثناة من الحساب التلقائي في باقة الانطلاقة المجانية. اشترك في باقة المتابعة (149 ر.س) أو المكثفة (249 ر.س) ليتولى أخصائي التغذية المرخص مراجعة حالتك وتفصيل جدولك.";
+            if (lBtn) lBtn.textContent = "اختيار باقة المتابعة (149 ر.س) ←";
+          } else if (!flagged && !starterActive && !isSub) {
+            if (lIcon) lIcon.textContent = kgReached ? "🎉" : "🚀";
+            if (lTitle) lTitle.textContent = kgReached
+              ? "كفو! أتممت أول 3 كيلو نزول في باقة الانطلاقة!"
+              : "انتهت فترة باقة الانطلاقة المجانية (14 يوماً)";
+            if (lDesc) lDesc.textContent = "لا تفرّط في جدولك ومنحنى التزامك! رقِّ اشتراكك الآن إلى باقة المتابعة (149 ر.س / 30 يوماً) مع مراجعة الأخصائي الأسبوعية لكسر الثبات + الانضمام لقروب التحفيز اليومي في واتساب.";
+            if (lBtn) lBtn.textContent = "ترقية لباقة المتابعة (149 ر.س) ←";
+          }
           $("lockedPlanState").classList.remove("hidden");
           return;
         }
@@ -5446,8 +5504,23 @@
         Promise.all([loadMealsDB(), loadWorkoutsDB()]).then(function() {
           $("boot").classList.add("hidden");
           $("planContent").classList.remove("hidden");
+
+          var stBanner = $("starterStatusBanner");
+          var stTxt = $("starterBannerText");
+          if (stBanner && stTxt && !isSub && starterActive && !isApproved) {
+            var remKg = Math.max(0, Math.round((3 - lostKg) * 10) / 10);
+            stTxt.textContent = "باقة الانطلاقة المجانية نشطة — متبقي " + daysLeft + " يوم (أو " + remKg + " كجم من أول 3 كجم علينا)";
+            stBanner.classList.remove("hidden");
+            var subEl = $("greetingSubtitle");
+            if (subEl) subEl.textContent = "جدولك اليومي موزون على " + userTargetKcal + " سعرة (باقة الانطلاقة المجانية).";
+          }
+
           loadSavedMealChoices(u.uid);
           initGreeting(p, u);
+          if (!isSub && starterActive && !isApproved) {
+            var subEl2 = $("greetingSubtitle");
+            if (subEl2) subEl2.textContent = "جدولك اليومي موزون على " + userTargetKcal + " سعرة (باقة الانطلاقة المجانية).";
+          }
           setupPlanModeButtons();
           setupWorkoutTrackButtons();
           initTracker(u.uid, p);

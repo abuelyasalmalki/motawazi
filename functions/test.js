@@ -228,19 +228,22 @@ ok("نجاحٌ ثم فشل ⇒ لا يُمسّ", V.decideFailed({ status: "paid"
 /* ============================================================ */
 group("٩ · جدول الباقات — الاشتقاق في الخادم");
 
-["basic", "followup", "intensive"].forEach((k) => {
+["starter", "followup", "intensive"].forEach((k) => {
   ok("باقةٌ معروفة: " + k, !!resolvePlan(k));
   ok("مدّة " + k + " عددٌ صحيحٌ موجب", Number.isInteger(PLANS[k].days) && PLANS[k].days > 0);
 });
-eq("الباقات الثلاث شهرية حاليًّا",
-   ["basic", "followup", "intensive"].map((k) => PLANS[k].days), [30, 30, 30]);
-["999d", "", "constructor", "__proto__", "toString", "valueOf", "hasOwnProperty", "60d", "Basic"]
+eq("مدد الباقات الثلاث (١٤ يوم انطلاقة، ٣٠ متابعة، ٣٠ مكثفة)",
+   ["starter", "followup", "intensive"].map((k) => PLANS[k].days), [14, 30, 30]);
+eq("أسعار الباقات بالهللات",
+   ["starter", "followup", "intensive"].map((k) => PLANS[k].amount), [null, 14900, 24900]);
+["999d", "", "constructor", "__proto__", "toString", "valueOf", "hasOwnProperty", "60d", "Basic", "basic"]
   .forEach((k) => ok("مفتاحٌ مرفوض: " + JSON.stringify(k), resolvePlan(k) === null));
 ok("رقمٌ مرفوض", resolvePlan(7900) === null);
 ok("null مرفوض", resolvePlan(null) === null);
 ok("🔴 الباقة المجهولة تُرفض ولا تعود إلى افتراض", resolvePlan("zzz") === null);
 
 group("١٠ · 🔴 لا بيع بلا سعرٍ صالح");
+ok("باقة الانطلاقة المجانية لا تُفتح لها فاتورة دفع", isSellable(PLANS.starter) === false);
 ok("سعر null ⇒ غير قابلة للبيع", isSellable({ amount: null, days: 30 }) === false);
 ok("سعر صفر ⇒ غير قابلة للبيع", isSellable({ amount: 0, days: 30 }) === false);
 ok("سعر سالب ⇒ غير قابلة للبيع", isSellable({ amount: -100, days: 30 }) === false);
@@ -249,9 +252,8 @@ ok("سعر نصّي ⇒ غير قابلة للبيع", isSellable({ amount: "490
 ok("مدّة صفر ⇒ غير قابلة للبيع", isSellable({ amount: 4900, days: 0 }) === false);
 ok("سعرٌ ومدّةٌ صالحان ⇒ قابلة للبيع", isSellable({ amount: 4900, days: 30 }) === true);
 ok("null ⇒ غير قابلة للبيع", isSellable(null) === false);
-["basic", "followup", "intensive"].forEach((k) =>
-  ok("الباقة " + k + " لا تُباع قبل تحديد سعرها (placeholder)",
-     PLANS[k].amount !== null || isSellable(PLANS[k]) === false));
+["followup", "intensive"].forEach((k) =>
+  ok("الباقة المدفوعة " + k + " قابلة للبيع بسعر صالح", isSellable(PLANS[k]) === true));
 
 /* ============================================================
    الاستمارة الصحية — nutrition.js

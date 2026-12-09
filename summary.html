@@ -325,30 +325,30 @@
       <ol class="stages-modern" id="stages"></ol>
     </div>
 
-    <!-- كارت هدية التحديث الجديد للمنصة -->
+    <!-- كارت باقة الانطلاقة المجانية للأصحاء -->
     <div id="welcomeGiftCard" class="card hidden" style="border-radius:22px; background:linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%); border:1.5px solid #5eead4; box-shadow:0 6px 20px rgba(15, 118, 110, 0.08);">
       <div class="card__head" style="margin-bottom:8px;">
-        <span class="card__icon" aria-hidden="true" style="background:#ccfbf1; color:#0f766e; font-size:1.35rem;">🎁</span>
+        <span class="card__icon" aria-hidden="true" style="background:#ccfbf1; color:#0f766e; font-size:1.35rem;">🚀</span>
         <div>
-          <h2 id="welcomeGiftTitle" style="font-size:1.12rem; margin:0; color:#115e59; font-weight:900;">هدية التحديث الجديد للمنصة</h2>
-          <span id="welcomeGiftBadge" style="display:inline-block; margin-top:4px; font-size:0.78rem; font-weight:800; color:#0f766e; background:#ffffff; border:1px solid #99f6e4; padding:2px 10px; border-radius:999px;">شملتك الهدية مجاناً ✓</span>
+          <h2 id="welcomeGiftTitle" style="font-size:1.12rem; margin:0; color:#115e59; font-weight:900;">باقة الانطلاقة المجانية مفعّلة الآن!</h2>
+          <span id="welcomeGiftBadge" style="display:inline-block; margin-top:4px; font-size:0.78rem; font-weight:800; color:#0f766e; background:#ffffff; border:1px solid #99f6e4; padding:2px 10px; border-radius:999px;">أول 3 كجم أو 14 يوماً مجاناً ✓</span>
         </div>
       </div>
       <p id="welcomeGiftBody" style="margin:0; font-size:0.94rem; line-height:1.65; color:#1e293b; font-weight:600;">
-        تم إعفاؤك من رسوم الباقة الأساسية (<del style="color:#94a3b8; font-weight:700;">149 ريال</del> <strong style="color:#0f766e;">مجاناً</strong>) — استمارتك وصلت للأخصائي لاعتماد جدولك مجاناً اليوم (جدول 30 يوماً بدون متابعة).
+        انطلاقتك الأولى علينا! جدولك الغذائي الكامل (400 وجبة مع زر «بدّل») ومسار تمارينك وسجل وزنك مفتوحة الآن مجاناً لمدة <strong>14 يوماً أو حتى تحقيق أول 3 كجم نزول</strong> (بدون متابعة أخصائي).
       </p>
     </div>
 
-    <!-- ملف معلّم: الأخصائي يتولى الحالة ولا نعرض سعرات -->
+    <!-- ملف معلّم: الأخصائي يتولى الحالة ولا نعرض سعرات ولا تفتح الباقة التلقائية المجانية -->
     <div id="flagged" class="card hidden" style="border-radius:22px;">
       <div class="card__head">
         <span class="card__icon card__icon--accent" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         </span>
-        <h2>الأخصائي بيراجع حالتك بعناية خاصة</h2>
+        <h2>حالتك الصحية تحتاج عناية مباشرة من الأخصائي 👨‍⚕️</h2>
       </div>
-      <p>بناءً على إجاباتك الصحية، أخصائي التغذية يراجع حالتك بنفسه ويتواصل معك قريباً لبناء جدول يناسبك بدقة وأمان.</p>
-      <p class="muted small">لا نعرض سعرات تلقائية في هذه الحالة لأن الأخصائي هو من يحددها لك شخصياً.</p>
+      <p>حفاظاً على سلامتك وبناءً على إجاباتك الصحية، حالتك مستثناة من الحساب الآلي في «باقة الانطلاقة المجانية»، ويتولاها أخصائي التغذية المرخص شخصياً لبناء جدول آمن ومناسب لوضعك.</p>
+      <p class="muted small">لا نعرض سعرات تلقائية في هذه الحالة؛ يمكنك اختيار <strong>باقة المتابعة (149 ر.س)</strong> أو <strong>الباقة المكثفة (249 ر.س)</strong> من صفحة حسابك ليبدأ الأخصائي بتفصيل خطتك ومتابعتك، مع انضمامك لقروب التحفيز اليومي في واتساب.</p>
     </div>
 
     <!-- ملف عادي: السعرات والماكروز التقديرية -->
@@ -516,28 +516,73 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
 
-  var STAGES = [
-    { key: "received",     label: "تم استلام استمارتك الصحية بنجاح" },
-    { key: "under_review", label: "مراجعة وتدقيق الأخصائي لخطتك" },
-    { key: "approved",     label: "اعتماد وتفعيل جدولك المتوازي" }
-  ];
+  function tsToMs(ts) {
+    if (!ts) return 0;
+    if (typeof ts.toMillis === "function") return ts.toMillis();
+    if (typeof ts.seconds === "number") return ts.seconds * 1000;
+    if (typeof ts === "number") return ts;
+    return 0;
+  }
 
-  function render(p) {
+  function render(p, wSnap) {
     var isApproved = (p.status === "approved" || p.status === "delivered");
-    var cur = isApproved ? 2 : 1; // بمجرد استلام الاستمارة تبدأ مرحلة المراجعة البصرية الحيّة!
+    var flagged = !p.triage || p.triage.flagged !== false;
+    var isSub = !!(window.Auth && Auth.isSubscribed);
 
-    if (isApproved) {
-      $("statusTitle").textContent = "تم اعتماد وتفعيل جدولك بنجاح ✓";
+    var startMs = tsToMs(p.createdAt) || tsToMs(p.approvedAt) || Date.now();
+    var endsMs = startMs + 14 * 86400000;
+    var startW = (p.answers && Number(p.answers.weightKg)) || 0;
+    var latestW = 0, latestMs = -1;
+    if (wSnap && wSnap.docs) {
+      wSnap.docs.forEach(function (doc) {
+        var wd = doc.data() || {};
+        var wVal = Number(wd.weightKg);
+        var dMs = tsToMs(wd.date) || (doc.id === "intake" ? 0 : 1);
+        if (wVal > 0 && dMs >= latestMs) { latestMs = dMs; latestW = wVal; }
+      });
+    }
+    var lostKg = (startW > 0 && latestW > 0 && latestW < startW) ? Math.round((startW - latestW) * 10) / 10 : 0;
+    var kgReached = lostKg >= 3;
+    var daysExpired = Date.now() >= endsMs;
+    var starterActive = !flagged && !kgReached && !daysExpired;
+
+    var canOpenPlanNow = isSub ? (isApproved || !flagged) : (isApproved || starterActive);
+
+    var stagesList = (!flagged && !isSub && !isApproved)
+      ? [
+          { label: "تم استلام استمارتك الصحية وحساب مؤشراتك بنجاح" },
+          { label: "اجتياز الفرز الصحي التلقائي بأمان" },
+          { label: "تفعيل باقة الانطلاقة المجانية وفتح جدولك فوراً" }
+        ]
+      : [
+          { label: "تم استلام استمارتك الصحية بنجاح" },
+          { label: "مراجعة وتدقيق الأخصائي لخطتك" },
+          { label: "اعتماد وتفعيل جدولك المتوازي" }
+        ];
+
+    var allDone = canOpenPlanNow;
+    var cur = allDone ? 3 : 1;
+
+    if (canOpenPlanNow) {
+      $("statusTitle").textContent = (!isSub && starterActive && !isApproved)
+        ? "تم تفعيل باقة الانطلاقة المجانية وجدولك جاهز ✓"
+        : "تم اعتماد وتفعيل جدولك بنجاح ✓";
+    } else if (flagged && !isSub) {
+      $("statusTitle").textContent = "تم استلام استمارتك — تتطلب باقة بإشراف الأخصائي";
+    } else if (!flagged && !starterActive && !isSub) {
+      $("statusTitle").textContent = kgReached
+        ? "🎉 مبروك إتمام أول 3 كجم نزول في باقة الانطلاقة!"
+        : "انتهت فترة باقة الانطلاقة المجانية (14 يوماً)";
     } else {
       $("statusTitle").textContent = "استمارتك وصلت وجاري اعتماد جدولك";
     }
 
     var ol = $("stages");
     ol.innerHTML = "";
-    STAGES.forEach(function (s, i) {
+    stagesList.forEach(function (s, i) {
       var li = document.createElement("li");
-      var isDone = isApproved || (i < cur);
-      var isNow = !isApproved && (i === cur);
+      var isDone = allDone || (i < cur);
+      var isNow = !allDone && (i === cur);
       li.className = isDone ? "done" : (isNow ? "now" : "");
       li.innerHTML =
         '<span class="stage-dot">' + (isDone ? "✓" : (i + 1)) + '</span>' +
@@ -545,7 +590,6 @@
       ol.appendChild(li);
     });
 
-    var flagged = !p.triage || p.triage.flagged !== false;
     $("flagged").classList.toggle("hidden", !flagged);
     $("calc").classList.toggle("hidden", flagged || !p.calc);
     if (!flagged && p.calc) {
@@ -555,36 +599,44 @@
       $("mF").textContent = p.calc.macros.fat;
     }
 
-    var isSub = !!(window.Auth && Auth.isSubscribed);
     var planBtn = $("btnGoToPlan");
     if (planBtn) {
-      planBtn.classList.toggle("hidden", !isApproved);
+      planBtn.classList.toggle("hidden", !canOpenPlanNow);
     }
+
+    var accBtn = $("btnGoToAccount");
+    if (accBtn && !canOpenPlanNow && !isSub) {
+      accBtn.href = "/account#plans";
+      accBtn.className = "btn btn--primary";
+      accBtn.innerHTML = flagged
+        ? "<span>👨‍⚕️ اختر باقة المتابعة (149 ر.س) لمراجعة الأخصائي</span>"
+        : "<span>⭐ ترقية لباقة المتابعة (149 ر.س) وقروب التحفيز</span>";
+    }
+
     var welcomeGiftCard = $("welcomeGiftCard");
     if (welcomeGiftCard) {
-      welcomeGiftCard.classList.toggle("hidden", isSub);
-      if (!isSub && isApproved) {
+      welcomeGiftCard.classList.toggle("hidden", isSub || flagged);
+      if (!isSub && !flagged && !starterActive && !isApproved) {
+        var titleEl = $("welcomeGiftTitle");
         var badgeEl = $("welcomeGiftBadge");
         var bodyEl = $("welcomeGiftBody");
-        if (badgeEl) badgeEl.textContent = "مفعّلة في حسابك ✓";
+        if (titleEl) titleEl.textContent = kgReached ? "🎉 كفو! حققت هدف أول 3 كجم نزول!" : "انتهت فترة باقة الانطلاقة (14 يوماً)";
+        if (badgeEl) badgeEl.textContent = "جاهز للمرحلة التالية";
         if (bodyEl) {
-          bodyEl.innerHTML = 'تم تفعيل الباقة الأساسية مجاناً (<del style="color:#94a3b8; font-weight:700;">149 ريال</del> <strong style="color:#0f766e;">مجاناً</strong>) — جدولك الغذائي والرياضي (30 يوماً بدون متابعة) مفتوح في حسابك الآن.';
+          bodyEl.innerHTML = 'لا تفرّط في جدولك ومنحنى التزامك! أكمل رحلتك الآن في <strong>باقة المتابعة (149 ر.س / 30 يوماً)</strong> مع مراجعة الأخصائي الأسبوعية لكسر الثبات + <strong>قروب التحفيز اليومي في واتساب</strong>.';
         }
       }
     }
+
     var summaryPlansCard = $("summaryPlansCard");
     if (summaryPlansCard) {
       summaryPlansCard.classList.add("hidden");
     }
     var planFeaturesCard = $("planFeaturesCard");
     if (planFeaturesCard) {
-      planFeaturesCard.classList.toggle("hidden", !!isApproved);
+      planFeaturesCard.classList.toggle("hidden", !!canOpenPlanNow);
     }
-    if (isApproved) {
-      $("editNoticeDesc").textContent = "ملاحظة: تعديل الاستمارة سيعيد إرسالها للأخصائي لتحديث خطتك بناءً على بياناتك الجديدة.";
-    } else {
-      $("editNoticeDesc").textContent = "تقدر تعدّل إجاباتك، وتحديثها سيعيد إرسالها للأخصائي للمراجعة.";
-    }
+    $("editNoticeDesc").textContent = "تقدر تعدّل إجاباتك الصحية أو وزنك المستهدف في أي وقت من زر تعديل الاستمارة.";
     $("app").classList.remove("hidden");
   }
 
@@ -599,10 +651,14 @@
       if (!u) { location.replace("/login?next=/summary"); return; }
       if (done) return;
       done = true;
-      firebase.firestore().collection("profiles").doc(u.uid).get().then(function (snap) {
+      Promise.all([
+        firebase.firestore().collection("profiles").doc(u.uid).get(),
+        firebase.firestore().collection("weights").doc(u.uid).collection("entries").get().catch(function () { return null; })
+      ]).then(function (res) {
+        var snap = res[0];
         $("boot").classList.add("hidden");
         if (!snap.exists) { $("none").classList.remove("hidden"); return; }
-        render(snap.data());
+        render(snap.data(), res[1]);
       }).catch(function () {
         $("boot").className = "msg err";
         $("boot").textContent = "تعذّر التحميل، حدّث الصفحة.";
