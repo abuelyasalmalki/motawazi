@@ -3,5 +3,6 @@ Allow: /
 Disallow: /config/
 Disallow: /meals.json
 Disallow: /workouts.json
+Disallow: /studio
 
 Sitemap: https://motawazi.com/sitemap.xml
