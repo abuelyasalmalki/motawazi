@@ -18,6 +18,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { GUIDES } = require("./seo_guides_data");
 
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
@@ -462,6 +463,7 @@ function renderFooterLinksHtml() {
   return `
   <div style="text-align:center; margin-top:26px; padding-top:18px; border-top:1px solid #e2e8f0; font-size:0.84rem; color:#64748b;">
     <a href="/" style="color:#0f766e; font-weight:800; text-decoration:none;">الرئيسية</a> ·
+    <a href="/guides" style="color:#0f766e; font-weight:800; text-decoration:none;">أدلة نزول الوزن</a> ·
     <a href="/calories" style="color:#0f766e; font-weight:800; text-decoration:none;">دليل سعرات الأكلات (400 وجبة)</a> ·
     <a href="/calculator" style="color:#0f766e; font-weight:800; text-decoration:none;">حاسبة السعرات</a> ·
     <a href="/bmi" style="color:#0f766e; font-weight:800; text-decoration:none;">حاسبة الوزن المثالي (BMI)</a> ·
@@ -1619,7 +1621,293 @@ function buildIndividualMealPages() {
 }
 
 /* ============================================================================
-   4. توليد dist/sitemap.xml الشامل لجميع صفحات الموقع + الـ 400 وجبة + التصنيفات
+   3-ب. توليد فهرس الأدلة (/guides) وصفحات الأدلة الـ 4 (/guides/<slug>)
+   ============================================================================ */
+function buildGuidesPages() {
+  const guidesDir = path.join(DIST, "guides");
+  fs.mkdirSync(guidesDir, { recursive: true });
+
+  const guideCss = `
+    .guides-index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .guide-index-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .guide-index-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.08);
+    }
+    .guide-index-card h2 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 8px 0 8px;
+      line-height: 1.4;
+      color: var(--text-dark);
+    }
+    .guide-index-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 0 0 14px;
+    }
+    .guide-article-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-top: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    @media (max-width: 640px) {
+      .guide-article-card { padding: 20px 16px; }
+    }
+    .guide-article-card h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.38;
+      margin: 8px 0 14px;
+      color: var(--text-dark);
+    }
+    .guide-body h2 {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 26px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .guide-body p, .guide-body li {
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #334155;
+    }
+    .guide-body ul, .guide-body ol {
+      padding-inline-start: 20px;
+      margin: 10px 0 16px;
+    }
+    .guide-body li { margin-bottom: 7px; }
+    .guide-body a {
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .guide-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .guide-table th, .guide-table td {
+      text-align: right;
+      padding: 11px 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .guide-table th {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .guide-table tr:last-child td { border-bottom: none; }
+  `;
+
+  /* 1. صفحة فهرس الأدلة /guides */
+  const hubCanonical = "https://motawazi.com/guides";
+  const hubTitle = "أدلة متوازي العلمية لنزول الوزن والدايت في السعودية — متوازي";
+  const hubDesc = "أدلة عملية وعلمية لنزول الوزن بدون حرمان: جدول دايت سعودي من أكل البيت، حل ثبات الوزن، دليل أكل المطاعم والبوفيهات، وتمارين الأوزان العالية الآمنة للركب.";
+
+  const hubJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "متوازي", "item": "https://motawazi.com/" },
+          { "@type": "ListItem", "position": 2, "name": "أدلة نزول الوزن", "item": hubCanonical }
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "url": hubCanonical,
+        "name": hubTitle,
+        "description": hubDesc,
+        "inLanguage": "ar-SA"
+      }
+    ]
+  };
+
+  const hubCardsHtml = GUIDES.map((g) => `
+    <a href="/guides/${esc(g.slug)}" class="guide-index-card">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="cal-pill-badge" style="margin:0;">${esc(g.badge)}</span>
+          <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">⏱️ ${esc(g.readTime)}</span>
+        </div>
+        <h2>${esc(g.title)}</h2>
+        <p>${esc(g.excerpt)}</p>
+      </div>
+      <span style="color:var(--primary); font-weight:900; font-size:0.88rem;">اقرأ الدليل الكامل ←</span>
+    </a>`).join("\n");
+
+  const hubHtml = `${renderHeadCommon({ title: hubTitle, desc: hubDesc, canonical: hubCanonical, jsonLd: hubJsonLd, extraCss: guideCss })}
+<body class="cal-guide-body">
+  ${renderHeaderHtml()}
+  <section class="cal-hero">
+    <div class="cal-pill-badge">📖 مكتبة متوازي المعرفية · علم مبسّط وواقعي</div>
+    <h1>أدلة نزول الوزن والدايت بدون حرمان</h1>
+    <p>خلاصة علمية وعملية مكتوبة لواقع حياتنا في السعودية والخليج — من سفرة البيت وفطور الدوام إلى كسر ثبات الوزن وحماية المفاصل.</p>
+  </section>
+  <main class="cal-wrap">
+    <div class="guides-index-grid">
+      ${hubCardsHtml}
+    </div>
+    <section class="cta-parallel-banner">
+      <h2>تبغى خطة جاهزة ومفصّلة على جسمك بدل القراءة والحسابات؟</h2>
+      <p>عبّئ استمارتك الصحية في دقائق ليبني لك فريق متوازي المختص جدول أكلك وتمارينك المتوازية.</p>
+      <div class="cta-parallel-actions">
+        <a href="/start" class="btn-cta-orange">ابدأ استمارتك الصحية الآن ←</a>
+        <a href="/calculator" class="btn-cta-ghost">🧮 احسب سعراتك اليومية مجاناً</a>
+      </div>
+    </section>
+    <p class="legal-line">المحتوى تثقيفي عام ولا يغني عن الاستشارة الطبية المتخصصة. النتائج تختلف من شخص لآخر حسب الالتزام والحالة الصحية.</p>
+    ${renderFooterLinksHtml()}
+  </main>
+</body>
+</html>`;
+
+  fs.writeFileSync(path.join(DIST, "guides.html"), hubHtml, "utf8");
+
+  /* 2. صفحات الأدلة الـ 4 المستقلة */
+  GUIDES.forEach((g) => {
+    const canonical = `https://motawazi.com/guides/${g.slug}`;
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "متوازي", "item": "https://motawazi.com/" },
+            { "@type": "ListItem", "position": 2, "name": "أدلة نزول الوزن", "item": hubCanonical },
+            { "@type": "ListItem", "position": 3, "name": g.title, "item": canonical }
+          ]
+        },
+        {
+          "@type": "Article",
+          "headline": g.title,
+          "description": g.metaDesc,
+          "inLanguage": "ar-SA",
+          "datePublished": TODAY,
+          "dateModified": TODAY,
+          "mainEntityOfPage": canonical,
+          "image": "https://motawazi.com/og-image.jpg",
+          "author": { "@id": "https://motawazi.com/#organization" },
+          "publisher": { "@id": "https://motawazi.com/#organization" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": (g.faqs || []).map((f) => ({
+            "@type": "Question",
+            "name": f.q,
+            "acceptedAnswer": { "@type": "Answer", "text": f.a }
+          }))
+        }
+      ]
+    };
+
+    const otherGuidesHtml = GUIDES.filter((x) => x.slug !== g.slug).map((x) => `
+      <a href="/guides/${esc(x.slug)}" class="guide-index-card">
+        <div>
+          <span class="cal-pill-badge" style="margin:0;">${esc(x.badge)}</span>
+          <h2 style="font-size:1.02rem;">${esc(x.title)}</h2>
+        </div>
+        <span style="color:var(--primary); font-weight:900; font-size:0.85rem;">اقرأ الدليل ←</span>
+      </a>`).join("\n");
+
+    const faqsHtml = (g.faqs || []).map((f) => `
+      <div style="border-bottom:1px solid #f1f5f9; padding:11px 0;">
+        <h3 style="margin:0 0 5px; font-size:0.96rem; font-weight:800;">${esc(f.q)}</h3>
+        <p style="margin:0; font-size:0.89rem; color:var(--text-muted); line-height:1.7;">${esc(f.a)}</p>
+      </div>`).join("");
+
+    const waHref = `https://wa.me/?text=${encodeURIComponent(g.title + "\n" + canonical)}`;
+
+    const html = `${renderHeadCommon({ title: g.metaTitle, desc: g.metaDesc, canonical, jsonLd, extraCss: guideCss })}
+<body class="cal-guide-body">
+  ${renderHeaderHtml()}
+  <main class="cal-wrap">
+    <nav class="cal-breadcrumbs" aria-label="مسار الصفحة">
+      <a href="/">متوازي</a> <span>←</span>
+      <a href="/guides">أدلة نزول الوزن</a> <span>←</span>
+      <span>${esc(g.title)}</span>
+    </nav>
+
+    <article class="guide-article-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+        <span class="cal-pill-badge" style="margin:0;">${esc(g.badge)}</span>
+        <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">⏱️ ${esc(g.readTime)} · مراجعة فريق متوازي</span>
+      </div>
+      <h1>${esc(g.title)}</h1>
+      <div class="guide-body">
+        ${g.bodyHtml}
+      </div>
+      <div style="margin-top:22px; padding-top:14px; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">أفادك هذا الدليل؟ شاركه مع من يهتم:</span>
+        <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; background:#f0fdf4; border:1px solid #86efac; color:#15803d; text-decoration:none; padding:8px 14px; border-radius:10px; font-size:0.84rem; font-weight:800;">📲 مشاركة الدليل في واتساب</a>
+      </div>
+    </article>
+
+    <section class="cta-parallel-banner">
+      <h2>جاهز تطبق هذي المبادئ في خطة يومية مفصّلة لجسمك؟ 🎯</h2>
+      <p>في <strong>متوازي</strong> يبني لك النظام جدولك من أكلات بيتك ومطاعمك مع مسار تمارين آمن لمفاصلك، ويراجعه أخصائي تغذية مرخص ومدرب لياقة معتمد.</p>
+      <div class="cta-parallel-actions">
+        <a href="/start" class="btn-cta-orange">ابدأ استمارتك الصحية الآن ←</a>
+        <a href="/calculator" class="btn-cta-ghost">🧮 احسب احتياجك من السعرات مجاناً</a>
+      </div>
+    </section>
+
+    <section style="background:#ffffff; border:1px solid var(--border); border-radius:18px; padding:22px; margin-top:22px;">
+      <h2 style="margin:0 0 10px; font-size:1.15rem; font-weight:900;">أسئلة شائعة</h2>
+      ${faqsHtml}
+    </section>
+
+    <section style="margin-top:28px;">
+      <h2 style="margin:0 0 14px; font-size:1.15rem; font-weight:900;">📖 أدلة أخرى تهمك في رحلة نزول الوزن</h2>
+      <div class="guides-index-grid">
+        ${otherGuidesHtml}
+      </div>
+    </section>
+
+    <p class="legal-line">المعلومات الواردة للتثقيف الغذائي العام للبالغين، ولا تُعد استشارة أو وصفة طبية. النتائج تختلف من شخص لآخر حسب الالتزام والحالة الصحية.</p>
+    ${renderFooterLinksHtml()}
+  </main>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(guidesDir, `${g.slug}.html`), html, "utf8");
+  });
+}
+
+/* ============================================================================
+   4. توليد dist/sitemap.xml الشامل لجميع صفحات الموقع + الأدلة + الـ 400 وجبة
    ============================================================================ */
 function buildSitemap() {
   const urls = [
@@ -1627,9 +1915,19 @@ function buildSitemap() {
     { loc: "https://motawazi.com/calculator", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
     { loc: "https://motawazi.com/bmi", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
     { loc: "https://motawazi.com/calories", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
+    { loc: "https://motawazi.com/guides", lastmod: TODAY, changefreq: "weekly", priority: "0.9" },
     { loc: "https://motawazi.com/stories", lastmod: TODAY, changefreq: "monthly", priority: "0.9" },
     { loc: "https://motawazi.com/start", lastmod: TODAY, changefreq: "monthly", priority: "0.85" }
   ];
+
+  GUIDES.forEach((g) => {
+    urls.push({
+      loc: `https://motawazi.com/guides/${g.slug}`,
+      lastmod: TODAY,
+      changefreq: "monthly",
+      priority: "0.9"
+    });
+  });
 
   SEO_CATEGORIES.forEach((cat) => {
     urls.push({
@@ -1677,8 +1975,9 @@ function buildSitemap() {
 buildHubPage();
 buildCategoryPages();
 buildIndividualMealPages();
+buildGuidesPages();
 const totalUrls = buildSitemap();
 
 console.log(
-  `✅ [SEO] تم توليد دليل السعرات بنجاح: 1 صفحة أم + ${SEO_CATEGORIES.length} تصنيفات + ${allMeals.length} صفحة وجبة (${totalUrls} رابط في dist/sitemap.xml).`
+  `✅ [SEO] تم توليد صفحات الأرشفة بنجاح: دليل السعرات (${allMeals.length} وجبة + ${SEO_CATEGORIES.length} تصنيفات) + الأدلة (${GUIDES.length + 1} صفحات) — الإجمالي ${totalUrls} رابط في dist/sitemap.xml.`
 );

@@ -12,6 +12,11 @@
 
 ## الصفحات والأدوات العامة
 - [الصفحة الرئيسية](https://motawazi.com/): شرح منهجية التوازي، معاينة تفاعلية للجدول الغذائي والرياضي، الباقات، والأسئلة الشائعة.
+- [أدلة متوازي العلمية لنزول الوزن](https://motawazi.com/guides): مكتبة أدلة عملية للدايت في السعودية والخليج:
+  - [جدول دايت سعودي من أكل البيت بدون حرمان](https://motawazi.com/guides/saudi-diet-meal-plan)
+  - [حل ثبات الوزن في الدايت علمياً بدون تجويع](https://motawazi.com/guides/weight-loss-plateau)
+  - [دليل أكل الدايت من المطاعم والبوفيهات والكافيهات في السعودية](https://motawazi.com/guides/saudi-restaurants-diet-guide)
+  - [نزول الوزن للأوزان العالية وألم الركب بدون قفز أو تمارين أرض](https://motawazi.com/guides/joint-safe-weight-loss)
 - [دليل السعرات الحرارية للأكلات السعودية والمطاعم (400 وجبة)](https://motawazi.com/calories): موسوعة مجانية تضم 400 وجبة سعودية وشعبية ومطاعم وكافيهات محسوبة بالسعرات والماكروز ووزن الميزان والحصة المنزلية مع نصائح الطلب الذكي والتحضير الصحي.
 - [سعرات الأكلات الشعبية السعودية للدايت](https://motawazi.com/calories/category/saudi-traditional)
 - [سعرات أكلات المطاعم والبوفيهات والكافيهات](https://motawazi.com/calories/category/restaurants-cafes)
