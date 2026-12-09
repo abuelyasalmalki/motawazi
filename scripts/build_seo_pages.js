@@ -630,10 +630,10 @@ function buildHubPage() {
     </div>
 
     <section class="cta-parallel-banner" aria-labelledby="hub-cta-h">
-      <h2 id="hub-cta-h">تبغى هذي الأكلات مرتبة في جدول يومي مفصّل على سعراتك؟</h2>
-      <p>بدل ما تجمع وتحسب كل وجبة بنفسك، في <strong>متوازي</strong> يبني لك النظام خطتك من أكلات بيتك ومطاعمك مع مسار تمارين آمن للمفاصل، ويراجعها أخصائي تغذية مرخص ومدرب لياقة معتمد.</p>
+      <h2 id="hub-cta-h">🚀 أول 3 كيلو أو 14 يوم علينا مجاناً.. استلم جدولك اليومي من هذي الأكلات!</h2>
+      <p>بدل حيرة الحساب اليومي، ابدأ الآن <strong>مجاناً في باقة الانطلاقة</strong> (للأصحاء بدون بطاقة بنكية) بجدول أكل من بيتك ومطاعمك ومسار تمارين آمن للمفاصل، مع باقات إشراف الأخصائي وقروب التحفيز اليومي.</p>
       <div class="cta-parallel-actions">
-        <a href="/start" class="btn-cta-orange">ابدأ استمارتك الصحية الآن ←</a>
+        <a href="/start" class="btn-cta-orange">ابدأ باقة الانطلاقة مجاناً ←</a>
         <a href="/calculator" class="btn-cta-ghost">🧮 احسب احتياجك من السعرات أولاً</a>
       </div>
     </section>
@@ -748,10 +748,10 @@ function buildCategoryPages() {
     </div>
 
     <section class="cta-parallel-banner">
-      <h2>خلّ هذي الأكلات جزء من خطة نزول وزنك اليومية 🎯</h2>
-      <p>في متوازي ما نعطيك قائمة أرقام وبس — نفصّل لك جدول أكل يومي من خياراتك المفضلة مع بدائل فورية ومسار تمارين يحمي مفاصلك بمراجعة المختصين.</p>
+      <h2>🚀 أول 3 كيلو أو 14 يوم علينا مجاناً.. خلّ هذي الأكلات في جدولك اليومي!</h2>
+      <p>ابدأ مجاناً في باقة الانطلاقة (للأصحاء بدون بطاقة بنكية) واستلم جدولك اليومي الكامل مع زر «بدّل» ومسار تمارين آمن لمفاصلك، أو اختر متابعة الأخصائي وقروب التحفيز.</p>
       <div class="cta-parallel-actions">
-        <a href="/start" class="btn-cta-orange">ابدأ استمارتك الصحية ←</a>
+        <a href="/start" class="btn-cta-orange">ابدأ باقة الانطلاقة مجاناً ←</a>
         <a href="/calculator" class="btn-cta-ghost">🧮 احسب سعراتك اليومية مجاناً</a>
       </div>
     </section>
@@ -1353,10 +1353,10 @@ function buildIndividualMealPages() {
 
     <!-- جسر التحويل الذكي لمتوازي -->
     <section class="cta-parallel-banner" aria-labelledby="meal-cta-h">
-      <h2 id="meal-cta-h">تحب تاكل «${esc(meal.name)}» وينزل وزنك بدون حرمان؟</h2>
-      <p>في <strong>متوازي</strong> يدخل أكل بيتك ومطاعمك المفضل ضمن جدول يومي موزون على سعراتك بالضبط مع <strong>زر «بدّل»</strong> ومسار تمارين آمن لمفاصلك، بمراجعة أخصائي تغذية مرخص ومدرب لياقة معتمد.</p>
+      <h2 id="meal-cta-h">🚀 أول 3 كيلو علينا مجاناً.. تاكل فيها «${esc(meal.name)}» بدون حرمان!</h2>
+      <p>ابدأ اليوم <strong>مجاناً في باقة الانطلاقة</strong> (أول 3 كجم أو 14 يوماً للأصحاء بدون بطاقة بنكية): تفتح جدولك اليومي الكامل مع <strong>زر «بدّل»</strong> ومسار تمارين آمن لمفاصلك، مع إشراف الأخصائي وقروب التحفيز في باقات المتابعة.</p>
       <div class="cta-parallel-actions">
-        <a href="/start" class="btn-cta-orange">فصّل جدولك الشخصي الآن ←</a>
+        <a href="/start" class="btn-cta-orange">ابدأ جدولك مجاناً الآن ←</a>
         <a href="/calculator" class="btn-cta-ghost">🧮 احسب كم سعرة تحتاج في اليوم</a>
       </div>
     </section>
@@ -1520,7 +1520,7 @@ function buildIndividualMealPages() {
           '<div>✅ <strong>ضبطنا مقادير «' + mealName + '» على مقاس جسمك!</strong></div>' +
           '<div style="color:#cbd5e1; margin-top:4px;">احتياجك اليومي التقريبي لنزول الوزن هو <strong style="color:#5eead4;">' + dailyKcal.toLocaleString("en-US") + ' سعرة</strong>، وحصتك المناسبة لـ (' + mealCatAr + ') هي نحو <strong style="color:#fdba74;">' + actualScaledKcal + ' سعرة</strong> — حدّثنا أوزان الميزان في الجدول أدناه تلقائياً!</div>' +
           '<button type="button" class="bf-upsell-btn" id="btnFitToIntake">' +
-            '<span>🤩 استلم جدول يومك كامل (فطور + غداء + عشاء + تمارين) على ' + dailyKcal.toLocaleString("en-US") + ' سعرة</span>' +
+            '<span>🚀 ابدأ جدول يومك كامل مجاناً (أول 3 كجم علينا) على ' + dailyKcal.toLocaleString("en-US") + ' سعرة</span>' +
             '<span>←</span>' +
           '</button>';
 
@@ -1781,10 +1781,10 @@ function buildGuidesPages() {
       ${hubCardsHtml}
     </div>
     <section class="cta-parallel-banner">
-      <h2>تبغى خطة جاهزة ومفصّلة على جسمك بدل القراءة والحسابات؟</h2>
-      <p>عبّئ استمارتك الصحية في دقائق ليبني لك فريق متوازي المختص جدول أكلك وتمارينك المتوازية.</p>
+      <h2>🚀 أول 3 كيلو أو 14 يوم علينا مجاناً.. ابدأ خطتك الجاهزة بدل الحسابات!</h2>
+      <p>عبّئ استمارتك الصحية في دقائق لتفعيل باقة الانطلاقة المجانية فوراً (للأصحاء بدون بطاقة بنكية)، أو مراجعة الأخصائي للحالات الخاصة والمتابعة.</p>
       <div class="cta-parallel-actions">
-        <a href="/start" class="btn-cta-orange">ابدأ استمارتك الصحية الآن ←</a>
+        <a href="/start" class="btn-cta-orange">ابدأ باقة الانطلاقة مجاناً ←</a>
         <a href="/calculator" class="btn-cta-ghost">🧮 احسب سعراتك اليومية مجاناً</a>
       </div>
     </section>
@@ -1876,10 +1876,10 @@ function buildGuidesPages() {
     </article>
 
     <section class="cta-parallel-banner">
-      <h2>جاهز تطبق هذي المبادئ في خطة يومية مفصّلة لجسمك؟ 🎯</h2>
-      <p>في <strong>متوازي</strong> يبني لك النظام جدولك من أكلات بيتك ومطاعمك مع مسار تمارين آمن لمفاصلك، ويراجعه أخصائي تغذية مرخص ومدرب لياقة معتمد.</p>
+      <h2>🚀 أول 3 كيلو أو 14 يوم علينا مجاناً.. طبّق هذي المبادئ في جدولك اليوم!</h2>
+      <p>ابدأ مجاناً في باقة الانطلاقة (للأصحاء بدون بطاقة بنكية) بجدول أكل من بيتك ومطاعمك ومسار تمارين آمن لمفاصلك، مع إشراف الأخصائي وقروب التحفيز اليومي في باقات المتابعة.</p>
       <div class="cta-parallel-actions">
-        <a href="/start" class="btn-cta-orange">ابدأ استمارتك الصحية الآن ←</a>
+        <a href="/start" class="btn-cta-orange">ابدأ باقة الانطلاقة مجاناً ←</a>
         <a href="/calculator" class="btn-cta-ghost">🧮 احسب احتياجك من السعرات مجاناً</a>
       </div>
     </section>
