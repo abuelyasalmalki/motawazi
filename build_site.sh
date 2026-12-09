@@ -26,6 +26,7 @@ PUBLIC_FILES=(
   start.html
   summary.html
   stories.html
+  studio.html
   terms.html
   privacy.html
   404.html
