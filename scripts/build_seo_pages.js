@@ -470,7 +470,9 @@ function renderFooterLinksHtml() {
     <a href="/stories" style="color:#0f766e; font-weight:800; text-decoration:none;">قصص النجاح</a> ·
     <a href="/start" style="color:#0f766e; font-weight:800; text-decoration:none;">ابدأ الاستمارة الصحية</a> ·
     <a href="/terms" style="color:#64748b; text-decoration:none;">الشروط</a> ·
-    <a href="/privacy" style="color:#64748b; text-decoration:none;">الخصوصية</a>
+    <a href="/privacy" style="color:#64748b; text-decoration:none;">الخصوصية</a> ·
+    <a href="https://www.instagram.com/motawazicom" target="_blank" rel="me noopener noreferrer" style="color:#64748b; text-decoration:none;">إنستقرام</a> ·
+    <a href="https://www.tiktok.com/@motawazi.com" target="_blank" rel="me noopener noreferrer" style="color:#64748b; text-decoration:none;">تيك توك</a>
   </div>`;
 }
 
