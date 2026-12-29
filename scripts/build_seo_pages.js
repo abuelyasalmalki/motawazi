@@ -464,7 +464,7 @@ function renderFooterLinksHtml() {
   <div style="text-align:center; margin-top:26px; padding-top:18px; border-top:1px solid #e2e8f0; font-size:0.84rem; color:#64748b;">
     <a href="/" style="color:#0f766e; font-weight:800; text-decoration:none;">الرئيسية</a> ·
     <a href="/guides" style="color:#0f766e; font-weight:800; text-decoration:none;">أدلة نزول الوزن</a> ·
-    <a href="/calories" style="color:#0f766e; font-weight:800; text-decoration:none;">دليل سعرات الأكلات (400 وجبة)</a> ·
+    <a href="/calories" style="color:#0f766e; font-weight:800; text-decoration:none;">دليل سعرات الأكلات (${allMeals.length} وجبة)</a> ·
     <a href="/calculator" style="color:#0f766e; font-weight:800; text-decoration:none;">حاسبة السعرات</a> ·
     <a href="/bmi" style="color:#0f766e; font-weight:800; text-decoration:none;">حاسبة الوزن المثالي (BMI)</a> ·
     <a href="/stories" style="color:#0f766e; font-weight:800; text-decoration:none;">قصص النجاح</a> ·
@@ -542,8 +542,8 @@ function renderHeadCommon({ title, desc, canonical, jsonLd, extraCss }) {
    ============================================================================ */
 function buildHubPage() {
   const canonical = "https://motawazi.com/calories";
-  const title = "دليل السعرات الحرارية للأكلات السعودية والمطاعم (400 وجبة للدايت) — متوازي";
-  const desc = "ابحث في جدول السعرات الحرارية لـ 400 أكلة سعودية وشعبية ومطاعم وكافيهات مع وزن الميزان والحصة المنزلية والبروتين والكارب والدهون لنزول الوزن بدون حرمان.";
+  const title = `دليل السعرات الحرارية للأكلات السعودية والمطاعم (${allMeals.length} وجبة للدايت) — متوازي`;
+  const desc = `ابحث في جدول السعرات الحرارية لـ ${allMeals.length} أكلة سعودية وشعبية ومطاعم وكافيهات مع وزن الميزان والحصة المنزلية والبروتين والكارب والدهون لنزول الوزن بدون حرمان.`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -610,7 +610,7 @@ function buildHubPage() {
 <body class="cal-guide-body">
   ${renderHeaderHtml()}
   <section class="cal-hero">
-    <div class="cal-pill-badge">🍱 موسوعة متوازي الغذائية · 400 وجبة محسوبة بالميزان والحصة المنزلية</div>
+    <div class="cal-pill-badge">🍱 موسوعة متوازي الغذائية · ${allMeals.length} وجبة محسوبة بالميزان والحصة المنزلية</div>
     <h1>دليل السعرات الحرارية للأكلات السعودية والمطاعم</h1>
     <p>اعرف سعرات وبروتين أكلات بيتك، الأكلات الشعبية، وخيارات المطاعم والكافيهات — وتعلّم كيف تاكلها بحصة موزونة بدون حرمان.</p>
     <div class="hub-search-box">
@@ -733,7 +733,7 @@ function buildCategoryPages() {
     <h1>${esc(cat.title)}</h1>
     <p>${esc(cat.intro)}</p>
     <nav class="cat-chips-nav" aria-label="أقسام دليل السعرات">
-      <a href="/calories" class="cat-chip-link">📚 كل الوجبات (400)</a>
+      <a href="/calories" class="cat-chip-link">📚 كل الوجبات (${allMeals.length})</a>
       ${navChips}
     </nav>
   </section>
@@ -1403,7 +1403,7 @@ function buildIndividualMealPages() {
     <section style="margin-top:28px;" aria-labelledby="rel-h">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 id="rel-h" style="margin:0; font-size:1.18rem; font-weight:900;">🔄 بدائل ${esc(cm.label)} قريبة في السعرات</h2>
-        <a href="/calories" style="color:var(--primary); font-size:0.86rem; font-weight:800; text-decoration:none;">تصفّح الـ 400 وجبة ←</a>
+        <a href="/calories" style="color:var(--primary); font-size:0.86rem; font-weight:800; text-decoration:none;">تصفّح الـ ${allMeals.length} وجبة ←</a>
       </div>
       <div class="meals-cards-grid">
         ${relatedHtml}

@@ -4175,8 +4175,8 @@
   }
 
   function loadMealsDB() {
-    return fetch("/config/meals.json?v=20261202_v5")
-      .catch(function() { return fetch("/meals.json?v=20261202_v5"); })
+    return fetch("/config/meals.json?v=20261229_v6")
+      .catch(function() { return fetch("/meals.json?v=20261229_v6"); })
       .then(function(res) { return res.json(); })
       .then(function(data) { MEALS_DATA = data.meals; })
       .catch(function(e) { console.warn("[متوازي] تعذر جلب الوجبات:", e); });
