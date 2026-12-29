@@ -29,6 +29,9 @@ const LABELS = Object.freeze({
     pregnancy: "حمل أو رضاعة",
     surgery: "عملية سابقة (تكميم ونحوه)",
     eatingDisorder: "اضطرابات الأكل",
+    thyroid: "الغدة الدرقية",
+    pcos: "تكيس المبايض",
+    glp1: "إبر التخسيس",
     medications: "يستخدم أدوية حالياً",
     minor: "قاصر (ولي أمر)",
     bmi_low: "مؤشر كتلة الجسم منخفض",
@@ -135,6 +138,7 @@ function buildIntakeEmailHtml(opts) {
 
     <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:18px;">
       <tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;width:36%;">الاسم الكريم</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;font-weight:700;">${escHtml(a.name || "—")}</td></tr>
+      ${opts.specialist && opts.specialist.name ? `<tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">الأخصائي المختار</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;font-weight:700;color:#0f766e;">${escHtml(opts.specialist.name)}${opts.specialist.is_demo ? " (نموذج تجريبي)" : ""}</td></tr>` : ""}
       <tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">رقم الواتساب</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;font-weight:700;" dir="ltr">${escHtml(a.phone || "—")}</td></tr>
       <tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">البريد الإلكتروني</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;" dir="ltr">${escHtml(opts.email || "—")}</td></tr>
       <tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">الدولة · الجنس · العمر</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;">${escHtml(opts.countryName || a.country)} · ${escHtml(LABELS.sex[a.sex] || a.sex)} · ${escHtml(a.age)} سنة</td></tr>

@@ -22,6 +22,7 @@ const NCFG = require("./nutrition.config.json");
 const COUNTRIES = require("./countries.json");
 const COUNTRY_CODES = COUNTRIES.map((c) => c.code);
 const Notify = require("./notify");
+const Spec = require("./specialists");
 
 /* إعدادٌ خاطئ ⇒ تفشل الدالّة عند التحميل، فيفشل النشر — لا أرقام خاطئة بصمت */
 const cfgErrors = N.validateConfig(NCFG);
@@ -35,6 +36,150 @@ const CONSENT_VERSION = "v1-2026-11";
 
 /* يُسمح للعميل بتعديل استمارته السابقة وإعادة إرسالها لمراجعة الأخصائي في كل الحالات */
 const EDITABLE_STATUSES = ["received", "under_review", "approved", "delivered"];
+
+/* اختيار/التحقق من الأخصائي (يدوي أو توزيع تلقائي يستبعد المكتمل وغير المتاح و is_demo) */
+async function resolveSpecialistSelection(db, opts) {
+  const mode = opts.assignmentMode === "auto" ? "auto" : "manual";
+  const requestedId = typeof opts.specialistId === "string" ? opts.specialistId.trim() : "";
+
+  if (mode === "auto") {
+    const snap = await db.collection("specialists").get();
+    const list = snap.docs.map((d) => Object.assign({ id: d.id }, d.data() || {}));
+    const picked = Spec.pickAutoSpecialist(list, {
+      allowDemo: false,
+      preferredGender: opts.preferredGender || null
+    });
+    if (!picked) {
+      return {
+        specialistId: null,
+        assignmentMode: "auto",
+        specialistSnapshot: null
+      };
+    }
+    return {
+      specialistId: picked.id,
+      assignmentMode: "auto",
+      specialistSnapshot: Spec.toSpecialistSnapshot(picked)
+    };
+  }
+
+  if (!requestedId) {
+    return { specialistId: null, assignmentMode: null, specialistSnapshot: null };
+  }
+
+  const ref = db.collection("specialists").doc(requestedId);
+  const snap = await ref.get();
+  if (!snap.exists) {
+    const demoFallback = Spec.DEMO_SPECIALISTS.find((d) => d.id === requestedId);
+    if (demoFallback) {
+      return {
+        specialistId: demoFallback.id,
+        assignmentMode: "manual",
+        specialistSnapshot: Spec.toSpecialistSnapshot(demoFallback)
+      };
+    }
+    throw new HttpsError("not-found", "الأخصائي المختار غير موجود.", { code: "specialist_not_found" });
+  }
+  const sData = Object.assign({ id: snap.id }, snap.data() || {});
+  if (!Spec.isSpecialistAccepting(sData)) {
+    throw new HttpsError(
+      "failed-precondition",
+      "هذا الأخصائي مكتمل أو غير متاح حالياً لاستقبال حالات جديدة.",
+      { code: "specialist_unavailable" }
+    );
+  }
+  return {
+    specialistId: sData.id,
+    assignmentMode: "manual",
+    specialistSnapshot: Spec.toSpecialistSnapshot(sData)
+  };
+}
+
+/* ============================================================
+   الجزء الأول قبل الدفع: submitQuickIntake
+   ============================================================
+   يربط الطلب بالأخصائي المختار منذ لحظة الإنشاء، ويتحقق من الأسئلة
+   القصيرة الخمسة فقط (الهدف، الوزن والطول والعمر، الحالات الصحية،
+   إبر التخسيس والأدوية الثابتة، والحمل والرضاعة). */
+exports.submitQuickIntake = onCall(
+  {
+    region: cfg.REGION,
+    cors: cfg.ORIGINS,
+    maxInstances: 10,
+    timeoutSeconds: 30
+  },
+  async (req) => {
+    const uid = req.auth && req.auth.uid;
+    if (!uid) throw new HttpsError("unauthenticated", "سجّل دخولك أولاً.");
+
+    const data = req.data || {};
+    const check = Spec.validateQuickAnswers(data.quickAnswers, NCFG);
+    if (check.outcome === "age_not_eligible") {
+      throw new HttpsError("failed-precondition", "الخدمة حالياً للبالغين.", { code: "age_not_eligible" });
+    }
+    if (!check.ok) {
+      throw new HttpsError("invalid-argument", "أكمل الأسئلة الخمسة بشكل صحيح.", { errors: check.errors });
+    }
+
+    const db = getFirestore();
+    const specSel = await resolveSpecialistSelection(db, {
+      specialistId: data.specialistId,
+      assignmentMode: data.assignmentMode,
+      preferredGender: check.quickAnswers && check.quickAnswers.sex
+    });
+
+    const profileRef = db.collection("profiles").doc(uid);
+    const now = FieldValue.serverTimestamp();
+    const status = check.outcome === "apology_gain"
+      ? "declined_goal"
+      : (check.outcome === "medical_review" ? "medical_review" : "received");
+
+    await db.runTransaction(async (tx) => {
+      const snap = await tx.get(profileRef);
+      const prev = snap.exists ? snap.data() : null;
+      const patch = {
+        uid: uid,
+        intakeStage: "quick",
+        quickAnswers: check.quickAnswers,
+        quickTriage: {
+          outcome: check.outcome,
+          flagged: check.flagged === true,
+          blocked: check.blocked === true,
+          reasons: check.reasons || [],
+          bmi: check.bmi
+        },
+        status: prev && (prev.status === "approved" || prev.status === "delivered") ? prev.status : status,
+        updatedAt: now
+      };
+      if (!prev || !prev.createdAt) patch.createdAt = now;
+      if (specSel.specialistId) {
+        patch.specialistId = specSel.specialistId;
+        patch.assignmentMode = specSel.assignmentMode;
+        patch.specialistSnapshot = specSel.specialistSnapshot;
+      } else if (specSel.assignmentMode === "auto") {
+        patch.assignmentMode = "auto";
+      }
+      tx.set(profileRef, patch, { merge: true });
+    });
+
+    logger.info("أسئلة قصيرة مستلمة", {
+      uid: uid,
+      outcome: check.outcome,
+      specialistId: specSel.specialistId,
+      assignmentMode: specSel.assignmentMode
+    });
+
+    return {
+      ok: true,
+      outcome: check.outcome,
+      blocked: check.blocked === true,
+      flagged: check.flagged === true,
+      reasons: check.reasons || [],
+      specialist: specSel.specialistSnapshot,
+      assignmentMode: specSel.assignmentMode
+    };
+  }
+);
 
 exports.submitIntake = onCall(
   {
@@ -69,6 +214,22 @@ exports.submitIntake = onCall(
 
     let result;
     let isUpdate = false;
+    let chosenSpecialist = null;
+    const reqData = req.data || {};
+    const requestedSpec = (typeof reqData.specialistId === "string" && reqData.specialistId.trim())
+      ? await resolveSpecialistSelection(db, {
+          specialistId: reqData.specialistId,
+          assignmentMode: reqData.assignmentMode,
+          preferredGender: a.sex
+        })
+      : (reqData.assignmentMode === "auto"
+          ? await resolveSpecialistSelection(db, {
+              specialistId: "",
+              assignmentMode: "auto",
+              preferredGender: a.sex
+            })
+          : null);
+
     await db.runTransaction(async (tx) => {
       const snap = await tx.get(profileRef);
       const prev = snap.exists ? snap.data() : null;
@@ -83,6 +244,7 @@ exports.submitIntake = onCall(
         answers: a,
         calc: calc,
         triage: tri,
+        intakeStage: "full",
         status: "received",
         consent: {
           terms: true,
@@ -97,6 +259,28 @@ exports.submitIntake = onCall(
       if (prev && prev.freeGrant) {
         doc.freeGrant = true;
       }
+      if (prev && prev.quickAnswers) {
+        doc.quickAnswers = prev.quickAnswers;
+      }
+      if (prev && prev.quickTriage) {
+        doc.quickTriage = prev.quickTriage;
+      }
+      /* الحفاظ على الأخصائي المختار مسبقاً أو حفظ الجديد (الطلبات القديمة بدون أخصائي تبقى كما هي) */
+      if (requestedSpec && requestedSpec.specialistId) {
+        doc.specialistId = requestedSpec.specialistId;
+        doc.assignmentMode = requestedSpec.assignmentMode;
+        doc.specialistSnapshot = requestedSpec.specialistSnapshot;
+        chosenSpecialist = requestedSpec.specialistSnapshot;
+      } else if (prev && prev.specialistId) {
+        doc.specialistId = prev.specialistId;
+        doc.assignmentMode = prev.assignmentMode || "manual";
+        if (prev.specialistSnapshot) {
+          doc.specialistSnapshot = prev.specialistSnapshot;
+          chosenSpecialist = prev.specialistSnapshot;
+        }
+      } else if (prev && prev.assignmentMode) {
+        doc.assignmentMode = prev.assignmentMode;
+      }
       /* استبدالٌ كامل لا دمج: فلا تبقى إجابةٌ قديمة عالقة من إرسالٍ سابق */
       tx.set(profileRef, doc);
 
@@ -106,7 +290,7 @@ exports.submitIntake = onCall(
         date: now
       });
 
-      result = { status: "received", flagged: tri.flagged };
+      result = { status: "received", flagged: tri.flagged, specialist: chosenSpecialist };
     });
 
     logger.info("استمارة مستلمة", {
@@ -133,6 +317,7 @@ exports.submitIntake = onCall(
           calc: calc,
           triage: tri,
           countryName: cObj ? cObj.name : a.country,
+          specialist: chosenSpecialist,
           approveUrl: approveUrl,
           whatsappUrl: whatsappUrl
         });

@@ -81,6 +81,14 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ===== الأخصائيون =====
+    // قراءة عامة لعرض بطاقات الأخصائيين وحالة التوفر قبل التسجيل.
+    // الكتابة مقفلة تماماً على المتصفح — تُدار حالياً من لوحة Firestore أو Admin SDK.
+    match /specialists/{specialistId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     // ===== طلبات الدفع =====
     // تُنشئها createPayment وتحدّثها moyasarWebhook (Admin SDK).
     // المتصفّح يقرأ طلباته وحدها ولا يكتب حرفًا.

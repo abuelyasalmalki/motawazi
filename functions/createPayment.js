@@ -23,6 +23,7 @@ const logger = require("firebase-functions/logger");
 const { resolvePlan, isSellable } = require("./plans");
 const cfg = require("./config");
 const { createInvoice } = require("./moyasar");
+const Spec = require("./specialists");
 
 /* أحدث طلبٍ معلّقٍ طازجٍ لنفس العميل ونفس الباقة، وله رابط فاتورةٍ حيّ.
    يستعمل الفهرس المركّب (uid تصاعدي، createdAt تنازلي) — firestore.indexes.json. */
@@ -87,6 +88,53 @@ exports.createPayment = onCall(
 
     const db = admin.firestore();
 
+    /* ٢-ب — التحقق من الأخصائي المرتبط بالطلب (إن وُجد):
+       يُمنع الدفع الفعلي على العيّنة التجريبية (is_demo) أو الأخصائي المكتمل/غير المتاح. */
+    let specialistId = null;
+    let assignmentMode = null;
+    let specialistSnapshot = null;
+    try {
+      const profSnap = await db.collection("profiles").doc(uid).get();
+      if (profSnap.exists) {
+        const prof = profSnap.data() || {};
+        specialistId = prof.specialistId || null;
+        assignmentMode = prof.assignmentMode || null;
+        specialistSnapshot = prof.specialistSnapshot || null;
+      }
+    } catch (e) {
+      logger.warn("تعذّر قراءة ملف العميل للتحقق من الأخصائي", { uid: uid, err: String((e && e.message) || e) });
+    }
+
+    if (specialistSnapshot && specialistSnapshot.is_demo === true) {
+      throw new HttpsError(
+        "failed-precondition",
+        "هذا نموذج تجريبي للعرض فقط — لا يمكن إتمام الدفع الفعلي عليه.",
+        { code: "demo_specialist" }
+      );
+    }
+
+    if (specialistId) {
+      const specSnap = await db.collection("specialists").doc(String(specialistId)).get();
+      if (specSnap.exists) {
+        const specData = Object.assign({ id: specSnap.id }, specSnap.data() || {});
+        if (specData.is_demo === true) {
+          throw new HttpsError(
+            "failed-precondition",
+            "هذا نموذج تجريبي للعرض فقط — لا يمكن إتمام الدفع الفعلي عليه.",
+            { code: "demo_specialist" }
+          );
+        }
+        if (!Spec.isSpecialistAccepting(specData)) {
+          throw new HttpsError(
+            "failed-precondition",
+            "الأخصائي المختار مكتمل أو غير متاح حالياً لاستقبال حالات جديدة.",
+            { code: "specialist_unavailable" }
+          );
+        }
+        specialistSnapshot = Spec.toSpecialistSnapshot(specData);
+      }
+    }
+
     /* ٣ — ضغطةٌ ثانية خلال النافذة ⇒ نفس الفاتورة لا فاتورةٌ ثانية.
        فشلُ الاستعلام لا يمنع الشراء: نسجّله ونمضي إلى فاتورةٍ جديدة. */
     try {
@@ -109,7 +157,7 @@ exports.createPayment = onCall(
 
     /* ٥ — الوثيقة أوّلًا، بحالة الانتظار وحارس التكرار مضبوطًا صراحةً.
        `applied: false` تُكتب ولا تُترك غائبة: الحارس يُقرأ لا يُستنتج. */
-    await ref.set({
+    const orderDoc = {
       uid: uid,
       plan: p.plan,
       days: p.days,
@@ -117,7 +165,11 @@ exports.createPayment = onCall(
       status: "pending",
       applied: false,
       createdAt: admin.firestore.FieldValue.serverTimestamp()
-    });
+    };
+    if (specialistId) orderDoc.specialistId = String(specialistId);
+    if (assignmentMode) orderDoc.assignmentMode = String(assignmentMode);
+    if (specialistSnapshot) orderDoc.specialistSnapshot = specialistSnapshot;
+    await ref.set(orderDoc);
 
     /* ٦ — نداء ميسر */
     const site = cfg.siteOrigin();
