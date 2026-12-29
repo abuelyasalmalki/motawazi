@@ -1937,6 +1937,7 @@ function buildGuidesPages() {
 function buildSitemap() {
   const urls = [
     { loc: "https://motawazi.com/", lastmod: TODAY, changefreq: "weekly", priority: "1.0" },
+    { loc: "https://motawazi.com/specialists", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
     { loc: "https://motawazi.com/calculator", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
     { loc: "https://motawazi.com/bmi", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
     { loc: "https://motawazi.com/calories", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
@@ -1944,6 +1945,23 @@ function buildSitemap() {
     { loc: "https://motawazi.com/stories", lastmod: TODAY, changefreq: "monthly", priority: "0.9" },
     { loc: "https://motawazi.com/start", lastmod: TODAY, changefreq: "monthly", priority: "0.85" }
   ];
+
+  const SPECS_CONFIG_PATH = path.join(ROOT, "config", "specialists.demo.json");
+  if (fs.existsSync(SPECS_CONFIG_PATH)) {
+    try {
+      const specs = JSON.parse(fs.readFileSync(SPECS_CONFIG_PATH, "utf8"));
+      (Array.isArray(specs) ? specs : []).forEach((s) => {
+        if (s && !s.hidden && s.is_demo !== true && s.slug) {
+          urls.push({
+            loc: `https://motawazi.com/specialists/${s.slug}`,
+            lastmod: TODAY,
+            changefreq: "weekly",
+            priority: "0.9"
+          });
+        }
+      });
+    } catch (e) {}
+  }
 
   GUIDES.forEach((g) => {
     urls.push({
@@ -1997,10 +2015,92 @@ function buildSitemap() {
   return urls.length;
 }
 
+function buildStaticSpecialistPages() {
+  const SPECS_CONFIG_PATH = path.join(ROOT, "config", "specialists.demo.json");
+  if (!fs.existsSync(SPECS_CONFIG_PATH)) return 0;
+  const specs = JSON.parse(fs.readFileSync(SPECS_CONFIG_PATH, "utf8"));
+  const outDir = path.join(DIST, "specialists");
+  fs.mkdirSync(outDir, { recursive: true });
+  let count = 0;
+
+  (Array.isArray(specs) ? specs : []).forEach((s) => {
+    if (!s || s.hidden || !s.slug) return;
+    const isDemo = s.is_demo === true;
+    const canonical = `https://motawazi.com/specialists/${encodeURIComponent(s.slug)}`;
+    const robots = isDemo ? "noindex, nofollow" : "index, follow";
+    const startUrl = `/start?specialist=${encodeURIComponent(s.id)}`;
+    const tagsHtml = (Array.isArray(s.specialties) ? s.specialties : [])
+      .map((t) => `<span style="background:#f1f5f9;color:#1e293b;font-size:0.82rem;font-weight:700;padding:4px 12px;border-radius:999px;">${esc(t)}</span>`)
+      .join(" ");
+
+    const personJsonLd = !isDemo ? `<script type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: s.name,
+      jobTitle: s.title || "أخصائي تغذية",
+      description: s.bio || "",
+      image: s.avatarUrl ? `https://motawazi.com${s.avatarUrl}` : "https://motawazi.com/og-image.jpg",
+      url: canonical,
+      worksFor: { "@type": "Organization", name: "متوازي", url: "https://motawazi.com" }
+    })}</script>` : "";
+
+    const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="${robots}">
+<title>${esc(s.name)} — ${esc(s.title || "أخصائي تغذية")} | متوازي</title>
+<meta name="description" content="${esc(s.name)} — ${esc(s.title || "أخصائي تغذية")} في منصة متوازي: ${esc(s.bio || "")}">
+<link rel="canonical" href="${canonical}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20261126d">
+${personJsonLd}
+</head>
+<body class="app">
+<header class="app-header">
+  <div class="app-header__inner">
+    <a href="/" class="logo"><span class="logo__text">متوازي</span></a>
+    <nav class="app-header__actions"><a href="/specialists" style="font-weight:700;text-decoration:none;color:var(--primary-dark);">كل الأخصائيين</a></nav>
+  </div>
+</header>
+<main style="max-width:660px;margin:0 auto;padding:24px 16px 64px;">
+  <a href="/specialists" style="display:inline-block;color:var(--primary-dark);font-weight:800;font-size:0.88rem;text-decoration:none;margin-bottom:14px;">→ تصفّح جميع الأخصائيين</a>
+  <article class="card" style="border-radius:24px;padding:24px 20px;${isDemo ? "border:1.5px dashed #f59e0b;background:#fffdf7;" : ""}">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
+      <div style="width:96px;height:96px;border-radius:22px;overflow:hidden;border:2.5px solid #5eead4;background:#f0fdfa;flex-shrink:0;">
+        ${s.avatarUrl ? `<img src="${esc(s.avatarUrl)}" alt="${esc(s.name)}" style="width:100%;height:100%;object-fit:cover;">` : ""}
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          ${isDemo ? `<span style="background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-size:0.76rem;font-weight:800;padding:3px 10px;border-radius:999px;">نموذج عرض توضيحي</span>` : ""}
+          <span style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:0.76rem;font-weight:800;padding:3px 10px;border-radius:999px;">متاح لاستقبال حالات جديدة</span>
+        </div>
+        <h1 style="font-size:1.45rem;font-weight:900;margin:0 0 4px;">${esc(s.name)}</h1>
+        <p class="muted" style="margin:0 0 6px;font-weight:700;">${esc(s.title || "أخصائي تغذية")}${Number(s.yearsExp) > 0 ? ` · خبرة ${Number(s.yearsExp)} سنوات` : ""}</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin:14px 0;">${tagsHtml}</div>
+    <p style="line-height:1.75;color:#334155;font-size:0.94rem;">${esc(s.bio || "")}</p>
+    ${s.welcomeMessage ? `<div style="background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:18px;padding:16px 18px;margin:16px 0;line-height:1.75;font-weight:600;">${esc(s.welcomeMessage)}</div>` : ""}
+    <a href="${esc(startUrl)}" class="btn" style="display:block;width:100%;box-sizing:border-box;text-align:center;border-radius:14px;font-size:1.02rem;padding:14px 18px;text-decoration:none;margin-top:10px;">خلّنا نبدأ — ما تأخذ دقيقة ←</a>
+  </article>
+  <p class="disclaimer">النتائج تختلف من شخص لآخر حسب الالتزام والحالة الصحية.</p>
+</main>
+</body>
+</html>`;
+    fs.writeFileSync(path.join(outDir, `${s.slug}.html`), html, "utf8");
+    count++;
+  });
+  return count;
+}
+
 buildHubPage();
 buildCategoryPages();
 buildIndividualMealPages();
 buildGuidesPages();
+const specPagesCount = buildStaticSpecialistPages();
 const totalUrls = buildSitemap();
 
 console.log(

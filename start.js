@@ -199,7 +199,7 @@
     bar.innerHTML = "";
     var textKids = [el("span", { text: selectedSpecialist.name })];
     if (selectedSpecialist.is_demo === true) {
-      textKids.push(el("span", { class: "spec-badge spec-badge--demo", text: "نموذج تجريبي" }));
+      textKids.push(el("span", { class: "spec-badge spec-badge--demo", text: "نموذج عرض" }));
     }
     bar.appendChild(el("div", { class: "chosen-spec-info" }, [
       avatarNode(selectedSpecialist),
@@ -239,7 +239,7 @@
 
         var nameRowKids = [el("h2", { class: "spec-name", text: s.name || "أخصائي" })];
         if (isDemo) {
-          nameRowKids.push(el("span", { class: "spec-badge spec-badge--demo", text: "نموذج تجريبي" }));
+          nameRowKids.push(el("span", { class: "spec-badge spec-badge--demo", text: "نموذج عرض" }));
         }
         nameRowKids.push(el("span", { class: badgeCls, text: statusTxt }));
 
@@ -259,7 +259,7 @@
 
         var btnLabel = !accepting
           ? (full ? "مكتمل — لا يقبل حالات جديدة" : "غير متاح حالياً")
-          : (isDemo ? "جرّب الرحلة مع هذا النموذج" : "اختر هذا الأخصائي");
+          : "خلّنا نبدأ — ما تأخذ دقيقة ←";
 
         var btn = el("button", {
           type: "button",
@@ -276,6 +276,13 @@
         });
         if (!accepting) btn.disabled = true;
 
+        var profileLink = el("a", {
+          href: "/specialist?id=" + encodeURIComponent(s.id),
+          class: "btn ghost",
+          style: "width:100%; text-align:center; border-radius:13px; margin-top:8px; font-size:0.86rem; text-decoration:none;",
+          text: "عرض صفحة الأخصائي الكاملة"
+        });
+
         var card = el("div", { class: "spec-card" + (isDemo ? " is-demo" : "") + (!accepting ? " is-disabled" : "") }, [
           el("div", { class: "spec-card-top" }, [
             avatarNode(s),
@@ -287,7 +294,8 @@
           ]),
           tagsWrap,
           s.bio ? el("p", { class: "spec-bio", text: s.bio }) : null,
-          btn
+          btn,
+          profileLink
         ]);
         grid.appendChild(card);
       });
@@ -379,14 +387,14 @@
       pct.textContent = "";
       bar.style.width = "10%";
       backBtn.classList.add("hidden");
-      nextBtn.textContent = "ابدأ الأسئلة الخمسة";
-      var sp = selectedSpecialist || { name: "أخصائي التغذية", welcomeMessage: "أهلاً بك! لنبدأ بـ 5 أسئلة قصيرة لتحديد المسار الأنسب لك." };
+      nextBtn.textContent = "خلّنا نبدأ — ما تأخذ دقيقة ←";
+      var sp = selectedSpecialist || { name: "أخصائي التغذية", welcomeMessage: "أهلاً بك! خلّنا نمر على تقييم سريع لتحديد المسار الأنسب لك." };
       body.appendChild(el("div", { class: "spec-card-top", style: "margin-bottom:8px;" }, [
         avatarNode(sp),
         el("div", { class: "spec-meta" }, [
           el("div", { class: "spec-name-row" }, [
             el("h1", { class: "step-title", style: "margin:0; font-size:1.18rem;", text: sp.name }),
-            sp.is_demo ? el("span", { class: "spec-badge spec-badge--demo", text: "نموذج تجريبي" }) : null
+            sp.is_demo ? el("span", { class: "spec-badge spec-badge--demo", text: "نموذج عرض" }) : null
           ]),
           el("p", { class: "spec-title", style: "margin:2px 0 0;", text: sp.title || "أخصائي تغذية" })
         ])
@@ -575,7 +583,7 @@
         el("div", { class: "chosen-spec-text" }, [
           el("strong", {}, [
             el("span", { text: sp.name }),
-            isDemo ? el("span", { class: "spec-badge spec-badge--demo", text: "نموذج تجريبي" }) : null
+            isDemo ? el("span", { class: "spec-badge spec-badge--demo", text: "نموذج عرض" }) : null
           ]),
           el("small", { text: isHealthy ? "الموافقة المجانية آلية بدون مراجعة أخصائي" : "سيراجع الأخصائي المختار استمارتك شخصياً قبل اعتماد الجدول" })
         ])
@@ -2244,7 +2252,36 @@
     var params = new URLSearchParams(location.search);
     var wantEdit = params.get("edit") === "1";
     var wantFull = params.get("stage") === "full";
+    var preSpecId = (params.get("specialist") || "").trim();
+    var wantAutoMode = params.get("mode") === "auto";
     var begun = false;
+
+    function launchInitialPickerOrPreselected() {
+      if (preSpecId) {
+        var matched = (specialistsList || []).find(function (x) {
+          return x.id === preSpecId || x.slug === preSpecId;
+        });
+        if (matched && isSpecAccepting(matched)) {
+          selectedSpecialist = specSnapshot(matched);
+          assignmentMode = "manual";
+          quickStep = 0;
+          saveQuickState();
+          openQuickFlow();
+          return;
+        }
+        openSpecialistPicker();
+        if (matched && !isSpecAccepting(matched) && $("specErr")) {
+          $("specErr").textContent = matched.name + " مكتمل أو غير متاح حالياً — يمكنك اختيار أخصائي آخر متاح.";
+        }
+        return;
+      }
+      if (wantAutoMode) {
+        openSpecialistPicker();
+        handleAutoAssign();
+        return;
+      }
+      openSpecialistPicker();
+    }
 
     if ($("btnAutoAssign")) $("btnAutoAssign").addEventListener("click", handleAutoAssign);
     if ($("btnSpecSignIn")) $("btnSpecSignIn").addEventListener("click", openQuickLogin);
@@ -2276,7 +2313,7 @@
             startForm(null);
             return;
           }
-          openSpecialistPicker();
+          launchInitialPickerOrPreselected();
         }).catch(function (err) {
           console.error("[متوازي] فشل تحميل إعداد الاستمارة:", err);
           fail("تعذّر التحميل، حدّث الصفحة.");
@@ -2320,7 +2357,7 @@
             startForm(null);
             return;
           }
-          openSpecialistPicker();
+          launchInitialPickerOrPreselected();
         }
       }).catch(function (err) {
         console.error("[متوازي] فشل تحميل الملف الشخصي:", err);

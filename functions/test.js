@@ -426,9 +426,9 @@ group("١٨ · الأخصائيون والتوزيع التلقائي والعي
 eq("عيّنتان تجريبيتان جاهزتان للعرض", Spec.DEMO_SPECIALISTS.length, 2);
 ok("العيّنتان تحملان is_demo: true بدون تقييمات وهمية",
    Spec.DEMO_SPECIALISTS.every((s) => s.is_demo === true && s.rating === null && s.ratingCount === 0));
-ok("أسماء العيّنات واضحة (تجريبي/تجريبية)",
-   Spec.DEMO_SPECIALISTS.some((s) => s.name.includes("تجريبي")) &&
-   Spec.DEMO_SPECIALISTS.some((s) => s.name.includes("تجريبية")));
+ok("العيّنتان تمثلان أخصائياً وأخصائية بأسماء وصور واضحة و is_demo: true",
+   Spec.DEMO_SPECIALISTS.some((s) => s.gender === "male" && s.name.length > 3 && !!s.avatarUrl) &&
+   Spec.DEMO_SPECIALISTS.some((s) => s.gender === "female" && s.name.length > 3 && !!s.avatarUrl));
 
 const specFull = { id: "s_full", name: "مكتمل", isAvailable: true, maxActiveCases: 10, activeCasesCount: 10, is_demo: false, hidden: false };
 const specOff = { id: "s_off", name: "غير متاح", isAvailable: false, maxActiveCases: 10, activeCasesCount: 2, is_demo: false, hidden: false };

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#f8fdfc"/>
+      <stop offset="100%" stop-color="#e1f5f2"/>
+    </radialGradient>
+    <linearGradient id="hijab" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#115e59"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="hijabFold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#134e4a"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5d0b5"/>
+      <stop offset="100%" stop-color="#e7b897"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef4f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="190" r="148" fill="#ffffff" opacity="0.45"/>
+
+  <!-- Shoulders & White Clinical Coat -->
+  <path d="M58 400 C64 316 116 278 200 278 C284 278 336 316 342 400 Z" fill="url(#coat)" stroke="#dbe6ec" stroke-width="2"/>
+  <!-- Inner blouse -->
+  <path d="M162 284 L200 356 L238 284 Z" fill="#d9f2ee"/>
+  <!-- Coat lapels -->
+  <path d="M152 282 L188 366 L160 374 L132 302 Z" fill="#ffffff" stroke="#d5e2e9" stroke-width="1.5"/>
+  <path d="M248 282 L212 366 L240 374 L268 302 Z" fill="#ffffff" stroke="#d5e2e9" stroke-width="1.5"/>
+  <!-- Subtle clinical badge -->
+  <rect x="245" y="344" width="38" height="24" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.8"/>
+  <line x1="252" y1="353" x2="275" y2="353" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="252" y1="360" x2="268" y2="360" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Hijab outer drape -->
+  <path d="M112 178 C110 100 148 64 200 64 C252 64 290 100 288 178 C287 242 266 296 232 316 C214 326 186 326 168 316 C134 296 113 242 112 178 Z" fill="url(#hijab)"/>
+  <!-- Hijab soft drape across chest -->
+  <path d="M126 242 C148 294 252 294 274 242 C268 292 238 322 200 324 C162 322 132 292 126 242 Z" fill="url(#hijabFold)"/>
+  <!-- Inner undercap -->
+  <path d="M144 128 C162 110 238 110 256 128 C244 114 156 114 144 128 Z" fill="#e6f4f1"/>
+
+  <!-- Face -->
+  <path d="M146 164 C146 124 168 108 200 108 C232 108 254 124 254 164 C254 208 230 238 200 238 C170 238 146 208 146 164 Z" fill="url(#skin)"/>
+
+  <!-- Eyebrows -->
+  <path d="M163 152 Q176 146 188 151" fill="none" stroke="#4a2e1b" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M212 151 Q224 146 237 152" fill="none" stroke="#4a2e1b" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <ellipse cx="176" cy="166" rx="7.5" ry="5.5" fill="#2c1d14"/>
+  <circle cx="174" cy="164" r="2" fill="#ffffff"/>
+  <ellipse cx="224" cy="166" rx="7.5" ry="5.5" fill="#2c1d14"/>
+  <circle cx="222" cy="164" r="2" fill="#ffffff"/>
+
+  <!-- Soft blush -->
+  <ellipse cx="163" cy="186" rx="10" ry="6" fill="#e8998d" opacity="0.32"/>
+  <ellipse cx="237" cy="186" rx="10" ry="6" fill="#e8998d" opacity="0.32"/>
+
+  <!-- Nose -->
+  <path d="M200 166 L197 188 Q200 192 205 189" fill="none" stroke="#c99372" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Warm approachable smile -->
+  <path d="M182 204 Q200 218 218 204" fill="none" stroke="#b55d52" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

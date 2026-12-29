@@ -24,6 +24,8 @@ PUBLIC_FILES=(
   plan.html
   track.html
   start.html
+  specialists.html
+  specialist.html
   summary.html
   stories.html
   studio.html
