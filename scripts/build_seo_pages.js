@@ -813,6 +813,12 @@ function buildIndividualMealPages() {
       line-height: 1.35;
       color: var(--text-dark);
     }
+    .meal-detail-aliases {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
     .meal-detail-desc {
       margin: 0;
       font-size: 0.96rem;
@@ -1149,6 +1155,35 @@ function buildIndividualMealPages() {
     const faq2Q = `هل يصلح تناول ${meal.name} أثناء الدايت ونزول الوزن؟`;
     const faq2A = `نعم، يمكن إدراج ${meal.name} ضمن نظام غذائي لنزول الوزن عند الالتزام بالحصة المحسوبة (${meal.scaleWeightText || meal.portion}) بحيث تكون ضمن احتياجك اليومي من السعرات الحرارية. تعادل هذه الوجبة نحو ${pct1800}% من نظام بـ 1800 سعرة أو ${pct1500}% من نظام بـ 1500 سعرة.`;
 
+    const visibleAliases = Array.from(
+      new Set(
+        (Array.isArray(meal.displayAliases) && meal.displayAliases.length
+          ? meal.displayAliases
+          : Array.isArray(meal.aliases)
+            ? meal.aliases
+            : []
+        )
+          .map((a) => String(a || "").trim())
+          .filter((a) => a && a !== meal.name)
+      )
+    ).slice(0, 4);
+
+    const menuItemLd = {
+      "@type": "MenuItem",
+      "@id": canonical + "#item",
+      "name": meal.name,
+      ...(visibleAliases.length ? { "alternateName": visibleAliases } : {}),
+      "description": meal.description || desc,
+      "nutrition": {
+        "@type": "NutritionInformation",
+        "servingSize": meal.portion,
+        "calories": `${meal.baseCalories} calories`,
+        "proteinContent": `${meal.macros.protein} g`,
+        "carbohydrateContent": `${meal.macros.carbs} g`,
+        "fatContent": `${meal.macros.fat} g`
+      }
+    };
+
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
@@ -1160,20 +1195,7 @@ function buildIndividualMealPages() {
             { "@type": "ListItem", "position": 3, "name": meal.name, "item": canonical }
           ]
         },
-        {
-          "@type": "MenuItem",
-          "@id": canonical + "#item",
-          "name": meal.name,
-          "description": meal.description || desc,
-          "nutrition": {
-            "@type": "NutritionInformation",
-            "servingSize": meal.portion,
-            "calories": `${meal.baseCalories} calories`,
-            "proteinContent": `${meal.macros.protein} g`,
-            "carbohydrateContent": `${meal.macros.carbs} g`,
-            "fatContent": `${meal.macros.fat} g`
-          }
-        },
+        menuItemLd,
         {
           "@type": "FAQPage",
           "mainEntity": [
@@ -1242,6 +1264,7 @@ function buildIndividualMealPages() {
         <div>
           <span class="cal-pill-badge" style="margin-bottom:4px;">${cm.icon} ${esc(cm.fullAr)} · حصة موزونة للدايت</span>
           <h1 class="meal-detail-title">سعرات ${esc(meal.name)}</h1>
+          ${visibleAliases.length ? `<p class="meal-detail-aliases">يُعرف أيضاً بـ: ${esc(visibleAliases.join("، "))}</p>` : ""}
           <p class="meal-detail-desc">${esc(meal.description)}</p>
         </div>
         <div class="kcal-big-badge" aria-label="إجمالي السعرات الحرارية">
