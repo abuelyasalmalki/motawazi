@@ -328,6 +328,313 @@
     color: var(--text-dark);
     line-height: 1.65;
   }
+
+  /* ===== شاشة اختيار الأخصائي قبل الاستمارة ===== */
+  .spec-hero {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .spec-hero h1 {
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin: 0 0 6px;
+    color: var(--text-dark);
+  }
+  .spec-hero p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .spec-auto-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+    border: 2px solid #14b8a6;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.08);
+  }
+  .spec-auto-info {
+    flex: 1;
+    min-width: 200px;
+  }
+  .spec-auto-info strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 900;
+    color: #115e59;
+    margin-bottom: 3px;
+  }
+  .spec-auto-info span {
+    font-size: 0.84rem;
+    color: #475569;
+    line-height: 1.5;
+  }
+  .spec-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .spec-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .spec-card:hover:not(.is-disabled) {
+    border-color: #5eead4;
+  }
+  .spec-card.is-demo {
+    border-style: dashed;
+    border-color: #f59e0b;
+    background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+  }
+  .spec-card.is-disabled {
+    opacity: 0.72;
+    background: #f8fafc;
+  }
+  .spec-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 12px;
+  }
+  .spec-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    object-fit: cover;
+    background: #f0fdfa;
+    border: 1.5px solid #99f6e4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #0f766e;
+    font-weight: 900;
+    font-size: 1.35rem;
+    overflow: hidden;
+  }
+  .spec-avatar.is-female {
+    background: #fff7ed;
+    border-color: #fed7aa;
+    color: #c2410c;
+  }
+  .spec-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .spec-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .spec-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .spec-name {
+    font-size: 1.06rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin: 0;
+  }
+  .spec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+  .spec-badge--demo {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+  }
+  .spec-badge--ok {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+  }
+  .spec-badge--full {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+  }
+  .spec-title {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+  .spec-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+  }
+  .spec-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .spec-tag {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .spec-bio {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #475569;
+  }
+  .spec-select-btn {
+    width: 100%;
+    border-radius: 13px;
+  }
+  .spec-select-btn:disabled {
+    background: #cbd5e1;
+    color: #475569;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* شريط الأخصائي المختار أعلى الاستمارة */
+  .chosen-spec-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+  .chosen-spec-bar.is-demo {
+    background: #fffbeb;
+    border-color: #fde68a;
+  }
+  .chosen-spec-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .chosen-spec-info .spec-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .chosen-spec-text strong {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+  }
+  .chosen-spec-text small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .welcome-bubble {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+    border: 1.5px solid #99f6e4;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 12px 0 18px;
+    line-height: 1.75;
+    font-size: 0.98rem;
+    color: #0f172a;
+    font-weight: 600;
+  }
+  .quick-cond-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .quick-check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 11px 13px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+  }
+  .quick-check-row input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .quick-pkg-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #ffffff;
+  }
+  .quick-pkg-card.featured {
+    border-color: var(--primary);
+    background: #f0fdfa;
+  }
+  .quick-pkg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .quick-pkg-head h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 900;
+  }
+  .quick-pkg-price {
+    font-weight: 900;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+  }
+  .demo-stop-banner {
+    background: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    color: #92400e;
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin: 12px 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    font-weight: 700;
+  }
   @media (max-width: 560px) {
     .intake-wizard-card {
       padding: 20px 16px;
@@ -420,7 +727,57 @@
     </div>
   </div>
 
+  <!-- 1) شاشة اختيار الأخصائي قبل الاستمارة -->
+  <div id="specialistPicker" class="hidden">
+    <div class="spec-hero">
+      <h1>اختر الأخصائي الذي يرافقك</h1>
+      <p>تصفّح ملفات الأخصائيين وحالة توفرهم واختر من يناسبك، أو دعنا نختار لك الأنسب تلقائياً.</p>
+    </div>
+
+    <div class="spec-auto-card" id="autoAssignCard">
+      <div class="spec-auto-info">
+        <strong>✨ التوزيع التلقائي — اختاروا لي الأنسب</strong>
+        <span>نوجّهك تلقائياً إلى أخصائي حقيقي متاح يستقبل حالات جديدة حالياً.</span>
+      </div>
+      <button type="button" class="btn" id="btnAutoAssign" style="border-radius:12px; padding:10px 18px; margin-top:0;">اختيار تلقائي</button>
+    </div>
+    <p class="field-err" id="specErr" role="alert" style="margin-bottom:10px;"></p>
+
+    <div class="spec-grid" id="specialistsGrid"></div>
+
+    <div class="intro-returning-box" id="specReturningBox" style="margin-top:18px;">
+      <span>سجّلت استمارة سابقاً أو عندك حساب؟</span>
+      <button type="button" class="link-btn" id="btnSpecSignIn" style="font-weight:800;">سجّل دخولك لاستعراضها</button>
+    </div>
+  </div>
+
+  <!-- 2) شاشة رسالة الترحيب + الأسئلة القصيرة الخمسة (بدون أي عرض أو عدّاد للجزء الثاني) -->
+  <div id="quickFlow" class="hidden">
+    <div id="quickSpecBar" class="chosen-spec-bar"></div>
+    <div class="intake-progress-head" id="quickProgressHead">
+      <span class="intake-step-pill" id="quickStepPill">رسالة الترحيب</span>
+      <span id="quickStepPct"></span>
+    </div>
+    <div class="progress" aria-hidden="true" id="quickProgressWrap"><span id="quickBar" style="width:0"></span></div>
+    <div class="card intake-wizard-card">
+      <div id="quickStepBody"></div>
+      <p class="field-err" id="quickErr" role="alert" aria-live="assertive"></p>
+      <div class="form-nav" id="quickNav">
+        <button class="btn ghost hidden" id="quickBack" type="button" style="border-radius:14px;">رجوع</button>
+        <button class="btn" id="quickNext" type="button" style="border-radius:14px;">ابدأ</button>
+      </div>
+    </div>
+    <p class="disclaimer">النتائج تختلف من شخص لآخر حسب الالتزام.</p>
+  </div>
+
+  <!-- 3) شاشة التوقّف: اعتذار زيادة الوزن/التضخيم أو تحويل لمراجعة طبية -->
+  <div id="quickBlockedCard" class="card intake-wizard-card hidden"></div>
+
+  <!-- 4) شاشة الباقة بعد الأسئلة الخمسة (وتتوقف قبل الدفع الفعلي للعيّنة التجريبية) -->
+  <div id="quickPackageCard" class="card intake-wizard-card hidden"></div>
+
   <div id="form" class="hidden">
+    <div id="fullSpecBar" class="chosen-spec-bar hidden"></div>
     <div id="editNotice" class="existing-notice-banner hidden">
       <div class="existing-notice-title">
         <span>📋</span>
@@ -474,6 +831,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-functions-compat.js"></script>
 <script src="/firebase-config.js"></script>
 <script src="/auth.js"></script>
-<script src="/start.js?v=20261207_v9"></script>
+<script src="/start.js?v=20261228_spec1"></script>
 </body>
 </html>

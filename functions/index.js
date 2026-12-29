@@ -21,4 +21,5 @@ if (process.env.ENABLE_MOYASAR === "true") {
   exports.moyasarWebhook = require("./webhook").moyasarWebhook;
 }
 exports.submitIntake = require("./intake").submitIntake;
+exports.submitQuickIntake = require("./intake").submitQuickIntake;
 exports.approvePlan = require("./approve").approvePlan;

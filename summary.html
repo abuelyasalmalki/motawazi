@@ -314,6 +314,18 @@
   </div>
 
   <div id="app" class="hidden">
+    <!-- بطاقة الأخصائي المختار (تظهر فقط للطلبات المرتبطة بأخصائي) -->
+    <div id="specialistCard" class="card hidden" style="border-radius:20px; display:flex; align-items:center; gap:12px; padding:14px 16px; margin-bottom:14px; border:1.5px solid #99f6e4; background:#f0fdfa;">
+      <div id="specCardAvatar" style="width:50px; height:50px; border-radius:14px; background:#ffffff; border:1.5px solid #5eead4; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; font-size:1.3rem;"></div>
+      <div style="flex:1; min-width:0;">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <strong id="specCardName" style="font-size:1rem; color:#0f172a;"></strong>
+          <span id="specCardDemo" class="hidden" style="background:#fef3c7; border:1px solid #fcd34d; color:#92400e; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:800;">نموذج تجريبي</span>
+        </div>
+        <div id="specCardTitle" class="muted small" style="margin-top:2px;"></div>
+      </div>
+    </div>
+
     <!-- كارت مراحل الطلب الحيّ -->
     <div class="summary-stepper-card">
       <div class="card__head" style="margin-bottom:4px;">
@@ -424,11 +436,11 @@
         </div>
       </div>
 
-      <div class="approval-notice-box">
+      <div class="approval-notice-box" id="approvalNoticeBox">
         <span style="font-size:1.3rem;" aria-hidden="true">⚡</span>
         <div>
-          <strong>مراجعة واعتماد سريع في نفس اليوم:</strong>
-          <p>استمارتك وصلت الآن إلى أخصائي التغذية ومدرب اللياقة، وسيتم اعتماد جدولك مجاناً اليوم ليفتح في حسابك مباشرة.</p>
+          <strong id="approvalNoticeTitle">تفعيل آلي سريع للأصحاء:</strong>
+          <p id="approvalNoticeDesc">إذا اجتازت استمارتك الفرز الصحي بدون حالات صحية أو أدوية، يُفعَّل جدولك آلياً في باقة الانطلاقة المجانية (بدون مراجعة أخصائي). أما الحالات الخاصة فيراجعها الأخصائي المختار شخصياً.</p>
         </div>
       </div>
 
@@ -525,6 +537,28 @@
   }
 
   function render(p, wSnap) {
+    var specCard = $("specialistCard");
+    if (specCard && p.specialistSnapshot && p.specialistSnapshot.name) {
+      var sp = p.specialistSnapshot;
+      specCard.classList.remove("hidden");
+      $("specCardName").textContent = sp.name;
+      $("specCardTitle").textContent = (p.assignmentMode === "auto" ? "توزيع تلقائي · " : "الأخصائي المختار · ") + (sp.title || "أخصائي تغذية");
+      $("specCardDemo").classList.toggle("hidden", sp.is_demo !== true);
+      var av = $("specCardAvatar");
+      if (sp.avatarUrl) {
+        av.innerHTML = "";
+        var img = document.createElement("img");
+        img.src = sp.avatarUrl;
+        img.alt = sp.name;
+        img.style.cssText = "width:100%; height:100%; object-fit:cover;";
+        av.appendChild(img);
+      } else {
+        av.textContent = sp.gender === "female" ? "👩‍⚕️" : "👨‍⚕️";
+      }
+    } else if (specCard) {
+      specCard.classList.add("hidden");
+    }
+
     var isApproved = (p.status === "approved" || p.status === "delivered");
     var flagged = !p.triage || p.triage.flagged !== false;
     var isSub = !!(window.Auth && Auth.isSubscribed);
@@ -631,6 +665,18 @@
     var summaryPlansCard = $("summaryPlansCard");
     if (summaryPlansCard) {
       summaryPlansCard.classList.add("hidden");
+    }
+    var appNoticeTitle = $("approvalNoticeTitle");
+    var appNoticeDesc = $("approvalNoticeDesc");
+    if (appNoticeTitle && appNoticeDesc) {
+      if (flagged) {
+        var spName = (p.specialistSnapshot && p.specialistSnapshot.name) ? p.specialistSnapshot.name : "الأخصائي المختار";
+        appNoticeTitle.textContent = "مراجعة شخصية من " + spName + ":";
+        appNoticeDesc.textContent = "لوجود حالة صحية أو أدوية في استمارتك، يراجع " + spName + " بياناتك شخصياً قبل اعتماد جدولك في الباقات المدفوعة.";
+      } else {
+        appNoticeTitle.textContent = "موافقة آلية صادقة (بدون مراجعة أخصائي في المجانية):";
+        appNoticeDesc.textContent = "تمت الموافقة على باقة الانطلاقة المجانية آلياً من النظام لأن إجاباتك لا تتضمن حالات صحية أو أدوية. للمراجعة الشخصية من الأخصائي اختر إحدى الباقات المدفوعة.";
+      }
     }
     var planFeaturesCard = $("planFeaturesCard");
     if (planFeaturesCard) {

@@ -25,6 +25,13 @@ const HEALTH_KEYS = [
   "eatingDisorder"   // اضطرابات الأكل حالياً أو سابقاً
 ];
 
+/* مفاتيح صحية إضافية اختيارية من الأسئلة القصيرة (لا تكسر الاستمارات القديمة عند غيابها) */
+const EXTRA_HEALTH_KEYS = [
+  "thyroid",         // الغدة الدرقية
+  "pcos",            // تكيس المبايض (للنساء فقط)
+  "glp1"             // إبر التخسيس
+];
+
 /* ============================================================
    فحص ملف الإعداد — يُستدعى عند التحميل، فإعدادٌ خاطئ يُفشل
    الاختبارات والنشر بدل أن يحسب أرقامًا خاطئة بصمت.
@@ -176,6 +183,10 @@ function validateAnswers(raw, cfg, countryCodes) {
     if (typeof h[k] !== "boolean") errors.push("health." + k);
     a.health[k] = h[k] === true;
   });
+  EXTRA_HEALTH_KEYS.forEach((k) => {
+    if (k === "pcos" && a.sex === "male") { a.health[k] = false; return; }
+    if (typeof h[k] === "boolean") a.health[k] = h[k];
+  });
 
   /* نصوص اختيارية/مشروطة */
   function yesWithText(key) {
@@ -271,6 +282,7 @@ function computeCalc(a, cfg) {
 function triage(a, calc, cfg, eligibility) {
   const reasons = [];
   HEALTH_KEYS.forEach((k) => { if (a.health[k]) reasons.push(k); });
+  EXTRA_HEALTH_KEYS.forEach((k) => { if (a.health[k]) reasons.push(k); });
   if (a.medications.has) reasons.push("medications");
   if (eligibility === "minor") reasons.push("minor");
   if (calc.bmi < cfg.bmi.reviewBelow) reasons.push("bmi_low");
@@ -280,7 +292,7 @@ function triage(a, calc, cfg, eligibility) {
 }
 
 module.exports = {
-  ACTIVITY, PACES, GOALS, SEXES, HEALTH_KEYS,
+  ACTIVITY, PACES, GOALS, SEXES, HEALTH_KEYS, EXTRA_HEALTH_KEYS,
   validateConfig, validateAnswers, ageEligibility,
   bmiOf, bmrMifflin, computeCalc, triage, cleanPhone
 };

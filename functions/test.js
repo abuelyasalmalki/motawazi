@@ -417,6 +417,69 @@ ok("🔴 تعقيم HTML في إيميل الاستمارة ضد XSS", !sampleHt
 ok("إيميل الاستمارة يتضمن زر الاعتماد وزر الواتساب",
    sampleHtml.includes("https://example.com/approve") && sampleHtml.includes("https://wa.me/966551234567"));
 
+/* ============================================================
+   الأخصائيون والأسئلة القصيرة — specialists.js
+   ============================================================ */
+const Spec = require("./specialists");
+
+group("١٨ · الأخصائيون والتوزيع التلقائي والعيّنات التجريبية");
+eq("عيّنتان تجريبيتان جاهزتان للعرض", Spec.DEMO_SPECIALISTS.length, 2);
+ok("العيّنتان تحملان is_demo: true بدون تقييمات وهمية",
+   Spec.DEMO_SPECIALISTS.every((s) => s.is_demo === true && s.rating === null && s.ratingCount === 0));
+ok("أسماء العيّنات واضحة (تجريبي/تجريبية)",
+   Spec.DEMO_SPECIALISTS.some((s) => s.name.includes("تجريبي")) &&
+   Spec.DEMO_SPECIALISTS.some((s) => s.name.includes("تجريبية")));
+
+const specFull = { id: "s_full", name: "مكتمل", isAvailable: true, maxActiveCases: 10, activeCasesCount: 10, is_demo: false, hidden: false };
+const specOff = { id: "s_off", name: "غير متاح", isAvailable: false, maxActiveCases: 10, activeCasesCount: 2, is_demo: false, hidden: false };
+const specDemo = { id: "s_demo", name: "تجريبي", isAvailable: true, maxActiveCases: 20, activeCasesCount: 0, is_demo: true, hidden: false };
+const specBusy = { id: "s_busy", name: "مشغول", isAvailable: true, maxActiveCases: 10, activeCasesCount: 8, is_demo: false, hidden: false, sortOrder: 1 };
+const specFree = { id: "s_free", name: "متفرغ", isAvailable: true, maxActiveCases: 10, activeCasesCount: 2, is_demo: false, hidden: false, sortOrder: 2 };
+
+ok("المكتمل لا يقبل حالات جديدة", Spec.isSpecialistFull(specFull) === true && Spec.isSpecialistAccepting(specFull) === false);
+eq("حالة المكتمل = full", Spec.specialistStatus(specFull), "full");
+ok("غير المتاح لا يقبل حالات جديدة", Spec.isSpecialistAccepting(specOff) === false);
+eq("حالة غير المتاح = unavailable", Spec.specialistStatus(specOff), "unavailable");
+eq("التوزيع التلقائي يستبعد المكتمل وغير المتاح و is_demo ويختار الأقل حملاً",
+   Spec.pickAutoSpecialist([specFull, specOff, specDemo, specBusy, specFree]).id, "s_free");
+eq("🔴 التوزيع التلقائي لا يسند طلباً حقيقياً لعيّنة is_demo أبداً",
+   Spec.pickAutoSpecialist([specFull, specOff, specDemo]), null);
+
+group("١٩ · الأسئلة القصيرة الخمسة (فرز ما قبل الدفع)");
+const Q_BASE = {
+  goal: "lose", sex: "female", age: 29, heightCm: 163, weightKg: 76,
+  conditions: { diabetes: false, hypertension: false, thyroid: false, pcos: false },
+  redFlags: { chestPainOrHeart: false, faintingOrSevereSymptoms: false, uncontrolledDisease: false, eatingDisorderSevere: false, recentSurgery: false },
+  meds: { glp1: false, regularMeds: false, text: "" },
+  pregnancyOrNursing: false
+};
+const withQ = (patch) => Object.assign(JSON.parse(JSON.stringify(Q_BASE)), patch);
+
+const qHealthy = Spec.validateQuickAnswers(Q_BASE, NCFG);
+eq("سيناريو ١: عميل سليم بلا أدوية ⇒ موافقة مجانية آلية", [qHealthy.ok, qHealthy.blocked, qHealthy.outcome, qHealthy.flagged], [true, false, "auto_free", false]);
+
+const qCond = Spec.validateQuickAnswers(withQ({ conditions: { diabetes: true, hypertension: false, thyroid: true, pcos: false } }), NCFG);
+eq("سيناريو ٢: عميل بحالة صحية ⇒ مراجعة الأخصائي المختار شخصياً", [qCond.ok, qCond.blocked, qCond.outcome, qCond.flagged], [true, false, "specialist_review", true]);
+ok("تشمل الغدة والسكري في الأسباب", qCond.reasons.indexOf("diabetes") >= 0 && qCond.reasons.indexOf("thyroid") >= 0);
+
+const qGlp1 = Spec.validateQuickAnswers(withQ({ meds: { glp1: true, regularMeds: false, text: "أوزمبك" } }), NCFG);
+eq("إبر التخسيس ⇒ مراجعة الأخصائي شخصياً", [qGlp1.outcome, qGlp1.flagged], ["specialist_review", true]);
+
+const qPreg = Spec.validateQuickAnswers(withQ({ pregnancyOrNursing: true }), NCFG);
+eq("الحمل أو الرضاعة ⇒ مراجعة الأخصائي شخصياً", [qPreg.outcome, qPreg.flagged], ["specialist_review", true]);
+
+const qGain = Spec.validateQuickAnswers(withQ({ goal: "gain" }), NCFG);
+eq("طالب زيادة الوزن/التضخيم ⇒ اعتذار وإيقاف قبل أي دفع", [qGain.blocked, qGain.outcome], [true, "apology_gain"]);
+
+const qRed = Spec.validateQuickAnswers(withQ({ redFlags: { chestPainOrHeart: true } }), NCFG);
+eq("علامات الخطر ⇒ إيقاف وتحويل لمراجعة طبية", [qRed.blocked, qRed.outcome, qRed.flagged], [true, "medical_review", true]);
+
+const qLowBmi = Spec.validateQuickAnswers(withQ({ heightCm: 170, weightKg: 48 }), NCFG);
+eq("BMI أقل من الحد الآمن ⇒ إيقاف وتحويل لمراجعة طبية", [qLowBmi.blocked, qLowBmi.outcome], [true, "medical_review"]);
+
+const qMinor = Spec.validateQuickAnswers(withQ({ age: 16 }), NCFG);
+eq("أقل من 18 سنة ⇒ مرفوض", [qMinor.ok, qMinor.outcome], [false, "age_not_eligible"]);
+
 /* ============================================================ */
 console.log("\n" + "─".repeat(52));
 if (fails.length) {

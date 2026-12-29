@@ -432,6 +432,18 @@
       </div>
     </div>
 
+    <!-- بطاقة الأخصائي المختار (تظهر فقط للطلبات المرتبطة بأخصائي) -->
+    <div id="selectedSpecialistCard" class="card hidden" style="border-radius:20px; display:flex; align-items:center; gap:12px; padding:14px 16px; margin-bottom:14px; border:1.5px solid #99f6e4; background:#f0fdfa;">
+      <div id="accSpecAvatar" style="width:48px; height:48px; border-radius:14px; background:#ffffff; border:1.5px solid #5eead4; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; font-size:1.25rem;"></div>
+      <div style="flex:1; min-width:0;">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <strong id="accSpecName" style="font-size:0.98rem; color:#0f172a;"></strong>
+          <span id="accSpecDemoBadge" class="hidden" style="background:#fef3c7; border:1px solid #fcd34d; color:#92400e; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:800;">نموذج تجريبي</span>
+        </div>
+        <div id="accSpecTitle" class="muted small" style="margin-top:2px;"></div>
+      </div>
+    </div>
+
     <!-- كارت فتح الجدول اليومي (يظهر عند اعتماد الجدول) -->
     <div class="plan-banner-card hidden" id="planBannerCard">
       <div class="plan-banner-head">
@@ -703,6 +715,8 @@
   var profileState = {
     loaded: false,
     hasIntake: false,
+    intakeStage: "full",
+    specialistSnapshot: null,
     flagged: false,
     isApproved: false,
     starterActive: false,
@@ -764,7 +778,11 @@
         }
       } else {
         pr.textContent = p.price == null ? "السعر يُحدَّد قريباً" : (p.price + " ريال " + p.period);
-        if (p.price == null) {
+        var isDemoSpec = !!(profileState.specialistSnapshot && profileState.specialistSnapshot.is_demo === true);
+        if (isDemoSpec) {
+          b.textContent = "نموذج تجريبي — لا يوجد دفع فعلي";
+          b.disabled = true;
+        } else if (p.price == null) {
           b.textContent = "قريباً";
           b.disabled = true;
         } else if (Auth.isSubscribed) {
@@ -962,6 +980,28 @@
 
       if (snap.exists) {
         var data = snap.data();
+        var specCard = $("selectedSpecialistCard");
+        var specSnap = data.specialistSnapshot || null;
+        if (specCard && specSnap && specSnap.name) {
+          specCard.classList.remove("hidden");
+          $("accSpecName").textContent = specSnap.name;
+          $("accSpecTitle").textContent = (data.assignmentMode === "auto" ? "توزيع تلقائي · " : "الأخصائي المختار · ") + (specSnap.title || "أخصائي تغذية");
+          $("accSpecDemoBadge").classList.toggle("hidden", specSnap.is_demo !== true);
+          var accAv = $("accSpecAvatar");
+          if (specSnap.avatarUrl) {
+            accAv.innerHTML = "";
+            var sImg = document.createElement("img");
+            sImg.src = specSnap.avatarUrl;
+            sImg.alt = specSnap.name;
+            sImg.style.cssText = "width:100%; height:100%; object-fit:cover;";
+            accAv.appendChild(sImg);
+          } else {
+            accAv.textContent = specSnap.gender === "female" ? "👩‍⚕️" : "👨‍⚕️";
+          }
+        } else if (specCard) {
+          specCard.classList.add("hidden");
+        }
+        var intakeStage = data.intakeStage || "full";
         var status = data.status || "received";
         var isApproved = (status === "approved" || status === "delivered");
         var flagged = !data.triage || data.triage.flagged !== false;
@@ -995,6 +1035,8 @@
         profileState = {
           loaded: true,
           hasIntake: true,
+          intakeStage: intakeStage,
+          specialistSnapshot: specSnap,
           flagged: flagged,
           isApproved: isApproved,
           starterActive: starterActive,
@@ -1006,20 +1048,28 @@
 
         var canOpenPlanNow = Auth.isSubscribed ? (isApproved || !flagged) : (isApproved || starterActive);
 
-        if (canOpenPlanNow) {
-          $("intakeText").textContent = (!Auth.isSubscribed && starterActive && !isApproved)
-            ? "استمارتك مكتملة وباقة الانطلاقة المجانية مفعّلة في حسابك ✓"
-            : (STATUS[status] || "جدولك مفعّل وجاهز ✓");
-        } else if (flagged) {
-          $("intakeText").textContent = "تم استلام استمارتك الصحية — حالتك تتطلب مراجعة خاصة من الأخصائي (ضمن باقة المتابعة أو المكثفة).";
+        if (Auth.isSubscribed && intakeStage === "quick") {
+          $("intakeText").textContent = "تم تفعيل باقتك بنجاح! أكمل الاستمارة الكاملة الآن ليبدأ الأخصائي المختار بإعداد جدولك.";
+          btn.textContent = "إكمال الاستمارة الكاملة الآن ←";
+          btn.href = "/start?stage=full";
+          btn.className = "btn";
+          btn.classList.remove("hidden");
         } else {
-          $("intakeText").textContent = "انتهت فترة باقة الانطلاقة المجانية — يمكنك الترقية لمواصلة جدولك ومتابعة الأخصائي.";
-        }
+          if (canOpenPlanNow) {
+            $("intakeText").textContent = (!Auth.isSubscribed && starterActive && !isApproved)
+              ? "استمارتك مكتملة وباقة الانطلاقة المجانية مفعّلة آلياً في حسابك (بدون مراجعة أخصائي) ✓"
+              : (STATUS[status] || "جدولك مفعّل وجاهز ✓");
+          } else if (flagged) {
+            $("intakeText").textContent = "تم استلام استمارتك الصحية — حالتك تتطلب مراجعة شخصية من الأخصائي المختار (ضمن باقة المتابعة أو المكثفة).";
+          } else {
+            $("intakeText").textContent = "انتهت فترة باقة الانطلاقة المجانية — يمكنك الترقية لمواصلة جدولك ومتابعة الأخصائي.";
+          }
 
-        btn.textContent = "استعراض تفاصيل طلبي وسعراتي";
-        btn.href = "/summary";
-        btn.className = "btn ghost";
-        btn.classList.remove("hidden");
+          btn.textContent = "استعراض تفاصيل طلبي وسعراتي";
+          btn.href = "/summary";
+          btn.className = "btn ghost";
+          btn.classList.remove("hidden");
+        }
 
         if (data.calc && data.calc.kcal && !flagged) {
           $("bannerKcal").textContent = "🔥 احتياجك: " + data.calc.kcal + " سعرة";

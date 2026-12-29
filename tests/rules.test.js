@@ -36,6 +36,7 @@ beforeEach(async () => {
     });
     await setDoc(doc(db, "weights/alice/entries/intake"), { weightKg: 80, source: "intake" });
     await setDoc(doc(db, "orders/o1"), { uid: "alice", status: "pending" });
+    await setDoc(doc(db, "specialists/demo_male"), { name: "أخصائي تجريبي", is_demo: true, isAvailable: true });
   });
 });
 
@@ -101,6 +102,14 @@ test("العميل يقرأ طلباته فقط", async () => {
   await assertSucceeds(getDocs(query(collection(alice(), "orders"), where("uid", "==", "alice"))));
   await assertFails(getDoc(doc(bob(), "orders/o1")));
   await assertFails(setDoc(doc(alice(), "orders/o2"), { uid: "alice", status: "paid" }));
+});
+
+/* ===== الأخصائيون ===== */
+test("قراءة الأخصائيين متاحة للجميع والكتابة ممنوعة", async () => {
+  await assertSucceeds(getDoc(doc(guest(), "specialists/demo_male")));
+  await assertSucceeds(getDoc(doc(alice(), "specialists/demo_male")));
+  await assertFails(setDoc(doc(alice(), "specialists/demo_male"), { activeCasesCount: 0 }));
+  await assertFails(updateDoc(doc(alice(), "specialists/demo_male"), { isAvailable: true }));
 });
 
 /* ===== أي مسار ثاني ===== */

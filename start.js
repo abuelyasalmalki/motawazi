@@ -35,6 +35,721 @@
   var authStepMode = "signup";   // "signup" | "signin"
   var authCreds = { email: "", pw: "" };
 
+  /* حالة اختيار الأخصائي والأسئلة القصيرة الخمسة (الجزء الأول قبل الدفع) */
+  var specialistsList = [];
+  var selectedSpecialist = null;
+  var assignmentMode = "manual"; // "manual" | "auto"
+  var quickStep = 0;             // 0 = ترحيب الأخصائي، 1..5 = الأسئلة الخمسة
+  var quickResult = null;
+  var QUICK_KEY = "mtz_quick_state";
+
+  function blankQuick() {
+    return {
+      goal: "",
+      sex: "",
+      age: "",
+      heightCm: "",
+      weightKg: "",
+      conditions: { diabetes: false, hypertension: false, thyroid: false, pcos: false },
+      redFlags: {
+        chestPainOrHeart: false,
+        faintingOrSevereSymptoms: false,
+        uncontrolledDisease: false,
+        eatingDisorderSevere: false,
+        recentSurgery: false
+      },
+      meds: { glp1: false, regularMeds: false, text: "" },
+      pregnancyOrNursing: null
+    };
+  }
+  var Q = blankQuick();
+
+  function showScreen(screenId) {
+    [
+      "boot", "specialistPicker", "quickFlow", "quickBlockedCard",
+      "quickPackageCard", "form", "tooYoung", "quickLoginCard", "existingIntakeCard"
+    ].forEach(function (id) {
+      var node = $(id);
+      if (node) node.classList.toggle("hidden", id !== screenId);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function avatarNode(spec) {
+    var isFem = spec && spec.gender === "female";
+    var box = el("div", { class: "spec-avatar" + (isFem ? " is-female" : "") });
+    if (spec && spec.avatarUrl) {
+      box.appendChild(el("img", { src: spec.avatarUrl, alt: spec.name || "أخصائي" }));
+    } else {
+      box.innerHTML = isFem
+        ? '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>'
+        : '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>';
+    }
+    return box;
+  }
+
+  function specSnapshot(spec) {
+    if (!spec) return null;
+    return {
+      id: String(spec.id || ""),
+      name: String(spec.name || ""),
+      gender: spec.gender === "female" ? "female" : "male",
+      title: String(spec.title || ""),
+      avatarUrl: String(spec.avatarUrl || ""),
+      yearsExp: Number.isFinite(Number(spec.yearsExp)) ? Number(spec.yearsExp) : null,
+      is_demo: spec.is_demo === true,
+      welcomeMessage: String(spec.welcomeMessage || "")
+    };
+  }
+
+  function saveQuickState() {
+    try {
+      sessionStorage.setItem(QUICK_KEY, JSON.stringify({
+        spec: specSnapshot(selectedSpecialist),
+        mode: assignmentMode,
+        q: Q,
+        step: quickStep
+      }));
+    } catch (e) {}
+  }
+
+  function restoreQuickState() {
+    try {
+      var raw = JSON.parse(sessionStorage.getItem(QUICK_KEY) || "null");
+      if (!raw) return false;
+      if (raw.spec && raw.spec.id) selectedSpecialist = raw.spec;
+      if (raw.mode === "auto" || raw.mode === "manual") assignmentMode = raw.mode;
+      if (raw.q && typeof raw.q === "object") Q = merge(blankQuick(), raw.q);
+      if (typeof raw.step === "number") quickStep = raw.step;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function clearQuickState() {
+    try { sessionStorage.removeItem(QUICK_KEY); } catch (e) {}
+  }
+
+  function isSpecFull(s) {
+    var max = Number(s && s.maxActiveCases);
+    var active = Number((s && s.activeCasesCount) || 0);
+    return Number.isFinite(max) && max > 0 && active >= max;
+  }
+
+  function isSpecAccepting(s) {
+    return !!s && s.hidden !== true && s.isAvailable === true && !isSpecFull(s);
+  }
+
+  function pickAutoSpecClient(list) {
+    var cands = (list || []).filter(function (s) {
+      return isSpecAccepting(s) && s.is_demo !== true;
+    });
+    if (!cands.length) return null;
+    cands.sort(function (a, b) {
+      var maxA = Number(a.maxActiveCases) || 0;
+      var maxB = Number(b.maxActiveCases) || 0;
+      var rA = maxA > 0 ? Number(a.activeCasesCount || 0) / maxA : 0;
+      var rB = maxB > 0 ? Number(b.activeCasesCount || 0) / maxB : 0;
+      if (Math.abs(rA - rB) > 1e-9) return rA - rB;
+      return Number(a.sortOrder || 100) - Number(b.sortOrder || 100);
+    });
+    return cands[0];
+  }
+
+  function loadSpecialists() {
+    var fsPromise = (window.firebase && firebase.firestore)
+      ? firebase.firestore().collection("specialists").get().then(function (snap) {
+          if (!snap || snap.empty) return [];
+          return snap.docs
+            .map(function (d) { return Object.assign({ id: d.id }, d.data() || {}); })
+            .filter(function (s) { return s.hidden !== true; })
+            .sort(function (a, b) { return Number(a.sortOrder || 100) - Number(b.sortOrder || 100); });
+        }).catch(function () { return []; })
+      : Promise.resolve([]);
+
+    return fsPromise.then(function (rows) {
+      if (rows && rows.length) {
+        specialistsList = rows;
+        return rows;
+      }
+      return fetch("/config/specialists.demo.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (demo) {
+          specialistsList = (Array.isArray(demo) ? demo : []).filter(function (s) { return s.hidden !== true; });
+          return specialistsList;
+        })
+        .catch(function () {
+          specialistsList = [];
+          return [];
+        });
+    });
+  }
+
+  function renderSpecBar(containerId, showChangeBtn) {
+    var bar = $(containerId);
+    if (!bar) return;
+    if (!selectedSpecialist) {
+      bar.classList.add("hidden");
+      bar.innerHTML = "";
+      return;
+    }
+    bar.classList.remove("hidden");
+    bar.classList.toggle("is-demo", selectedSpecialist.is_demo === true);
+    bar.innerHTML = "";
+    var textKids = [el("span", { text: selectedSpecialist.name })];
+    if (selectedSpecialist.is_demo === true) {
+      textKids.push(el("span", { class: "spec-badge spec-badge--demo", text: "نموذج تجريبي" }));
+    }
+    bar.appendChild(el("div", { class: "chosen-spec-info" }, [
+      avatarNode(selectedSpecialist),
+      el("div", { class: "chosen-spec-text" }, [
+        el("strong", {}, textKids),
+        el("small", { text: (assignmentMode === "auto" ? "توزيع تلقائي · " : "") + (selectedSpecialist.title || "أخصائي تغذية") })
+      ])
+    ]));
+    if (showChangeBtn) {
+      bar.appendChild(el("button", {
+        type: "button",
+        class: "link-btn",
+        style: "font-size:0.82rem; font-weight:800; white-space:nowrap;",
+        text: "تغيير",
+        onclick: function () { openSpecialistPicker(); }
+      }));
+    }
+  }
+
+  function openSpecialistPicker() {
+    var errEl = $("specErr");
+    if (errEl) errEl.textContent = "";
+    var grid = $("specialistsGrid");
+    if (grid) {
+      grid.innerHTML = "";
+      if (!specialistsList.length) {
+        grid.appendChild(el("div", { class: "card", style: "text-align:center;" }, [
+          el("p", { class: "muted", text: "لا يوجد أخصائيون معروضون حالياً. حاول مرة أخرى بعد قليل." })
+        ]));
+      }
+      specialistsList.forEach(function (s) {
+        var accepting = isSpecAccepting(s);
+        var full = isSpecFull(s);
+        var isDemo = s.is_demo === true;
+        var statusTxt = accepting ? "متاح لاستقبال حالات جديدة" : (full ? "مكتمل حالياً" : "غير متاح حالياً");
+        var badgeCls = accepting ? "spec-badge spec-badge--ok" : "spec-badge spec-badge--full";
+
+        var nameRowKids = [el("h2", { class: "spec-name", text: s.name || "أخصائي" })];
+        if (isDemo) {
+          nameRowKids.push(el("span", { class: "spec-badge spec-badge--demo", text: "نموذج تجريبي" }));
+        }
+        nameRowKids.push(el("span", { class: badgeCls, text: statusTxt }));
+
+        var factsKids = [];
+        if (Number(s.yearsExp) > 0) {
+          factsKids.push(el("span", { text: "🎓 خبرة " + Number(s.yearsExp) + " سنوات" }));
+        }
+        if (!isDemo && s.rating !== null && s.rating !== undefined && Number.isFinite(Number(s.rating))) {
+          var rc = Number(s.ratingCount || 0);
+          factsKids.push(el("span", { text: "⭐ " + Number(s.rating).toFixed(1) + (rc > 0 ? " (" + rc + " تقييم)" : "") }));
+        }
+
+        var tagsWrap = el("div", { class: "spec-tags" });
+        (Array.isArray(s.specialties) ? s.specialties : []).forEach(function (tg) {
+          tagsWrap.appendChild(el("span", { class: "spec-tag", text: String(tg) }));
+        });
+
+        var btnLabel = !accepting
+          ? (full ? "مكتمل — لا يقبل حالات جديدة" : "غير متاح حالياً")
+          : (isDemo ? "جرّب الرحلة مع هذا النموذج" : "اختر هذا الأخصائي");
+
+        var btn = el("button", {
+          type: "button",
+          class: "btn spec-select-btn" + (isDemo ? " btn--outline" : ""),
+          text: btnLabel,
+          onclick: function () {
+            if (!accepting) return;
+            selectedSpecialist = specSnapshot(s);
+            assignmentMode = "manual";
+            quickStep = 0;
+            saveQuickState();
+            openQuickFlow();
+          }
+        });
+        if (!accepting) btn.disabled = true;
+
+        var card = el("div", { class: "spec-card" + (isDemo ? " is-demo" : "") + (!accepting ? " is-disabled" : "") }, [
+          el("div", { class: "spec-card-top" }, [
+            avatarNode(s),
+            el("div", { class: "spec-meta" }, [
+              el("div", { class: "spec-name-row" }, nameRowKids),
+              el("p", { class: "spec-title", text: s.title || "أخصائي تغذية" }),
+              el("div", { class: "spec-facts" }, factsKids)
+            ])
+          ]),
+          tagsWrap,
+          s.bio ? el("p", { class: "spec-bio", text: s.bio }) : null,
+          btn
+        ]);
+        grid.appendChild(card);
+      });
+    }
+    var retBox = $("specReturningBox");
+    if (retBox) retBox.classList.toggle("hidden", !!UID);
+    showScreen("specialistPicker");
+  }
+
+  function handleAutoAssign() {
+    var errEl = $("specErr");
+    if (errEl) errEl.textContent = "";
+    var picked = pickAutoSpecClient(specialistsList);
+    if (!picked) {
+      if (errEl) {
+        errEl.textContent = "لا يوجد أخصائي حقيقي متاح حالياً للتوزيع التلقائي. يمكنك تجربة الرحلة مع أحد النماذج التجريبية بالأسفل أو المحاولة لاحقاً.";
+      }
+      return;
+    }
+    selectedSpecialist = specSnapshot(picked);
+    assignmentMode = "auto";
+    quickStep = 0;
+    saveQuickState();
+    openQuickFlow();
+  }
+
+  function openQuickFlow() {
+    renderSpecBar("quickSpecBar", true);
+    renderQuickStep();
+    showScreen("quickFlow");
+  }
+
+  function evaluateQuickClient() {
+    var minAge = (CFG && Number.isInteger(CFG.minAge)) ? CFG.minAge : 18;
+    var age = toNum(Q.age);
+    if (Q.goal === "gain") {
+      return { outcome: "apology_gain", blocked: true, flagged: false, reasons: ["goal_gain"], bmi: null };
+    }
+    if (Number.isInteger(age) && age < minAge) {
+      return { outcome: "age_not_eligible", blocked: true, flagged: false, reasons: ["age_not_eligible"], bmi: null };
+    }
+    var bmi = bmiOf(toNum(Q.weightKg), toNum(Q.heightCm));
+    var bmiCfg = (CFG && CFG.bmi) || { reviewBelow: 18.5, reviewAtOrAbove: 40 };
+    var rf = Q.redFlags || {};
+    var redReasons = [];
+    if (rf.chestPainOrHeart) redReasons.push("ألم صدر أو مشكلة قلب غير مستقرة");
+    if (rf.faintingOrSevereSymptoms) redReasons.push("إغماء أو أعراض شديدة");
+    if (rf.uncontrolledDisease) redReasons.push("حالة مرضية غير متحكم بها");
+    if (rf.eatingDisorderSevere) redReasons.push("اضطراب أكل حاد");
+    if (rf.recentSurgery) redReasons.push("عملية جراحية حديثة");
+    if (bmi < bmiCfg.reviewBelow) redReasons.push("مؤشر كتلة الجسم أقل من الحد الآمن (" + bmi + ")");
+    if (bmi >= bmiCfg.reviewAtOrAbove) redReasons.push("مؤشر كتلة الجسم مرتفع ويستلزم تقييماً طبياً (" + bmi + ")");
+    if (redReasons.length) {
+      return { outcome: "medical_review", blocked: true, flagged: true, reasons: redReasons, bmi: bmi };
+    }
+
+    var c = Q.conditions || {};
+    var m = Q.meds || {};
+    var revReasons = [];
+    if (c.diabetes) revReasons.push("السكري");
+    if (c.hypertension) revReasons.push("الضغط");
+    if (c.thyroid) revReasons.push("الغدة الدرقية");
+    if (Q.sex === "female" && c.pcos) revReasons.push("تكيس المبايض");
+    if (m.glp1) revReasons.push("إبر التخسيس");
+    if (m.regularMeds) revReasons.push("أدوية ثابتة");
+    if (Q.sex === "female" && Q.pregnancyOrNursing === true) revReasons.push("الحمل أو الرضاعة");
+
+    if (revReasons.length) {
+      return { outcome: "specialist_review", blocked: false, flagged: true, reasons: revReasons, bmi: bmi };
+    }
+    return { outcome: "auto_free", blocked: false, flagged: false, reasons: [], bmi: bmi };
+  }
+
+  function renderQuickStep() {
+    var body = $("quickStepBody");
+    var err = $("quickErr");
+    var pill = $("quickStepPill");
+    var pct = $("quickStepPct");
+    var bar = $("quickBar");
+    var backBtn = $("quickBack");
+    var nextBtn = $("quickNext");
+    if (!body) return;
+    body.innerHTML = "";
+    err.textContent = "";
+
+    var totalQ = 5;
+    if (quickStep === 0) {
+      pill.textContent = "رسالة ترحيب";
+      pct.textContent = "";
+      bar.style.width = "10%";
+      backBtn.classList.add("hidden");
+      nextBtn.textContent = "ابدأ الأسئلة الخمسة";
+      var sp = selectedSpecialist || { name: "أخصائي التغذية", welcomeMessage: "أهلاً بك! لنبدأ بـ 5 أسئلة قصيرة لتحديد المسار الأنسب لك." };
+      body.appendChild(el("div", { class: "spec-card-top", style: "margin-bottom:8px;" }, [
+        avatarNode(sp),
+        el("div", { class: "spec-meta" }, [
+          el("div", { class: "spec-name-row" }, [
+            el("h1", { class: "step-title", style: "margin:0; font-size:1.18rem;", text: sp.name }),
+            sp.is_demo ? el("span", { class: "spec-badge spec-badge--demo", text: "نموذج تجريبي" }) : null
+          ]),
+          el("p", { class: "spec-title", style: "margin:2px 0 0;", text: sp.title || "أخصائي تغذية" })
+        ])
+      ]));
+      body.appendChild(el("div", {
+        class: "welcome-bubble",
+        text: sp.welcomeMessage || "أهلاً بك! يسعدني مرافقتك. سأطرح عليك الآن 5 أسئلة قصيرة لنحدد المسار الأنسب لك."
+      }));
+      body.appendChild(el("p", {
+        class: "muted small",
+        style: "margin:0;",
+        text: "الأسئلة تستغرق أقل من دقيقة واحدة فقط، وإجاباتك تبقى سرية."
+      }));
+      return;
+    }
+
+    pill.textContent = "سؤال " + quickStep + " من " + totalQ;
+    var pVal = Math.round((quickStep / totalQ) * 100);
+    pct.textContent = pVal + "%";
+    bar.style.width = pVal + "%";
+    backBtn.classList.remove("hidden");
+    nextBtn.textContent = quickStep === totalQ ? "عرض المسار المناسب لي" : "التالي";
+
+    if (quickStep === 1) {
+      body.appendChild(el("h1", { class: "step-title", text: "وش هدفك الأساسي؟" }));
+      body.appendChild(el("p", { class: "step-hint", text: "اختر الهدف الأقرب لك لنعرف إذا كانت المنصة مناسبة لطلبك." }));
+      body.appendChild(choices([
+        { value: "lose", label: "نزول الوزن", hint: "خطة غذائية وتمارين لنزول صحي متدرج" },
+        { value: "maintain", label: "المحافظة على وزني", hint: "تنظيم الأكل والرياضة بثبات" },
+        { value: "gain", label: "زيادة الوزن أو التضخيم", hint: "رفع الوزن أو بناء الكتلة العضلية" }
+      ], Q.goal, function (v) { Q.goal = v; saveQuickState(); }));
+      return;
+    }
+
+    if (quickStep === 2) {
+      body.appendChild(el("h1", { class: "step-title", text: "الوزن والطول والعمر" }));
+      body.appendChild(el("p", { class: "step-hint", text: "نحتاجها لحساب مؤشر كتلة الجسم والتحقق من الأمان." }));
+      body.appendChild(choices([
+        { value: "male", label: "ذكر" },
+        { value: "female", label: "أنثى" }
+      ], Q.sex, function (v) {
+        Q.sex = v;
+        if (v === "male") {
+          Q.pregnancyOrNursing = false;
+          Q.conditions.pcos = false;
+        }
+        saveQuickState();
+      }, true));
+      body.appendChild(field("العمر (سنة)", numInput("q_age", Q.age, function (v) { Q.age = v; saveQuickState(); }, "مثال: 30")));
+      body.appendChild(field("الطول (سم)", numInput("q_h", Q.heightCm, function (v) { Q.heightCm = v; saveQuickState(); }, "مثال: 165")));
+      body.appendChild(field("الوزن الحالي (كجم)", numInput("q_w", Q.weightKg, function (v) { Q.weightKg = v; saveQuickState(); }, "مثال: 80")));
+      return;
+    }
+
+    if (quickStep === 3) {
+      body.appendChild(el("h1", { class: "step-title", text: "الحالات الصحية" }));
+      body.appendChild(el("p", { class: "step-hint", text: "اختر أي حالة تنطبق عليك (إن وجدت). وجود أي حالة يعني أن الأخصائي المختار يراجع استمارتك شخصياً." }));
+      var grid = el("div", { class: "quick-cond-grid" });
+      var condItems = [
+        ["diabetes", "السكري"],
+        ["hypertension", "ضغط الدم"],
+        ["thyroid", "مشاكل الغدة الدرقية"]
+      ];
+      if (Q.sex === "female") condItems.push(["pcos", "تكيس المبايض"]);
+      condItems.forEach(function (it) {
+        var cb = el("input", {
+          type: "checkbox",
+          onchange: function () { Q.conditions[it[0]] = cb.checked; saveQuickState(); }
+        });
+        cb.checked = !!Q.conditions[it[0]];
+        grid.appendChild(el("label", { class: "quick-check-row" }, [cb, el("span", { text: it[1] })]));
+      });
+      body.appendChild(grid);
+
+      body.appendChild(el("p", {
+        class: "step-hint",
+        style: "margin-top:18px; color:#9a3412; font-weight:800;",
+        text: "علامات تحتاج مراجعة طبية مباشرة (اختر إن انطبق أي منها):"
+      }));
+      var rfGrid = el("div", { class: "quick-cond-grid" });
+      [
+        ["chestPainOrHeart", "ألم في الصدر أو مرض قلب غير مستقر"],
+        ["faintingOrSevereSymptoms", "نوبات إغماء أو دوخة شديدة متكررة"],
+        ["uncontrolledDisease", "حالة مرضية مزمنة غير متحكم بها طبياً"],
+        ["eatingDisorderSevere", "اضطراب أكل حاد حالياً"],
+        ["recentSurgery", "عملية جراحية كبرى حديثة"]
+      ].forEach(function (it) {
+        var cb = el("input", {
+          type: "checkbox",
+          onchange: function () { Q.redFlags[it[0]] = cb.checked; saveQuickState(); }
+        });
+        cb.checked = !!Q.redFlags[it[0]];
+        rfGrid.appendChild(el("label", { class: "quick-check-row" }, [cb, el("span", { text: it[1] })]));
+      });
+      body.appendChild(rfGrid);
+      return;
+    }
+
+    if (quickStep === 4) {
+      body.appendChild(el("h1", { class: "step-title", text: "إبر التخسيس والأدوية الثابتة" }));
+      body.appendChild(el("p", { class: "step-hint", text: "مهمة جداً لتعديل الخطة بأمان ومراجعتها من الأخصائي عند الحاجة." }));
+      body.appendChild(yesNo("هل تستخدم إبر التخسيس حالياً؟ (مثل أوزمبك أو مونجارو أو ساكسيندا)", Q.meds.glp1, function (v) {
+        Q.meds.glp1 = v;
+        saveQuickState();
+      }));
+      body.appendChild(yesNo("هل تتناول أي أدوية ثابتة بشكل منتظم؟", Q.meds.regularMeds, function (v) {
+        Q.meds.regularMeds = v;
+        saveQuickState();
+      }, field("اذكر أسماء الأدوية أو الإبر (اختياري هنا)", textArea("q_meds_text", Q.meds.text, function (v) {
+        Q.meds.text = v;
+        saveQuickState();
+      }, "مثال: اسم الدواء"))));
+      return;
+    }
+
+    if (quickStep === 5) {
+      if (Q.sex === "female") {
+        body.appendChild(el("h1", { class: "step-title", text: "الحمل والرضاعة" }));
+        body.appendChild(el("p", { class: "step-hint", text: "سؤال أمان أساسي قبل اختيار الباقة." }));
+        body.appendChild(yesNo("هل أنتِ حامل أو مرضعة حالياً؟", Q.pregnancyOrNursing, function (v) {
+          Q.pregnancyOrNursing = v;
+          saveQuickState();
+        }));
+      } else {
+        Q.pregnancyOrNursing = false;
+        body.appendChild(el("h1", { class: "step-title", text: "مراجعة سريعة قبل عرض الباقة" }));
+        body.appendChild(el("p", { class: "step-hint", text: "سؤال الحمل والرضاعة خاص بالنساء — أنت جاهز الآن لعرض المسار والباقة الأنسب لحالتك." }));
+      }
+    }
+  }
+
+  function showQuickBlocked(res) {
+    var box = $("quickBlockedCard");
+    if (!box) return;
+    box.innerHTML = "";
+    if (res.outcome === "apology_gain") {
+      box.appendChild(el("div", { style: "font-size:2.4rem; margin-bottom:8px; text-align:center;", text: "🙏" }));
+      box.appendChild(el("h1", { class: "step-title", style: "text-align:center;", text: "نعتذر منك — هدف زيادة الوزن والتضخيم غير متاح حالياً" }));
+      box.appendChild(el("p", { style: "text-align:center; line-height:1.7;", text: "تركّز منصة متوازي حالياً على خطط نزول الوزن والمحافظة عليه فقط، ولا نأخذ أي رسوم أو مدفوعات على طلبات زيادة الوزن أو التضخيم." }));
+      box.appendChild(el("a", { href: "/", class: "btn ghost", style: "width:100%; text-align:center; border-radius:14px;", text: "العودة للصفحة الرئيسية" }));
+    } else if (res.outcome === "medical_review") {
+      box.appendChild(el("div", { style: "font-size:2.4rem; margin-bottom:8px; text-align:center;", text: "🩺" }));
+      box.appendChild(el("h1", { class: "step-title", style: "text-align:center; color:#9a3412;", text: "سلامتك أولاً — حالتك تحتاج مراجعة طبية مباشرة" }));
+      box.appendChild(el("p", { style: "text-align:center; line-height:1.7;", text: "أوقفنا إكمال الطلب مؤقتاً لأن بعض إجاباتك تشير إلى علامات خطر تستدعي تقييماً طبياً مباشراً قبل بدء أي جدول غذائي أو رياضي." }));
+      if (res.reasons && res.reasons.length) {
+        var ul = el("ul", { style: "background:#fff7ed; border:1.5px solid #fed7aa; border-radius:14px; padding:14px 26px; color:#9a3412; font-weight:700; line-height:1.8;" });
+        res.reasons.forEach(function (r) { ul.appendChild(el("li", { text: r })); });
+        box.appendChild(ul);
+      }
+      box.appendChild(el("p", { class: "muted small", style: "text-align:center;", text: "ننصحك بمراجعة طبيبك المختص للاطمئنان على حالتك، ولم يتم تحصيل أي مبلغ منك." }));
+      box.appendChild(el("a", { href: "/", class: "btn ghost", style: "width:100%; text-align:center; border-radius:14px;", text: "العودة للصفحة الرئيسية" }));
+    }
+    showScreen("quickBlockedCard");
+  }
+
+  function applyQuickAnswersToFullForm() {
+    if (Q.goal === "lose" || Q.goal === "maintain") A.goal = Q.goal;
+    if (Q.sex === "male" || Q.sex === "female") A.sex = Q.sex;
+    if (Q.age !== "") A.age = Q.age;
+    if (Q.heightCm !== "") A.heightCm = Q.heightCm;
+    if (Q.weightKg !== "") A.weightKg = Q.weightKg;
+    A.health.diabetes = !!Q.conditions.diabetes;
+    A.health.hypertension = !!Q.conditions.hypertension;
+    A.health.thyroid = !!Q.conditions.thyroid;
+    A.health.pcos = Q.sex === "female" ? !!Q.conditions.pcos : false;
+    A.health.glp1 = !!Q.meds.glp1;
+    A.health.pregnancy = Q.sex === "female" ? !!Q.pregnancyOrNursing : false;
+    A.medications.has = !!(Q.meds.glp1 || Q.meds.regularMeds);
+    if (Q.meds.text) A.medications.text = Q.meds.text;
+    save();
+  }
+
+  function showQuickPackages(res) {
+    quickResult = res;
+    var box = $("quickPackageCard");
+    if (!box) return;
+    box.innerHTML = "";
+    var sp = selectedSpecialist || { name: "الأخصائي المختار", is_demo: false };
+    var isDemo = sp.is_demo === true;
+    var isHealthy = res.outcome === "auto_free";
+
+    /* شريط الأخصائي المختار */
+    var specMini = el("div", { class: "chosen-spec-bar" + (isDemo ? " is-demo" : "") }, [
+      el("div", { class: "chosen-spec-info" }, [
+        avatarNode(sp),
+        el("div", { class: "chosen-spec-text" }, [
+          el("strong", {}, [
+            el("span", { text: sp.name }),
+            isDemo ? el("span", { class: "spec-badge spec-badge--demo", text: "نموذج تجريبي" }) : null
+          ]),
+          el("small", { text: isHealthy ? "الموافقة المجانية آلية بدون مراجعة أخصائي" : "سيراجع الأخصائي المختار استمارتك شخصياً قبل اعتماد الجدول" })
+        ])
+      ])
+    ]);
+    box.appendChild(specMini);
+
+    box.appendChild(el("h1", {
+      class: "step-title",
+      text: isHealthy ? "حالتك مناسبة للانطلاقة المجانية الآلية ✓" : "اختر باقتك ليبدأ " + sp.name + " بمراجعة حالتك"
+    }));
+
+    box.appendChild(el("p", {
+      class: "step-hint",
+      text: isHealthy
+        ? "وفق إجاباتك السريعة، لا توجد حالات صحية أو أدوية تحتاج تدخلاً يدوياً. الباقة المجانية تُفعَّل آلياً من النظام (بدون مراجعة أخصائي). وإذا رغبت بمتابعة ومراجعة شخصية من " + sp.name + " يمكنك اختيار إحدى الباقات المدفوعة."
+        : "بناءً على إجاباتك (" + res.reasons.join("، ") + ")، تحتاج خطتك إلى مراجعة شخصية من " + sp.name + " قبل اعتماد الجدول، لذلك الباقة المجانية الآلية غير متاحة لهذه الحالة."
+    }));
+
+    if (isDemo) {
+      box.appendChild(el("div", {
+        class: "demo-stop-banner",
+        text: "🧪 وضع النموذج التجريبي: وصلتَ الآن إلى صفحة الباقات بنجاح! تتوقف الرحلة هنا قبل أي دفع فعلي لأن هذا الأخصائي عيّنة عرض فقط."
+      }));
+    }
+
+    var pkgs = [];
+    if (isHealthy) {
+      pkgs.push({
+        key: "starter",
+        title: "باقة الانطلاقة",
+        price: "مجاناً",
+        desc: "تفعيل آلي من النظام لمدة 14 يوماً أو أول 3 كجم نزول — بدون مراجعة أخصائي.",
+        btn: isDemo ? "انتهت تجربة العرض (لا يوجد دفع)" : "تفعيل الباقة المجانية الآلية",
+        featured: false
+      });
+    }
+    pkgs.push({
+      key: "followup",
+      title: "باقة المتابعة",
+      price: "149 ر.س / 30 يوماً",
+      desc: "مراجعة شخصية من الأخصائي المختار + متابعة أسبوعية + قروب تحفيز واتساب.",
+      btn: isDemo ? "تتوقف التجربة قبل الدفع الفعلي" : "اختيار باقة المتابعة",
+      featured: true
+    });
+    pkgs.push({
+      key: "intensive",
+      title: "الباقة المكثّفة",
+      price: "249 ر.س / 30 يوماً",
+      desc: "مراجعة شخصية وتواصل مباشر مع الأخصائي عبر واتساب وتخصيص للحالات الخاصة.",
+      btn: isDemo ? "تتوقف التجربة قبل الدفع الفعلي" : "اختيار الباقة المكثّفة",
+      featured: false
+    });
+
+    pkgs.forEach(function (p) {
+      var btn = el("button", {
+        type: "button",
+        class: "btn" + (p.featured ? "" : " btn--outline"),
+        style: "width:100%; border-radius:12px; margin-top:8px;",
+        text: p.btn,
+        onclick: function () {
+          if (isDemo) return;
+          applyQuickAnswersToFullForm();
+          saveQuickState();
+          /* حفظ الإجابات القصيرة وربط الأخصائي فور تسجيل الدخول */
+          if (p.key === "starter") {
+            renderSpecBar("fullSpecBar", true);
+            startForm(null);
+          } else {
+            if (UID && window.firebase && firebase.app) {
+              firebase.app().functions(REGION).httpsCallable("submitQuickIntake")({
+                specialistId: selectedSpecialist ? selectedSpecialist.id : "",
+                assignmentMode: assignmentMode,
+                quickAnswers: Q
+              }).catch(function () {}).then(function () {
+                location.href = "/account#plans";
+              });
+            } else {
+              location.href = "/account#plans";
+            }
+          }
+        }
+      });
+      if (isDemo) btn.disabled = true;
+      box.appendChild(el("div", { class: "quick-pkg-card" + (p.featured ? " featured" : "") }, [
+        el("div", { class: "quick-pkg-head" }, [
+          el("h3", { text: p.title }),
+          el("span", { class: "quick-pkg-price", text: p.price })
+        ]),
+        el("p", { class: "muted small", style: "margin:0 0 6px;", text: p.desc }),
+        btn
+      ]));
+    });
+
+    box.appendChild(el("button", {
+      type: "button",
+      class: "btn ghost",
+      style: "width:100%; border-radius:12px; margin-top:6px;",
+      text: isDemo ? "العودة لاختيار أخصائي آخر" : "تعديل الأسئلة الخمسة",
+      onclick: function () {
+        if (isDemo) openSpecialistPicker();
+        else openQuickFlow();
+      }
+    }));
+
+    showScreen("quickPackageCard");
+  }
+
+  function onQuickNext() {
+    var err = $("quickErr");
+    err.textContent = "";
+    if (quickStep === 0) {
+      quickStep = 1;
+      saveQuickState();
+      renderQuickStep();
+      return;
+    }
+    if (quickStep === 1) {
+      if (!Q.goal) { err.textContent = "اختر هدفك للمتابعة."; return; }
+      if (Q.goal === "gain") { showQuickBlocked(evaluateQuickClient()); return; }
+      quickStep = 2;
+      saveQuickState();
+      renderQuickStep();
+      return;
+    }
+    if (quickStep === 2) {
+      if (!Q.sex) { err.textContent = "اختر الجنس."; return; }
+      var ag = toNum(Q.age);
+      var ht = toNum(Q.heightCm);
+      var wt = toNum(Q.weightKg);
+      if (!Number.isInteger(ag) || ag < 1 || ag > CFG.limits.age[1]) { err.textContent = "اكتب عمرك بالسنوات."; return; }
+      if (ag < CFG.minAge) { showTooYoung(); return; }
+      if (!inRange(ht, CFG.limits.heightCm)) { err.textContent = "اكتب طولك بين " + CFG.limits.heightCm[0] + " و" + CFG.limits.heightCm[1] + " سم."; return; }
+      if (!inRange(wt, CFG.limits.weightKg)) { err.textContent = "اكتب وزنك بين " + CFG.limits.weightKg[0] + " و" + CFG.limits.weightKg[1] + " كجم."; return; }
+      quickStep = 3;
+      saveQuickState();
+      renderQuickStep();
+      return;
+    }
+    if (quickStep === 3) {
+      var midCheck = evaluateQuickClient();
+      if (midCheck.outcome === "medical_review") { showQuickBlocked(midCheck); return; }
+      quickStep = 4;
+      saveQuickState();
+      renderQuickStep();
+      return;
+    }
+    if (quickStep === 4) {
+      quickStep = 5;
+      saveQuickState();
+      renderQuickStep();
+      return;
+    }
+    if (quickStep === 5) {
+      if (Q.sex === "female" && Q.pregnancyOrNursing === null) {
+        err.textContent = "جاوبي على سؤال الحمل والرضاعة.";
+        return;
+      }
+      var res = evaluateQuickClient();
+      if (res.blocked) showQuickBlocked(res);
+      else showQuickPackages(res);
+    }
+  }
+
+  function onQuickBack() {
+    if (quickStep <= 0) {
+      openSpecialistPicker();
+      return;
+    }
+    quickStep--;
+    saveQuickState();
+    renderQuickStep();
+  }
+
   var AUTH_ERRORS = {
     "auth/invalid-email": "البريد الإلكتروني غير صحيح.",
     "auth/missing-password": "اكتب كلمة المرور.",
@@ -71,7 +786,8 @@
       country: "", sex: "", age: "", heightCm: "", weightKg: "",
       goal: "", pace: "", targetKg: "", activity: "",
       health: { diabetes: null, hypertension: null, heart: null, kidneyLiver: null,
-                pregnancy: null, surgery: null, eatingDisorder: null },
+                pregnancy: null, surgery: null, eatingDisorder: null,
+                thyroid: false, pcos: false, glp1: false },
       surgeryNote: "",
       medications: { has: null, text: "" },
       allergies: { has: null, text: "" },
@@ -899,8 +1615,17 @@
     }
 
     $("boot").classList.add("hidden");
+    if ($("specialistPicker")) $("specialistPicker").classList.add("hidden");
+    if ($("quickFlow")) $("quickFlow").classList.add("hidden");
+    if ($("quickBlockedCard")) $("quickBlockedCard").classList.add("hidden");
+    if ($("quickPackageCard")) $("quickPackageCard").classList.add("hidden");
     if ($("quickLoginCard")) $("quickLoginCard").classList.add("hidden");
     if ($("existingIntakeCard")) $("existingIntakeCard").classList.add("hidden");
+    if (existingProfileDoc.specialistSnapshot && existingProfileDoc.specialistSnapshot.id) {
+      selectedSpecialist = existingProfileDoc.specialistSnapshot;
+      assignmentMode = existingProfileDoc.assignmentMode || "manual";
+    }
+    renderSpecBar("fullSpecBar", false);
     $("form").classList.remove("hidden");
     history.replaceState({ step: idx }, "");
     render();
@@ -1250,7 +1975,8 @@
       health: {
         diabetes: h.diabetes, hypertension: h.hypertension, heart: h.heart, kidneyLiver: h.kidneyLiver,
         pregnancy: A.sex === "female" ? h.pregnancy : false,
-        surgery: h.surgery, eatingDisorder: h.eatingDisorder
+        surgery: h.surgery, eatingDisorder: h.eatingDisorder,
+        thyroid: !!h.thyroid, pcos: A.sex === "female" ? !!h.pcos : false, glp1: !!h.glp1
       },
       surgeryNote: h.surgery ? A.surgeryNote.trim() : "",
       medications: { has: A.medications.has, text: A.medications.has ? A.medications.text.trim() : "" },
@@ -1356,10 +2082,16 @@
     $("err").textContent = "";
 
     var answersPayload = payload();
+    var callData = { answers: answersPayload };
+    if (selectedSpecialist && selectedSpecialist.id) {
+      callData.specialistId = selectedSpecialist.id;
+      callData.assignmentMode = assignmentMode;
+    }
 
-    firebase.app().functions(REGION).httpsCallable("submitIntake")({ answers: answersPayload })
+    firebase.app().functions(REGION).httpsCallable("submitIntake")(callData)
       .then(function () {
         clearStoredDrafts();
+        clearQuickState();
         location.replace("/summary");
       })
       .catch(function (e) {
@@ -1420,6 +2152,7 @@
           answers: p,
           calc: calc,
           triage: tri,
+          intakeStage: "full",
           status: "received",
           consent: {
             terms: true,
@@ -1430,6 +2163,11 @@
           createdAt: now,
           updatedAt: now
         };
+        if (selectedSpecialist && selectedSpecialist.id) {
+          profileDoc.specialistId = selectedSpecialist.id;
+          profileDoc.assignmentMode = assignmentMode;
+          profileDoc.specialistSnapshot = specSnapshot(selectedSpecialist);
+        }
         writePromise = docRef.set(profileDoc);
       }
 
@@ -1502,7 +2240,16 @@
     setupQuickLoginEvents();
 
     var cfgPromise = loadConfig();
+    var specPromise = loadSpecialists();
+    var params = new URLSearchParams(location.search);
+    var wantEdit = params.get("edit") === "1";
+    var wantFull = params.get("stage") === "full";
     var begun = false;
+
+    if ($("btnAutoAssign")) $("btnAutoAssign").addEventListener("click", handleAutoAssign);
+    if ($("btnSpecSignIn")) $("btnSpecSignIn").addEventListener("click", openQuickLogin);
+    if ($("quickNext")) $("quickNext").addEventListener("click", onQuickNext);
+    if ($("quickBack")) $("quickBack").addEventListener("click", onQuickBack);
 
     Auth.onChange(function (u) {
       if (inlineAuthBusy) return;
@@ -1515,13 +2262,21 @@
       UID = u ? u.uid : null;
       updateHeaderAuthUI();
 
-      /* ١ — زائر جديد (غير مسجّل دخول): يفتح الاستمارة فوراً بدون إجباره على تسجيل الدخول أولاً */
+      /* ١ — زائر جديد (غير مسجّل دخول): يبدأ باختيار الأخصائي أولاً */
       if (!u) {
-        cfgPromise.then(function () {
-          startForm(null);
-          if (new URLSearchParams(location.search).get("edit") === "1") {
+        Promise.all([cfgPromise, specPromise]).then(function () {
+          if (wantEdit) {
+            startForm(null);
             openQuickLogin();
+            return;
           }
+          if (wantFull) {
+            restoreQuickState();
+            renderSpecBar("fullSpecBar", true);
+            startForm(null);
+            return;
+          }
+          openSpecialistPicker();
         }).catch(function (err) {
           console.error("[متوازي] فشل تحميل إعداد الاستمارة:", err);
           fail("تعذّر التحميل، حدّث الصفحة.");
@@ -1529,28 +2284,43 @@
         return;
       }
 
-      /* ٢ — مستخدم مسجّل دخول مسبقاً: نفحص إن كانت لديه استمارة سابقة لعرضها وإتاحة تعديلها */
+      /* ٢ — مستخدم مسجّل دخول مسبقاً: نفحص إن كانت لديه استمارة سابقة */
       Promise.all([
         cfgPromise,
+        specPromise,
         firebase.firestore().collection("profiles").doc(u.uid).get()
       ]).then(function (res) {
-        var snap = res[1];
+        var snap = res[2];
         if (snap.exists) {
           var p = snap.data() || {};
+          if (p.specialistSnapshot && p.specialistSnapshot.id) {
+            selectedSpecialist = p.specialistSnapshot;
+            assignmentMode = p.assignmentMode || "manual";
+          }
+          renderSpecBar("fullSpecBar", false);
+          if (wantFull && p.intakeStage === "quick") {
+            if (p.quickAnswers) {
+              Q = merge(blankQuick(), p.quickAnswers);
+              applyQuickAnswersToFullForm();
+            }
+            startForm(null);
+            return;
+          }
           var guestDraft = readDraft(GUEST_KEY);
-          if (guestDraft && hasMeaningfulAnswers(guestDraft.a) && new URLSearchParams(location.search).get("edit") !== "1") {
+          if (guestDraft && hasMeaningfulAnswers(guestDraft.a) && !wantEdit) {
             A = merge(blank(), guestDraft.a);
             showExistingIntakeChoiceCard(p);
           } else {
             loadExistingProfileForEdit(p);
           }
         } else {
-          startForm(null);
-          if (!A.name && u.displayName && !/@/.test(u.displayName)) {
-            A.name = u.displayName.trim();
-            save();
-            render();
+          if (wantFull) {
+            restoreQuickState();
+            renderSpecBar("fullSpecBar", true);
+            startForm(null);
+            return;
           }
+          openSpecialistPicker();
         }
       }).catch(function (err) {
         console.error("[متوازي] فشل تحميل الملف الشخصي:", err);

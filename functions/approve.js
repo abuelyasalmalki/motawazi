@@ -74,6 +74,7 @@ exports.approvePlan = onRequest(
 
     const data = snap.data() || {};
     const a = data.answers || {};
+    const spec = data.specialistSnapshot || null;
     const currentKcal = (data.calc && data.calc.kcal) || 1800;
 
     if (req.method === "GET") {
@@ -81,6 +82,7 @@ exports.approvePlan = onRequest(
       res.status(200).send(renderPage("مراجعة واعتماد الجدول", `
         <span class="pill">${already ? "معتمد مسبقاً ✓" : "بانتظار الاعتماد"}</span>
         <h1>اعتماد جدول: ${escHtml(a.name || "العميل")}</h1>
+        ${spec && spec.name ? `<p>الأخصائي المختار: <b>${escHtml(spec.name)}</b></p>` : ""}
         <p>الوزن الحالي: <b>${escHtml(a.weightKg)} كجم</b> · الطول: <b>${escHtml(a.heightCm)} سم</b> · العمر: <b>${escHtml(a.age)} سنة</b></p>
         <form method="POST" action="">
           <input type="hidden" name="uid" value="${escHtml(uid)}">
