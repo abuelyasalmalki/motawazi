@@ -32,7 +32,7 @@ beforeEach(async () => {
     const db = ctx.firestore();
     await setDoc(doc(db, "users/alice"), { name: "Alice", subscribed: false });
     await setDoc(doc(db, "profiles/alice"), {
-      uid: "alice", status: "received", calc: { kcal: 1800 }, triage: { flagged: false, reasons: [] }
+      uid: "alice", status: "received", calc: { kcal: 1800 }, triage: { flagged: true, reasons: ["diabetes"] }
     });
     await setDoc(doc(db, "weights/alice/entries/intake"), { weightKg: 80, source: "intake" });
     await setDoc(doc(db, "orders/o1"), { uid: "alice", status: "pending" });
