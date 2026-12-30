@@ -657,16 +657,22 @@
             renderSpecBar("fullSpecBar", true);
             startForm(null);
           } else {
+            var targetPayUrl = "/account?pay=" + encodeURIComponent(p.key) + "#plans";
             if (UID && window.firebase && firebase.app) {
+              btn.disabled = true;
+              btn.textContent = "جاري تحويلك للدفع الآمن…";
               firebase.app().functions(REGION).httpsCallable("submitQuickIntake")({
                 specialistId: selectedSpecialist ? selectedSpecialist.id : "",
                 assignmentMode: assignmentMode,
                 quickAnswers: Q
-              }).catch(function () {}).then(function () {
-                location.href = "/account#plans";
+              }).then(function () {
+                clearQuickState();
+                location.href = targetPayUrl;
+              }).catch(function () {
+                location.href = targetPayUrl;
               });
             } else {
-              location.href = "/account#plans";
+              location.href = "/login?next=" + encodeURIComponent(targetPayUrl);
             }
           }
         }

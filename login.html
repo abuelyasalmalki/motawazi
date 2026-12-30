@@ -258,9 +258,12 @@
 <script>
 (function () {
   var n = new URLSearchParams(location.search).get("next") || "";
-  if (n.indexOf("/start") === 0 && n.indexOf("edit=1") === -1) {
+  var isPayFlow = n.indexOf("pay=") !== -1;
+  if ((n.indexOf("/start") === 0 && n.indexOf("edit=1") === -1) || isPayFlow) {
     document.getElementById("title").textContent = "إنشاء حساب جديد";
-    document.getElementById("subtitle").textContent = "خطوة سريعة لحفظ استمارتك واستلام جدولك المتوازي";
+    document.getElementById("subtitle").textContent = isPayFlow
+      ? "خطوة سريعة لحفظ طلبك والانتقال لصفحة الدفع الآمنة"
+      : "خطوة سريعة لحفظ استمارتك واستلام جدولك المتوازي";
     document.getElementById("submit").textContent = "إنشاء الحساب والمتابعة";
     document.getElementById("nameRow").classList.remove("hidden");
     document.getElementById("pw").setAttribute("autocomplete", "new-password");

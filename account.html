@@ -554,7 +554,10 @@
     <!-- الباقات -->
     <section id="plans" style="margin-top:22px;">
       <h2 class="section-title">باقات الاشتراك</h2>
-      <p class="muted small" style="margin-bottom:18px">كل الباقات فيها جدول غذائي وجدول رياضي يمشون مع بعض، يراجعهم أخصائي تغذية ومدرب لياقة.</p>
+      <p class="muted small" style="margin-bottom:10px">كل الباقات فيها جدول غذائي وجدول رياضي يمشون مع بعض، يراجعهم أخصائي تغذية ومدرب لياقة.</p>
+      <p class="small" style="margin:0 0 18px; padding:9px 13px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; color:#334155; font-weight:700;">
+        🔒 دفع إلكتروني آمن عبر ميسر (مدى · Visa · Mastercard · Apple Pay · Google Pay) — بدون سحب أو تجديد تلقائي.
+      </p>
       <div id="planList"></div>
       <p class="msg" id="payMsg" role="status" aria-live="polite"></p>
     </section>
@@ -757,6 +760,7 @@
       var pr = document.createElement("p"); pr.className = "price";
       var b = document.createElement("button");
       b.className = "btn"; b.type = "button";
+      b.setAttribute("data-plan-btn", p.key);
 
       if (p.key === "starter") {
         pr.innerHTML = '<span style="color:var(--primary);">مجاناً</span> <small style="font-size:0.82rem; font-weight:700;">' + p.period + '</small>';
@@ -809,9 +813,9 @@
   function pay(key, btn) {
     if (paying) return;
     paying = true;
-    btn.disabled = true;
+    if (btn) btn.disabled = true;
     $("payMsg").className = "msg";
-    $("payMsg").textContent = "جاري تجهيز صفحة الدفع الآمنة…";
+    $("payMsg").textContent = "جاري تجهيز صفحة الدفع الآمنة عبر ميسر…";
     firebase.app().functions(REGION).httpsCallable("createPayment")({ plan: key })
       .then(function (r) {
         var url = r && r.data && r.data.url;
@@ -820,10 +824,10 @@
       })
       .catch(function (e) {
         paying = false;
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
         $("payMsg").className = "msg err";
         $("payMsg").textContent = (e && e.message && e.code && e.code !== "internal")
-          ? e.message : "بوابة الدفع الإلكتروني قيد التفعيل النهائي — للاشتراك الفوري في باقة المتابعة أو المكثفة تواصل معنا عبر الواتساب (0533848224).";
+          ? e.message : "تعذّر فتح صفحة الدفع حالياً — يرجى المحاولة مرة أخرى بعد لحظات، أو التواصل معنا عبر الواتساب (0533848224) للمساعدة.";
       });
   }
 
@@ -967,11 +971,56 @@
     return 0;
   }
 
+  var autoPayTriggered = false;
+
+  function trySyncGuestQuickIntake() {
+    try {
+      var raw = JSON.parse(sessionStorage.getItem("mtz_quick_state") || "null");
+      if (!raw || !raw.q || !raw.q.goal || !raw.q.sex) return Promise.resolve(false);
+      return firebase.app().functions(REGION).httpsCallable("submitQuickIntake")({
+        specialistId: (raw.spec && raw.spec.id) ? raw.spec.id : "",
+        assignmentMode: raw.mode === "auto" ? "auto" : "manual",
+        quickAnswers: raw.q
+      }).then(function () {
+        try { sessionStorage.removeItem("mtz_quick_state"); } catch (e) {}
+        return true;
+      }).catch(function () {
+        return false;
+      });
+    } catch (e) {
+      return Promise.resolve(false);
+    }
+  }
+
+  function maybeAutoStartPay() {
+    if (autoPayTriggered) return;
+    var wanted = new URLSearchParams(location.search).get("pay");
+    if (wanted !== "followup" && wanted !== "intensive") return;
+    autoPayTriggered = true;
+    history.replaceState(null, "", "/account#plans");
+    if (Auth.isSubscribed || !profileState.hasIntake) return;
+    var targetBtn = document.querySelector('[data-plan-btn="' + wanted + '"]');
+    if (targetBtn && !targetBtn.disabled) {
+      pay(wanted, targetBtn);
+    }
+  }
+
   function renderIntake(uid) {
     Promise.all([
       firebase.firestore().collection("profiles").doc(uid).get(),
       firebase.firestore().collection("weights").doc(uid).collection("entries").get().catch(function () { return null; })
     ]).then(function (res) {
+      if (!res[0].exists) {
+        return trySyncGuestQuickIntake().then(function (synced) {
+          if (!synced) return res;
+          return Promise.all([
+            firebase.firestore().collection("profiles").doc(uid).get(),
+            Promise.resolve(res[1])
+          ]);
+        });
+      }
+      return res;
+    }).then(function (res) {
       var snap = res[0];
       var wSnap = res[1];
       var btn = $("intakeBtn");
@@ -1108,6 +1157,7 @@
 
       renderSub();
       renderPlans();
+      maybeAutoStartPay();
     }).catch(function () {
       $("intakeText").textContent = "تعذّر تحميل حالة طلبك.";
     });

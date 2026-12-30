@@ -14,9 +14,9 @@
 
 const { defineSecret, defineString } = require("firebase-functions/params");
 
-/* أسرار ميسر لا تُسجَّل في البيان العام إلا عند تفعيل ENABLE_MOYASAR=true
-   حتى لا يفشل نشر دوال الاستمارة والاعتماد قبل تفعيل Secret Manager */
-const MOYASAR_ENABLED = process.env.ENABLE_MOYASAR === "true";
+/* أسرار ميسر مفعّلة افتراضيّاً في الإنتاج ووقت التشغيل في Cloud Run؛
+   ويمكن تجاوزها فقط عند ضبط ENABLE_MOYASAR=false صراحةً قبل إعداد Secret Manager */
+const MOYASAR_ENABLED = process.env.ENABLE_MOYASAR !== "false";
 const MOYASAR_SECRET_KEY = MOYASAR_ENABLED ? defineSecret("MOYASAR_SECRET_KEY") : { value: () => "" };
 const MOYASAR_WEBHOOK_TOKEN = MOYASAR_ENABLED ? defineSecret("MOYASAR_WEBHOOK_TOKEN") : { value: () => "" };
 
