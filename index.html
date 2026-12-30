@@ -194,6 +194,7 @@
       <nav class="nav" aria-label="التنقل الرئيسي">
         <ul class="nav__links">
           <li><a href="#philosophy" class="nav__link">ليش متوازي؟</a></li>
+          <li><a href="/specialists" class="nav__link">الأخصائيون 👨‍⚕️</a></li>
           <li><a href="/calories" class="nav__link">دليل السعرات 🍱</a></li>
           <li><a href="/calculator" class="nav__link">حاسبة السعرات 🧮</a></li>
           <li><a href="/stories" class="nav__link" style="color:var(--primary); font-weight:800;">قصص النجاح ⭐</a></li>
@@ -752,6 +753,82 @@
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم اختيار الأخصائي قبل الاستمارة -->
+    <section id="home-specialists" class="section section--alt" aria-labelledby="home-spec-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__badge">👨‍⚕️ اختر من يرافقك أولاً</span>
+          <h2 id="home-spec-title" class="section__title">اختر أخصائي التغذية بنفسك.. قبل ما تبدأ استمارتك</h2>
+          <p class="section__subtitle">تصفّح ملفات المختصين وتخصصاتهم وحالة توفرهم، وابدأ بتقييم سريع لا يأخذ دقيقة يوجّهك بصدق للمسار المجاني الآلي (للأصحاء) أو المتابعة الشخصية لحالتك.</p>
+        </header>
+
+        <div id="homeSpecGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px; max-width:860px; margin:0 auto 20px;">
+          <!-- أ. خالد المنصور -->
+          <article class="card" style="border-radius:22px; padding:20px; border:1.5px dashed #f59e0b; background:linear-gradient(180deg, #fffdf7 0%, #ffffff 100%); display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">
+                <a href="/specialist?id=demo_male" style="width:72px; height:72px; border-radius:18px; overflow:hidden; flex-shrink:0; border:2px solid #99f6e4; background:#f0fdfa; display:block;">
+                  <img src="/assets/specialist-male.jpg" alt="أ. خالد المنصور" loading="lazy" style="width:100%; height:100%; object-fit:cover;">
+                </a>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                    <span style="background:#fef3c7; border:1px solid #fcd34d; color:#92400e; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:999px;">نموذج عرض</span>
+                    <span style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:999px;">● متاح الآن</span>
+                  </div>
+                  <h3 style="font-size:1.12rem; font-weight:900; margin:0 0 2px;"><a href="/specialist?id=demo_male" style="color:inherit; text-decoration:none;">أ. خالد المنصور</a></h3>
+                  <p class="muted" style="margin:0; font-size:0.84rem; font-weight:700;">أخصائي تغذية علاجية وتنظيم وزن · خبرة 7 سنوات</p>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;">
+                <span style="background:#f1f5f9; color:#334155; font-size:0.76rem; font-weight:700; padding:3px 10px; border-radius:999px;">نزول الوزن المتدرج</span>
+                <span style="background:#f1f5f9; color:#334155; font-size:0.76rem; font-weight:700; padding:3px 10px; border-radius:999px;">مقاومة الإنسولين والسكري</span>
+                <span style="background:#f1f5f9; color:#334155; font-size:0.76rem; font-weight:700; padding:3px 10px; border-radius:999px;">تغذية نمط الحياة والدوام</span>
+              </div>
+              <p style="font-size:0.88rem; color:#475569; line-height:1.65; margin:0 0 14px;">متخصص في تصميم خطط نزول الوزن الواقعية من أكل البيت والمطاعم اليومية دون حرمان، مع مراعاة قراءات السكر والضغط وكسر ثبات الوزن.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <a href="/start?specialist=demo_male" class="btn btn--primary" style="width:100%; text-align:center; border-radius:13px;">خلّنا نبدأ — ما تأخذ دقيقة ←</a>
+              <a href="/specialist?id=demo_male" class="btn btn--ghost" style="width:100%; text-align:center; border-radius:13px; font-size:0.86rem;">عرض صفحة الأخصائي</a>
+            </div>
+          </article>
+
+          <!-- أ. نورة العتيبي -->
+          <article class="card" style="border-radius:22px; padding:20px; border:1.5px dashed #f59e0b; background:linear-gradient(180deg, #fffdf7 0%, #ffffff 100%); display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">
+                <a href="/specialist?id=demo_female" style="width:72px; height:72px; border-radius:18px; overflow:hidden; flex-shrink:0; border:2px solid #99f6e4; background:#f0fdfa; display:block;">
+                  <img src="/assets/specialist-female.jpg" alt="أ. نورة العتيبي" loading="lazy" style="width:100%; height:100%; object-fit:cover;">
+                </a>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                    <span style="background:#fef3c7; border:1px solid #fcd34d; color:#92400e; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:999px;">نموذج عرض</span>
+                    <span style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:999px;">● متاح الآن</span>
+                  </div>
+                  <h3 style="font-size:1.12rem; font-weight:900; margin:0 0 2px;"><a href="/specialist?id=demo_female" style="color:inherit; text-decoration:none;">أ. نورة العتيبي</a></h3>
+                  <p class="muted" style="margin:0; font-size:0.84rem; font-weight:700;">أخصائية تغذية علاجية وصحة المرأة · خبرة 6 سنوات</p>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;">
+                <span style="background:#f1f5f9; color:#334155; font-size:0.76rem; font-weight:700; padding:3px 10px; border-radius:999px;">نزول الوزن للنساء</span>
+                <span style="background:#f1f5f9; color:#334155; font-size:0.76rem; font-weight:700; padding:3px 10px; border-radius:999px;">الغدة الدرقية وتكيس المبايض</span>
+                <span style="background:#f1f5f9; color:#334155; font-size:0.76rem; font-weight:700; padding:3px 10px; border-radius:999px;">التغذية أثناء الحمل والرضاعة</span>
+              </div>
+              <p style="font-size:0.88rem; color:#475569; line-height:1.65; margin:0 0 14px;">متخصصة في تغذية المرأة وتوازن الهرمونات ونزول الوزن الآمن لحالات خمول الغدة الدرقية وتكيس المبايض وما بعد الولادة.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <a href="/start?specialist=demo_female" class="btn btn--primary" style="width:100%; text-align:center; border-radius:13px;">خلّنا نبدأ — ما تأخذ دقيقة ←</a>
+              <a href="/specialist?id=demo_female" class="btn btn--ghost" style="width:100%; text-align:center; border-radius:13px; font-size:0.86rem;">عرض صفحة الأخصائية</a>
+            </div>
+          </article>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="/specialists" class="btn btn--outline" style="border-radius:14px;">تصفّح دليل الأخصائيين الكامل ←</a>
+          <a href="/start?mode=auto" class="btn btn--ghost" style="border-radius:14px;">✨ أو اختر التوزيع التلقائي</a>
         </div>
       </div>
     </section>
@@ -1656,6 +1733,61 @@
           applyMemberUI(arFirst, true, isApp);
         }).catch(function () {});
       });
+
+      /* تحديث قسم الأخصائيين في الرئيسية تلقائياً من Firestore فور إضافة أو تعديل أخصائيين حقيقيين */
+      var homeSpecGrid = document.getElementById("homeSpecGrid");
+      if (homeSpecGrid && window.firebase && firebase.firestore) {
+        firebase.firestore().collection("specialists").get().then(function (snap) {
+          if (!snap || snap.empty) return;
+          var list = snap.docs
+            .map(function (d) { return Object.assign({ id: d.id }, d.data() || {}); })
+            .filter(function (s) { return s.hidden !== true; })
+            .sort(function (a, b) { return Number(a.sortOrder || 100) - Number(b.sortOrder || 100); })
+            .slice(0, 4);
+          if (!list.length) return;
+          var escH = function (v) {
+            return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+          };
+          homeSpecGrid.innerHTML = list.map(function (s) {
+            var isDemo = s.is_demo === true;
+            var max = Number(s.maxActiveCases);
+            var full = isFinite(max) && max > 0 && Number(s.activeCasesCount || 0) >= max;
+            var accepting = s.isAvailable === true && !full;
+            var pUrl = "/specialist?id=" + encodeURIComponent(s.id);
+            var sUrl = "/start?specialist=" + encodeURIComponent(s.id);
+            var tags = (Array.isArray(s.specialties) ? s.specialties : []).map(function (t) {
+              return '<span style="background:#f1f5f9; color:#334155; font-size:0.76rem; font-weight:700; padding:3px 10px; border-radius:999px;">' + escH(t) + '</span>';
+            }).join("");
+            return (
+              '<article class="card" style="border-radius:22px; padding:20px; ' + (isDemo ? 'border:1.5px dashed #f59e0b; background:linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);' : '') + ' display:flex; flex-direction:column; justify-content:space-between;">' +
+                '<div>' +
+                  '<div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">' +
+                    '<a href="' + escH(pUrl) + '" style="width:72px; height:72px; border-radius:18px; overflow:hidden; flex-shrink:0; border:2px solid #99f6e4; background:#f0fdfa; display:flex; align-items:center; justify-content:center;">' +
+                      (s.avatarUrl ? '<img src="' + escH(s.avatarUrl) + '" alt="' + escH(s.name) + '" loading="lazy" style="width:100%; height:100%; object-fit:cover;">' : '<span style="font-size:1.8rem;">' + (s.gender === "female" ? "👩‍⚕️" : "👨‍⚕️") + '</span>') +
+                    '</a>' +
+                    '<div style="flex:1; min-width:0;">' +
+                      '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">' +
+                        (isDemo ? '<span style="background:#fef3c7; border:1px solid #fcd34d; color:#92400e; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:999px;">نموذج عرض</span>' : '') +
+                        '<span style="background:' + (accepting ? '#ecfdf5; border:1px solid #a7f3d0; color:#065f46;' : '#fee2e2; border:1px solid #fecaca; color:#991b1b;') + ' font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:999px;">● ' + (accepting ? "متاح الآن" : (full ? "مكتمل حالياً" : "غير متاح")) + '</span>' +
+                      '</div>' +
+                      '<h3 style="font-size:1.12rem; font-weight:900; margin:0 0 2px;"><a href="' + escH(pUrl) + '" style="color:inherit; text-decoration:none;">' + escH(s.name) + '</a></h3>' +
+                      '<p class="muted" style="margin:0; font-size:0.84rem; font-weight:700;">' + escH(s.title || "أخصائي تغذية") + (Number(s.yearsExp) > 0 ? ' · خبرة ' + Number(s.yearsExp) + ' سنوات' : '') + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div style="display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;">' + tags + '</div>' +
+                  '<p style="font-size:0.88rem; color:#475569; line-height:1.65; margin:0 0 14px;">' + escH(s.bio || "") + '</p>' +
+                '</div>' +
+                '<div style="display:flex; flex-direction:column; gap:8px;">' +
+                  (accepting
+                    ? '<a href="' + escH(sUrl) + '" class="btn btn--primary" style="width:100%; text-align:center; border-radius:13px;">خلّنا نبدأ — ما تأخذ دقيقة ←</a>'
+                    : '<button type="button" class="btn" disabled style="width:100%; border-radius:13px; background:#cbd5e1; color:#475569;">' + (full ? "مكتمل — لا يقبل حالات جديدة" : "غير متاح حالياً") + '</button>') +
+                  '<a href="' + escH(pUrl) + '" class="btn btn--ghost" style="width:100%; text-align:center; border-radius:13px; font-size:0.86rem;">عرض صفحة الأخصائي</a>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join("");
+        }).catch(function () {});
+      }
     });
   </script>
 </body>

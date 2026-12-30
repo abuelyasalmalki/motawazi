@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=20261126d">
 <style>
-  .prof-wrap { max-width: 660px; margin: 0 auto; padding: 24px 16px 64px; }
+  .prof-wrap { max-width: 660px; margin: 0 auto; padding: 24px 16px 104px; }
   .prof-back { display: inline-flex; align-items: center; gap: 6px; color: var(--primary-dark); font-weight: 800; font-size: 0.88rem; text-decoration: none; margin-bottom: 14px; }
   .prof-card {
     background: #ffffff;
@@ -65,6 +65,58 @@
   .prof-steps { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
   .prof-step { display: flex; gap: 10px; align-items: flex-start; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; }
   .prof-step-num { width: 26px; height: 26px; border-radius: 50%; background: #0f766e; color: #fff; font-weight: 900; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .prof-sticky-bar {
+    position: fixed;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1.5px solid #ccfbf1;
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .prof-sticky-inner {
+    max-width: 660px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .prof-sticky-who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .prof-sticky-who img {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1.5px solid #5eead4;
+    flex-shrink: 0;
+  }
+  .prof-demo-recruit {
+    background: #f8fafc;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.86rem;
+    color: #334155;
+  }
 </style>
 </head>
 <body class="app">
@@ -202,7 +254,27 @@
           '<div class="prof-step"><span class="prof-step-num">2</span><div><strong>اختيار الباقة المناسبة لحالتك</strong><div class="muted small">انطلاقة مجانية آلية للأصحاء، أو مراجعة شخصية ومتابعة أسبوعية مع ' + esc(s.name) + ' للحالات الصحية ومن يرغب بالمتابعة.</div></div></div>' +
           '<div class="prof-step"><span class="prof-step-num">3</span><div><strong>استلام جدولك الغذائي والرياضي المتوازي</strong><div class="muted small">وجبات من أكل بيتك مع زر «بدّل» ومسار تمارين مصوّر آمن للمفاصل.</div></div></div>' +
         '</div>' +
-      '</section>';
+      '</section>' +
+      (isDemo ? (
+        '<div class="prof-demo-recruit">' +
+          '<div><strong>🩺 هل أنت أخصائي تغذية مرخّص؟</strong><div class="muted small">هذا نموذج عرض يوضّح كيف يظهر ملفك الشخصي لعملائك في متوازي.</div></div>' +
+          '<a href="https://wa.me/966533848224?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A/%D8%A3%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%AA%D8%BA%D8%B0%D9%8A%D8%A9%20%D9%85%D8%B1%D8%AE%D8%B5%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%84%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%AA%D9%88%D8%A7%D8%B2%D9%8A" target="_blank" rel="noopener noreferrer" class="btn btn--outline" style="border-radius:12px; padding:8px 14px; font-size:0.84rem; margin-top:0; text-decoration:none;">انضم كأخصائي ←</a>' +
+        '</div>'
+      ) : '') +
+      '<div class="prof-sticky-bar">' +
+        '<div class="prof-sticky-inner">' +
+          '<div class="prof-sticky-who">' +
+            (s.avatarUrl ? '<img src="' + esc(s.avatarUrl) + '" alt="' + esc(s.name) + '">' : '') +
+            '<div style="min-width:0;">' +
+              '<strong style="display:block; font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(s.name) + '</strong>' +
+              '<span style="font-size:0.75rem; color:' + (accepting ? '#059669' : '#991b1b') + '; font-weight:800;">● ' + esc(stLabel) + '</span>' +
+            '</div>' +
+          '</div>' +
+          (accepting
+            ? '<a href="' + esc(startUrl) + '" class="btn" style="border-radius:12px; padding:10px 16px; font-size:0.88rem; white-space:nowrap; margin-top:0; text-decoration:none;">خلّنا نبدأ ←</a>'
+            : '<button type="button" class="btn" disabled style="border-radius:12px; padding:10px 14px; font-size:0.84rem; background:#cbd5e1; color:#475569;">مكتمل</button>') +
+        '</div>' +
+      '</div>';
   }
 
   function load() {

@@ -38,7 +38,7 @@ const DEMO_SPECIALISTS = Object.freeze([
     name: "أ. نورة العتيبي",
     gender: "female",
     title: "أخصائية تغذية علاجية وصحة المرأة",
-    avatarUrl: "/assets/specialist-female.svg",
+    avatarUrl: "/assets/specialist-female.jpg",
     yearsExp: 6,
     specialties: ["نزول الوزن للنساء", "الغدة الدرقية وتكيس المبايض", "التغذية أثناء الحمل والرضاعة"],
     bio: "متخصصة في تغذية المرأة وتوازن الهرمونات ونزول الوزن الآمن لحالات خمول الغدة الدرقية وتكيس المبايض وما بعد الولادة.",

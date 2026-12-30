@@ -120,7 +120,67 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .dir-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -10px rgba(15, 118, 110, 0.14);
+    border-color: #5eead4;
+  }
+  .live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    margin-left: 5px;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  }
+  .recruit-card {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 24px 22px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.3);
+  }
+  .recruit-card h2 {
+    margin: 0 0 6px;
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: #ffffff;
+  }
+  .recruit-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    line-height: 1.65;
+    max-width: 500px;
+  }
+  .btn-recruit-wa {
+    background: #10b981;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 12px 20px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .btn-recruit-wa:hover {
+    background: #059669;
+    color: #ffffff;
+    transform: translateY(-1px);
   }
   .dir-card.is-demo { border-style: dashed; border-color: #f59e0b; background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%); }
   .dir-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
@@ -185,6 +245,18 @@
   <div id="dirGrid" class="dir-grid" aria-live="polite">
     <div class="card" style="text-align:center; padding:28px;">جاري تحميل قائمة الأخصائيين…</div>
   </div>
+
+  <!-- بطاقة استقطاب الأخصائيين المرخّصين -->
+  <section class="recruit-card" aria-label="انضمام أخصائيي التغذية">
+    <div>
+      <span style="display:inline-block; background:rgba(94,234,212,0.16); border:1px solid rgba(94,234,212,0.35); color:#5eead4; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:8px;">🩺 للأخصائيين والأخصائيات المرخّصين</span>
+      <h2>هل أنت أخصائي تغذية مرخّص؟ انضم لفريق متوازي</h2>
+      <p>هكذا سيظهر ملفك الاحترافي أمام المشتركين وتبدأ رحلة العميل باسمك ورسالتك منذ اللحظة الأولى، مع نظام ذكي يجهّز الحسابات الأولية ويوفر وقتك للحالات التي تحتاج خبرتك.</p>
+    </div>
+    <a class="btn-recruit-wa" href="https://wa.me/966533848224?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A/%D8%A3%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%AA%D8%BA%D8%B0%D9%8A%D8%A9%20%D9%85%D8%B1%D8%AE%D8%B5%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%84%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%AA%D9%88%D8%A7%D8%B2%D9%8A" target="_blank" rel="noopener noreferrer">
+      <span>💬 تواصل للانضمام كأخصائي</span>
+    </a>
+  </section>
 
   <section class="info-section">
     <h2>لماذا تبدأ رحلة نزول الوزن باختيار أخصائي التغذية أولاً؟</h2>
@@ -277,7 +349,7 @@
               '<div style="flex:1; min-width:0;">' +
                 '<div class="dir-badges">' +
                   (isDemo ? '<span class="dir-badge dir-badge--demo">نموذج عرض</span>' : '') +
-                  '<span class="' + stCls + '">' + esc(stLabel) + '</span>' +
+                  '<span class="' + stCls + '">' + (accepting ? '<span class="live-dot"></span>' : '') + esc(stLabel) + '</span>' +
                 '</div>' +
                 '<h2 class="dir-name"><a href="' + esc(pUrl) + '">' + esc(s.name) + '</a></h2>' +
                 '<p class="dir-title">' + esc(s.title || "أخصائي تغذية") + (Number(s.yearsExp) > 0 ? ' · خبرة ' + Number(s.yearsExp) + ' سنوات' : '') + ratingTxt + '</p>' +

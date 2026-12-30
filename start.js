@@ -389,25 +389,29 @@
       backBtn.classList.add("hidden");
       nextBtn.textContent = "خلّنا نبدأ — ما تأخذ دقيقة ←";
       var sp = selectedSpecialist || { name: "أخصائي التغذية", welcomeMessage: "أهلاً بك! خلّنا نمر على تقييم سريع لتحديد المسار الأنسب لك." };
-      body.appendChild(el("div", { class: "spec-card-top", style: "margin-bottom:8px;" }, [
+      var avWrap = el("div", { class: "welcome-avatar-wrap" }, [
         avatarNode(sp),
+        el("span", { class: "welcome-online-dot", title: "متاح الآن" })
+      ]);
+      body.appendChild(el("div", { class: "spec-card-top", style: "margin-bottom:6px; align-items:center;" }, [
+        avWrap,
         el("div", { class: "spec-meta" }, [
           el("div", { class: "spec-name-row" }, [
-            el("h1", { class: "step-title", style: "margin:0; font-size:1.18rem;", text: sp.name }),
+            el("h1", { class: "step-title", style: "margin:0; font-size:1.2rem;", text: sp.name }),
             sp.is_demo ? el("span", { class: "spec-badge spec-badge--demo", text: "نموذج عرض" }) : null
           ]),
-          el("p", { class: "spec-title", style: "margin:2px 0 0;", text: sp.title || "أخصائي تغذية" })
+          el("p", { class: "spec-title", style: "margin:2px 0 0;", text: (sp.title || "أخصائي تغذية") + (sp.yearsExp ? " · خبرة " + sp.yearsExp + " سنوات" : "") })
         ])
       ]));
       body.appendChild(el("div", {
         class: "welcome-bubble",
-        text: sp.welcomeMessage || "أهلاً بك! يسعدني مرافقتك. سأطرح عليك الآن 5 أسئلة قصيرة لنحدد المسار الأنسب لك."
+        text: "«" + (sp.welcomeMessage || "أهلاً بك! يسعدني مرافقتك. خلّنا نبدأ بتقييم سريع لنحدد المسار الأنسب لك.") + "»"
       }));
-      body.appendChild(el("p", {
-        class: "muted small",
-        style: "margin:0;",
-        text: "الأسئلة تستغرق أقل من دقيقة واحدة فقط، وإجاباتك تبقى سرية."
-      }));
+      body.appendChild(el("div", { class: "welcome-trust-strip" }, [
+        el("span", { class: "welcome-trust-pill", text: "⏱️ أقل من 60 ثانية" }),
+        el("span", { class: "welcome-trust-pill", text: "🔒 إجاباتك سرية تماماً" }),
+        el("span", { class: "welcome-trust-pill", text: "✨ بدون بطاقة بنكية للبدء" })
+      ]));
       return;
     }
 

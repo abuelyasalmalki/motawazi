@@ -560,15 +560,48 @@
     color: var(--text-muted);
   }
   .welcome-bubble {
+    position: relative;
     background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
-    border: 1.5px solid #99f6e4;
-    border-radius: 18px;
-    padding: 18px;
-    margin: 12px 0 18px;
-    line-height: 1.75;
+    border: 1.5px solid #5eead4;
+    border-radius: 20px;
+    border-top-right-radius: 6px;
+    padding: 18px 20px;
+    margin: 14px 0 14px;
+    line-height: 1.8;
     font-size: 0.98rem;
     color: #0f172a;
     font-weight: 600;
+    box-shadow: 0 8px 22px -12px rgba(15, 118, 110, 0.25);
+  }
+  .welcome-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .welcome-online-dot {
+    position: absolute;
+    bottom: -2px;
+    left: -2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  }
+  .welcome-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .welcome-trust-pill {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 0.78rem;
+    font-weight: 700;
   }
   .quick-cond-grid {
     display: flex;
@@ -831,6 +864,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-functions-compat.js"></script>
 <script src="/firebase-config.js"></script>
 <script src="/auth.js"></script>
-<script src="/start.js?v=20261229_spec2"></script>
+<script src="/start.js?v=20261229_spec3"></script>
 </body>
 </html>
