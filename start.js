@@ -90,14 +90,16 @@
 
   function specSnapshot(spec) {
     if (!spec) return null;
+    var sid = String(spec.id || "");
+    var isActivatedBuiltin = (sid === "demo_male" || sid === "demo_female");
     return {
-      id: String(spec.id || ""),
+      id: sid,
       name: String(spec.name || ""),
       gender: spec.gender === "female" ? "female" : "male",
       title: String(spec.title || ""),
       avatarUrl: String(spec.avatarUrl || ""),
       yearsExp: Number.isFinite(Number(spec.yearsExp)) ? Number(spec.yearsExp) : null,
-      is_demo: spec.is_demo === true,
+      is_demo: isActivatedBuiltin ? false : (spec.is_demo === true),
       welcomeMessage: String(spec.welcomeMessage || "")
     };
   }
@@ -117,7 +119,7 @@
     try {
       var raw = JSON.parse(sessionStorage.getItem(QUICK_KEY) || "null");
       if (!raw) return false;
-      if (raw.spec && raw.spec.id) selectedSpecialist = raw.spec;
+      if (raw.spec && raw.spec.id) selectedSpecialist = specSnapshot(raw.spec);
       if (raw.mode === "auto" || raw.mode === "manual") assignmentMode = raw.mode;
       if (raw.q && typeof raw.q === "object") Q = merge(blankQuick(), raw.q);
       if (typeof raw.step === "number") quickStep = raw.step;

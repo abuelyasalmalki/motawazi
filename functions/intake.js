@@ -44,7 +44,9 @@ async function resolveSpecialistSelection(db, opts) {
 
   if (mode === "auto") {
     const snap = await db.collection("specialists").get();
-    const list = snap.docs.map((d) => Object.assign({ id: d.id }, d.data() || {}));
+    const list = snap.empty
+      ? Spec.DEMO_SPECIALISTS.slice()
+      : snap.docs.map((d) => Object.assign({ id: d.id }, d.data() || {}));
     const picked = Spec.pickAutoSpecialist(list, {
       allowDemo: false,
       preferredGender: opts.preferredGender || null

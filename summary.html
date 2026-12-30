@@ -539,7 +539,9 @@
   function render(p, wSnap) {
     var specCard = $("specialistCard");
     if (specCard && p.specialistSnapshot && p.specialistSnapshot.name) {
-      var sp = p.specialistSnapshot;
+      var sp = (p.specialistSnapshot.id === "demo_male" || p.specialistSnapshot.id === "demo_female")
+        ? Object.assign({}, p.specialistSnapshot, { is_demo: false })
+        : p.specialistSnapshot;
       specCard.classList.remove("hidden");
       $("specCardName").textContent = sp.name;
       $("specCardTitle").textContent = (p.assignmentMode === "auto" ? "توزيع تلقائي · " : "الأخصائي المختار · ") + (sp.title || "أخصائي تغذية");

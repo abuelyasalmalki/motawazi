@@ -28,7 +28,7 @@ const DEMO_SPECIALISTS = Object.freeze([
     isAvailable: true,
     maxActiveCases: 20,
     activeCasesCount: 0,
-    is_demo: true,
+    is_demo: false,
     hidden: false,
     sortOrder: 901
   }),
@@ -48,7 +48,7 @@ const DEMO_SPECIALISTS = Object.freeze([
     isAvailable: true,
     maxActiveCases: 20,
     activeCasesCount: 0,
-    is_demo: true,
+    is_demo: false,
     hidden: false,
     sortOrder: 902
   })

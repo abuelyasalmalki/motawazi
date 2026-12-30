@@ -423,10 +423,10 @@ ok("إيميل الاستمارة يتضمن زر الاعتماد وزر الو
 const Spec = require("./specialists");
 
 group("١٨ · الأخصائيون والتوزيع التلقائي والعيّنات التجريبية");
-eq("عيّنتان تجريبيتان جاهزتان للعرض", Spec.DEMO_SPECIALISTS.length, 2);
-ok("العيّنتان تحملان is_demo: true بدون تقييمات وهمية",
-   Spec.DEMO_SPECIALISTS.every((s) => s.is_demo === true && s.rating === null && s.ratingCount === 0));
-ok("العيّنتان تمثلان أخصائياً وأخصائية بأسماء وصور واضحة و is_demo: true",
+eq("أخصائيان معتمدان مفعّلان في القائمة الافتراضية", Spec.DEMO_SPECIALISTS.length, 2);
+ok("الأخصائيان مفعّلان للدفع الفعلي (is_demo: false) بدون تقييمات وهمية",
+   Spec.DEMO_SPECIALISTS.every((s) => s.is_demo === false && s.rating === null && s.ratingCount === 0));
+ok("الأخصائيان يمثلان أخصائياً وأخصائية بأسماء وصور واضحة",
    Spec.DEMO_SPECIALISTS.some((s) => s.gender === "male" && s.name.length > 3 && !!s.avatarUrl) &&
    Spec.DEMO_SPECIALISTS.some((s) => s.gender === "female" && s.name.length > 3 && !!s.avatarUrl));
 

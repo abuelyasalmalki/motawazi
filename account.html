@@ -1031,6 +1031,9 @@
         var data = snap.data();
         var specCard = $("selectedSpecialistCard");
         var specSnap = data.specialistSnapshot || null;
+        if (specSnap && (specSnap.id === "demo_male" || specSnap.id === "demo_female")) {
+          specSnap = Object.assign({}, specSnap, { is_demo: false });
+        }
         if (specCard && specSnap && specSnap.name) {
           specCard.classList.remove("hidden");
           $("accSpecName").textContent = specSnap.name;

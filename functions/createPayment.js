@@ -105,6 +105,13 @@ exports.createPayment = onCall(
       logger.warn("تعذّر قراءة ملف العميل للتحقق من الأخصائي", { uid: uid, err: String((e && e.message) || e) });
     }
 
+    if (specialistId) {
+      const builtin = Spec.DEMO_SPECIALISTS.find((d) => d.id === String(specialistId));
+      if (builtin && builtin.is_demo !== true && specialistSnapshot && specialistSnapshot.is_demo === true) {
+        specialistSnapshot = Spec.toSpecialistSnapshot(builtin);
+      }
+    }
+
     if (specialistSnapshot && specialistSnapshot.is_demo === true) {
       throw new HttpsError(
         "failed-precondition",
