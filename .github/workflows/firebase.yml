@@ -63,7 +63,7 @@ jobs:
       - name: التحقق من الإعداد
         id: cfg
         env:
-          PROJECT: ${{ vars.FIREBASE_PROJECT_ID }}
+          PROJECT: ${{ vars.FIREBASE_PROJECT_ID || 'motawazi-prod' }}
           HAS_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
         run: |
           if [ -z "$PROJECT" ] || [ "$HAS_SA" != "true" ]; then
@@ -95,7 +95,7 @@ jobs:
         id: moyasar
         if: steps.cfg.outputs.ready == 'true'
         env:
-          PROJECT: ${{ vars.FIREBASE_PROJECT_ID }}
+          PROJECT: ${{ vars.FIREBASE_PROJECT_ID || 'motawazi-prod' }}
           RAW_SK: ${{ secrets.MOYASAR_SECRET_KEY }}
           RAW_WH: ${{ secrets.MOYASAR_WEBHOOK_TOKEN }}
           IN_GCP: ${{ vars.MOYASAR_SECRETS_IN_GCP }}
@@ -121,7 +121,7 @@ jobs:
       - name: النشر
         if: steps.cfg.outputs.ready == 'true'
         env:
-          PROJECT: ${{ vars.FIREBASE_PROJECT_ID }}
+          PROJECT: ${{ vars.FIREBASE_PROJECT_ID || 'motawazi-prod' }}
           PAYMENT_READY: ${{ steps.moyasar.outputs.payment_ready }}
         run: |
           if [ "$PAYMENT_READY" = "true" ]; then
