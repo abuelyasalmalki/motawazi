@@ -123,7 +123,18 @@ jobs:
         env:
           PROJECT: ${{ vars.FIREBASE_PROJECT_ID || 'motawazi-prod' }}
           PAYMENT_READY: ${{ steps.moyasar.outputs.payment_ready }}
+          SITE_ORIGIN_VAL: ${{ vars.SITE_ORIGIN || 'https://motawazi.com' }}
+          NOTIFY_EMAIL_VAL: ${{ vars.NOTIFY_EMAIL || 'abuelyasalmalki@gmail.com' }}
+          RESEND_API_KEY_VAL: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM_VAL: ${{ vars.RESEND_FROM || 'متوازي <onboarding@resend.dev>' }}
         run: |
+          cat <<EOF > functions/.env
+          SITE_ORIGIN="${SITE_ORIGIN_VAL}"
+          NOTIFY_EMAIL="${NOTIFY_EMAIL_VAL}"
+          RESEND_API_KEY="${RESEND_API_KEY_VAL}"
+          RESEND_FROM="${RESEND_FROM_VAL}"
+          EOF
+
           if [ "$PAYMENT_READY" = "true" ]; then
             TARGETS="$FULL_DEPLOY_TARGETS"
             export ENABLE_MOYASAR="true"
@@ -132,10 +143,19 @@ jobs:
             export ENABLE_MOYASAR="false"
           fi
 
+          set +e
           npx --yes firebase-tools@15 deploy \
             --only "$TARGETS" \
             --project "$PROJECT" \
-            --non-interactive --force
+            --non-interactive --force 2>&1 | tee /tmp/fb_deploy.log
+          DEPLOY_CODE=${PIPESTATUS[0]}
+          set -e
+
+          if [ "$DEPLOY_CODE" -ne 0 ]; then
+            ERR_TAIL="$(tail -n 20 /tmp/fb_deploy.log | tr '\n' ' ')"
+            echo "::error::فشل أمر النشر: ${ERR_TAIL}"
+            exit "$DEPLOY_CODE"
+          fi
 
           if [ "$PAYMENT_READY" = "true" ]; then
             {
