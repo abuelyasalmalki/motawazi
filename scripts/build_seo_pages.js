@@ -2084,9 +2084,8 @@ ${personJsonLd}
     <div style="display:flex;flex-wrap:wrap;gap:7px;margin:14px 0;">${tagsHtml}</div>
     <p style="line-height:1.75;color:#334155;font-size:0.94rem;">${esc(s.bio || "")}</p>
     ${s.welcomeMessage ? `<div style="background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:18px;padding:16px 18px;margin:16px 0;line-height:1.75;font-weight:600;">${esc(s.welcomeMessage)}</div>` : ""}
-    <a href="${esc(startUrl)}" class="btn" style="display:block;width:100%;box-sizing:border-box;text-align:center;border-radius:14px;font-size:1.02rem;padding:14px 18px;text-decoration:none;margin-top:10px;">خلّنا نبدأ — ما تأخذ دقيقة ←</a>
+    <a href="${esc(startUrl)}" class="btn" style="display:block;width:100%;box-sizing:border-box;text-align:center;border-radius:14px;font-size:1.02rem;padding:14px 18px;text-decoration:none;margin-top:10px;">${s.gender === "female" ? "ابدأ جدولك معها ←" : "ابدأ جدولك معه ←"}</a>
   </article>
-  ${isDemo ? `<div style="background:#f8fafc;border:1.5px dashed #94a3b8;border-radius:18px;padding:16px 18px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:0.86rem;color:#334155;"><div><strong>🩺 هل أنت أخصائي تغذية مرخّص؟</strong><div class="muted small">هذا نموذج عرض يوضّح كيف يظهر ملفك الشخصي لعملائك في متوازي.</div></div><a href="https://wa.me/966533848224?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A/%D8%A3%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%AA%D8%BA%D8%B0%D9%8A%D8%A9%20%D9%85%D8%B1%D8%AE%D8%B5%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%84%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%AA%D9%88%D8%A7%D8%B2%D9%8A" target="_blank" rel="noopener noreferrer" class="btn btn--outline" style="border-radius:12px;padding:8px 14px;font-size:0.84rem;margin-top:0;text-decoration:none;">انضم كأخصائي ←</a></div>` : ""}
   <p class="disclaimer">النتائج تختلف من شخص لآخر حسب الالتزام والحالة الصحية.</p>
 </main>
 </body>

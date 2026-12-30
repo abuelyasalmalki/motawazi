@@ -259,7 +259,7 @@
 
         var btnLabel = !accepting
           ? (full ? "مكتمل — لا يقبل حالات جديدة" : "غير متاح حالياً")
-          : "خلّنا نبدأ — ما تأخذ دقيقة ←";
+          : (s.gender === "female" ? "ابدأ جدولك معها ←" : "ابدأ جدولك معه ←");
 
         var btn = el("button", {
           type: "button",
@@ -387,7 +387,7 @@
       pct.textContent = "";
       bar.style.width = "10%";
       backBtn.classList.add("hidden");
-      nextBtn.textContent = "خلّنا نبدأ — ما تأخذ دقيقة ←";
+      nextBtn.textContent = "ابدأ تفصيل جدولك ←";
       var sp = selectedSpecialist || { name: "أخصائي التغذية", welcomeMessage: "أهلاً بك! خلّنا نمر على تقييم سريع لتحديد المسار الأنسب لك." };
       var avWrap = el("div", { class: "welcome-avatar-wrap" }, [
         avatarNode(sp),
@@ -408,7 +408,6 @@
         text: "«" + (sp.welcomeMessage || "أهلاً بك! يسعدني مرافقتك. خلّنا نبدأ بتقييم سريع لنحدد المسار الأنسب لك.") + "»"
       }));
       body.appendChild(el("div", { class: "welcome-trust-strip" }, [
-        el("span", { class: "welcome-trust-pill", text: "⏱️ أقل من 60 ثانية" }),
         el("span", { class: "welcome-trust-pill", text: "🔒 إجاباتك سرية تماماً" }),
         el("span", { class: "welcome-trust-pill", text: "✨ بدون بطاقة بنكية للبدء" })
       ]));
