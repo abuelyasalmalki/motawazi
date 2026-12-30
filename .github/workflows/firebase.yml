@@ -24,10 +24,9 @@ permissions:
   contents: read
 
 env:
-  # ما يُنشر. دوال الدفع (createPayment، moyasarWebhook) خارج القائمة حتى
-  # تُضبط أسرار ميسر في Secret Manager — بدونها يفشل نشرها.
-  # عند تجهيز الدفع: "firestore,functions"
-  DEPLOY_TARGETS: "firestore,functions:submitIntake,functions:submitQuickIntake,functions:approvePlan"
+  # أهداف النشر الكاملة عند ضبط أسرار ميسر، والاحتياطية قبل ضبطها
+  FULL_DEPLOY_TARGETS: "firestore,functions"
+  BASE_DEPLOY_TARGETS: "firestore,functions:submitIntake,functions:submitQuickIntake,functions:approvePlan"
 
 jobs:
   test:
@@ -64,7 +63,7 @@ jobs:
       - name: التحقق من الإعداد
         id: cfg
         env:
-          PROJECT: ${{ vars.FIREBASE_PROJECT_ID }}
+          PROJECT: ${{ vars.FIREBASE_PROJECT_ID || 'motawazi-prod' }}
           HAS_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
         run: |
           if [ -z "$PROJECT" ] || [ "$HAS_SA" != "true" ]; then
@@ -92,12 +91,60 @@ jobs:
         with:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
 
+      - name: مزامنة أسرار ميسر في Secret Manager (عند توفّرها في GitHub Secrets)
+        id: moyasar
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          PROJECT: ${{ vars.FIREBASE_PROJECT_ID || 'motawazi-prod' }}
+          RAW_SK: ${{ secrets.MOYASAR_SECRET_KEY }}
+          RAW_WH: ${{ secrets.MOYASAR_WEBHOOK_TOKEN }}
+          IN_GCP: ${{ vars.MOYASAR_SECRETS_IN_GCP }}
+        run: |
+          CLEAN_SK="$(printf '%s' "$RAW_SK" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          CLEAN_WH="$(printf '%s' "$RAW_WH" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+
+          if [ -n "$CLEAN_SK" ] && [ -n "$CLEAN_WH" ]; then
+            echo "مزامنة MOYASAR_SECRET_KEY و MOYASAR_WEBHOOK_TOKEN مع Google Secret Manager..."
+            printf '%s' "$CLEAN_SK" | npx --yes firebase-tools@15 functions:secrets:set MOYASAR_SECRET_KEY \
+              --data-file - --project "$PROJECT" --non-interactive --force
+            printf '%s' "$CLEAN_WH" | npx --yes firebase-tools@15 functions:secrets:set MOYASAR_WEBHOOK_TOKEN \
+              --data-file - --project "$PROJECT" --non-interactive --force
+            echo "payment_ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$IN_GCP" = "true" ]; then
+            echo "استخدام أسرار ميسر المضبوطة مسبقاً في Google Secret Manager."
+            echo "payment_ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::أسرار ميسر (MOYASAR_SECRET_KEY و MOYASAR_WEBHOOK_TOKEN) غير مضافة بعد في GitHub Secrets — سيُنشر كل شيء ما عدا دوال الدفع."
+            echo "payment_ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: النشر
         if: steps.cfg.outputs.ready == 'true'
         env:
-          PROJECT: ${{ vars.FIREBASE_PROJECT_ID }}
+          PROJECT: ${{ vars.FIREBASE_PROJECT_ID || 'motawazi-prod' }}
+          PAYMENT_READY: ${{ steps.moyasar.outputs.payment_ready }}
         run: |
+          if [ "$PAYMENT_READY" = "true" ]; then
+            TARGETS="$FULL_DEPLOY_TARGETS"
+            export ENABLE_MOYASAR="true"
+          else
+            TARGETS="$BASE_DEPLOY_TARGETS"
+            export ENABLE_MOYASAR="false"
+          fi
+
           npx --yes firebase-tools@15 deploy \
-            --only "$DEPLOY_TARGETS" \
+            --only "$TARGETS" \
             --project "$PROJECT" \
             --non-interactive --force
+
+          if [ "$PAYMENT_READY" = "true" ]; then
+            {
+              echo "### ✅ تم نشر دوال الدفع (ميسر) بنجاح"
+              echo ""
+              echo "انسخ بيانات الويب-هوك التالية إلى لوحة ميسر (**Settings → Webhooks → Add Webhook**):"
+              echo "- **Endpoint URL:** \`https://europe-west1-${PROJECT}.cloudfunctions.net/moyasarWebhook\`"
+              echo "- **HTTP Method:** \`POST\`"
+              echo "- **Secret Token:** نفس قيمة \`MOYASAR_WEBHOOK_TOKEN\` التي وضعتها في GitHub Secrets"
+              echo "- **Events:** \`payment_paid\` و \`payment_faild\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

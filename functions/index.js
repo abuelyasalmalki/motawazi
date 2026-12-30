@@ -15,8 +15,8 @@ const admin = require("firebase-admin");
 
 admin.initializeApp();
 
-/* دوال الدفع تُصدَّر فور تفعيل ENABLE_MOYASAR=true وضبط مفاتيح ميسر في Secret Manager */
-if (process.env.ENABLE_MOYASAR === "true") {
+/* دوال الدفع مفعّلة افتراضيّاً (وتُتخطّى فقط عند ضبط ENABLE_MOYASAR=false صراحةً) */
+if (process.env.ENABLE_MOYASAR !== "false") {
   exports.createPayment = require("./createPayment").createPayment;
   exports.moyasarWebhook = require("./webhook").moyasarWebhook;
 }
