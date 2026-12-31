@@ -2272,7 +2272,7 @@
       if (hasExistingProfile && existingProfileDoc && (existingProfileDoc.status || "received") === "received") {
         writePromise = docRef.update({
           answers: p,
-          consent: { terms: true, health: true, version: "v1-2026-11", at: now },
+          consent: { terms: true, health: true, version: "v2-2026-12", at: now },
           updatedAt: now
         });
       } else {
@@ -2283,7 +2283,7 @@
           triage: tri,
           intakeStage: "full",
           status: "received",
-          consent: { terms: true, health: true, version: "v1-2026-11", at: now },
+          consent: { terms: true, health: true, version: "v2-2026-12", at: now },
           createdAt: now,
           updatedAt: now
         };

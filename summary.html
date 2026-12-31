@@ -24,14 +24,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261126d">
+<link rel="stylesheet" href="/style.css?v=20261231a">
 <style>
   @keyframes stepPulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.35); }
     50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
   }
 
-  /* شريط مراحل الطلب والاعتماد البصري الحيّ */
   .summary-stepper-card {
     background: #ffffff;
     border: 1.5px solid #ccfbf1;
@@ -50,6 +49,14 @@
     bottom: 0;
     width: 4px;
     background: linear-gradient(to bottom, var(--primary), var(--accent));
+  }
+  .top-primary-action {
+    margin: 14px 0 4px;
+  }
+  .top-primary-action .btn {
+    width: 100%;
+    margin-top: 0;
+    border-radius: 14px;
   }
   .stages-modern {
     list-style: none;
@@ -106,7 +113,27 @@
     animation: stepPulse 1.8s infinite;
   }
 
-  /* لوحة السعرات والماكروز التقديرية بحلقة SVG */
+  .starter-notice-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
+    border: 1.5px solid #5eead4;
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .starter-notice-card h2 {
+    font-size: 1.05rem;
+    margin: 0 0 6px;
+    color: #115e59;
+    font-weight: 900;
+  }
+  .starter-notice-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #334155;
+    font-weight: 600;
+  }
+
   .calc-modern-card {
     background: #ffffff;
     border: 1.5px solid #e2e8f0;
@@ -127,22 +154,17 @@
     margin-bottom: 14px;
   }
   .calc-ring-svg {
-    width: 58px;
-    height: 58px;
-    position: relative;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
   }
   .calc-ring-svg svg {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     transform: rotate(-90deg);
-  }
-  .calc-ring-emoji {
-    position: absolute;
-    font-size: 1.25rem;
   }
   .macros-modern-grid {
     display: grid;
@@ -163,113 +185,9 @@
     color: var(--text-dark);
   }
   .macro-modern-box span {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     color: var(--text-muted);
     font-weight: 700;
-  }
-
-  .features-card {
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 22px;
-    padding: 20px 18px;
-    margin-bottom: 16px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-  }
-  .features-card__title {
-    font-size: 1.12rem;
-    font-weight: 800;
-    color: var(--text-dark);
-    margin: 0 0 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .features-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .feature-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .feature-icon-box {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    background: #f0fdfa;
-    border: 1px solid #ccfbf1;
-  }
-  .feature-text h4 {
-    margin: 0 0 3px;
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: var(--text-dark);
-  }
-  .feature-text p {
-    margin: 0;
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-  .approval-notice-box {
-    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
-    border: 1.5px solid #a7f3d0;
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-top: 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .approval-notice-box strong {
-    font-size: 0.9rem;
-    color: #065f46;
-    display: block;
-    margin-bottom: 2px;
-  }
-  .approval-notice-box p {
-    margin: 0;
-    font-size: 0.82rem;
-    color: #047857;
-    line-height: 1.45;
-  }
-  .guarantee-box {
-    background: #fffbeb;
-    border: 1.5px solid #fde68a;
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-top: 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .guarantee-box strong {
-    font-size: 0.88rem;
-    color: #92400e;
-    display: block;
-    margin-bottom: 2px;
-  }
-  .guarantee-box p {
-    margin: 0;
-    font-size: 0.82rem;
-    color: #b45309;
-    line-height: 1.45;
-  }
-  .plans-cta-card {
-    background: #ffffff;
-    border: 2px solid var(--primary);
-    border-radius: 20px;
-    padding: 20px 18px;
-    margin-bottom: 16px;
-    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.08);
   }
 </style>
 </head>
@@ -289,7 +207,7 @@
 </header>
 
 <main class="wrap">
-  <!-- تحميل هيكلي ناعم (Skeleton Shimmer) -->
+  <!-- تحميل هيكلي ناعم -->
   <div class="skeleton-boot" id="boot" role="status" aria-label="جاري التحميل…">
     <div class="skel-card">
       <div class="skel-bar lg"></div>
@@ -307,16 +225,15 @@
 
   <!-- ما عنده طلب -->
   <div id="none" class="card hidden" style="border-radius:20px; text-align:center; padding:32px 20px;">
-    <div style="font-size:2.6rem; margin-bottom:10px;">📋</div>
     <h1 class="step-title">ما عندك طلب للحين</h1>
-    <p class="muted">عبّئ الاستمارة الصحية في ٣ دقائق لنحسب احتياجك ونبني خطتك المتوازية.</p>
-    <a class="btn" href="/start">ابدأ الاستمارة الآن</a>
+    <p class="muted">اختر أخصائيك وأجب على الأسئلة السريعة لفتح جدولك أو بدء المراجعة.</p>
+    <a class="btn" href="/start">ابدأ تفصيل جدولك ←</a>
   </div>
 
   <div id="app" class="hidden">
     <!-- بطاقة الأخصائي المختار (تظهر فقط للطلبات المرتبطة بأخصائي) -->
     <div id="specialistCard" class="card hidden" style="border-radius:20px; display:flex; align-items:center; gap:12px; padding:14px 16px; margin-bottom:14px; border:1.5px solid #99f6e4; background:#f0fdfa;">
-      <div id="specCardAvatar" style="width:50px; height:50px; border-radius:14px; background:#ffffff; border:1.5px solid #5eead4; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; font-size:1.3rem;"></div>
+      <div id="specCardAvatar" style="width:50px; height:50px; border-radius:14px; background:#ffffff; border:1.5px solid #5eead4; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; color:#0f766e;"></div>
       <div style="flex:1; min-width:0;">
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
           <strong id="specCardName" style="font-size:1rem; color:#0f172a;"></strong>
@@ -326,50 +243,50 @@
       </div>
     </div>
 
-    <!-- كارت مراحل الطلب الحيّ -->
-    <div class="summary-stepper-card">
+    <!-- كارت الحالة + الزر الرئيسي في الأعلى مباشرة -->
+    <div class="summary-stepper-card" id="statusStepperCard">
       <div class="card__head" style="margin-bottom:4px;">
         <span class="card__icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
         </span>
         <h1 class="step-title" id="statusTitle" style="margin:0; font-size:1.15rem;"></h1>
       </div>
+
+      <div class="top-primary-action hidden" id="topPrimaryAction">
+        <a class="btn btn--primary hidden" id="btnGoToPlan" href="/plan">افتح جدولك اليومي الآن ←</a>
+        <a class="btn btn--primary hidden" id="btnTopUpgrade" href="/account#plans"></a>
+      </div>
+
       <ol class="stages-modern" id="stages"></ol>
     </div>
 
-    <!-- كارت باقة الانطلاقة المجانية للأصحاء -->
-    <div id="welcomeGiftCard" class="card hidden" style="border-radius:22px; background:linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%); border:1.5px solid #5eead4; box-shadow:0 6px 20px rgba(15, 118, 110, 0.08);">
-      <div class="card__head" style="margin-bottom:8px;">
-        <span class="card__icon" aria-hidden="true" style="background:#ccfbf1; color:#0f766e; font-size:1.35rem;">🚀</span>
-        <div>
-          <h2 id="welcomeGiftTitle" style="font-size:1.12rem; margin:0; color:#115e59; font-weight:900;">باقة الانطلاقة المجانية مفعّلة الآن!</h2>
-          <span id="welcomeGiftBadge" style="display:inline-block; margin-top:4px; font-size:0.78rem; font-weight:800; color:#0f766e; background:#ffffff; border:1px solid #99f6e4; padding:2px 10px; border-radius:999px;">أول 3 كجم أو 14 يوماً مجاناً ✓</span>
-        </div>
-      </div>
-      <p id="welcomeGiftBody" style="margin:0; font-size:0.94rem; line-height:1.65; color:#1e293b; font-weight:600;">
-        انطلاقتك الأولى علينا! جدولك الغذائي الكامل (518 وجبة مع زر «بدّل») ومسار تمارينك وسجل وزنك مفتوحة الآن مجاناً لمدة <strong>14 يوماً أو حتى تحقيق أول 3 كجم نزول</strong> (بدون متابعة أخصائي).
-      </p>
+    <!-- تنبيه باقة الانطلاقة المجانية (مفعّلة أو منتهية) -->
+    <div id="starterNoticeCard" class="starter-notice-card hidden">
+      <h2 id="starterNoticeTitle">باقة الانطلاقة المجانية مفعّلة آلياً</h2>
+      <p id="starterNoticeBody"></p>
     </div>
 
-    <!-- ملف معلّم: الأخصائي يتولى الحالة ولا نعرض سعرات ولا تفتح الباقة التلقائية المجانية -->
+    <!-- ملف معلّم: الأخصائي يتولى الحالة ولا نعرض سعرات آلية -->
     <div id="flagged" class="card hidden" style="border-radius:22px;">
       <div class="card__head">
         <span class="card__icon card__icon--accent" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         </span>
-        <h2>حالتك الصحية تحتاج عناية مباشرة من الأخصائي 👨‍⚕️</h2>
+        <h2>حالتك الصحية تحتاج مراجعة شخصية من الأخصائي</h2>
       </div>
-      <p>حفاظاً على سلامتك وبناءً على إجاباتك الصحية، حالتك مستثناة من الحساب الآلي في «باقة الانطلاقة المجانية»، ويتولاها أخصائي التغذية المرخص شخصياً لبناء جدول آمن ومناسب لوضعك.</p>
-      <p class="muted small">لا نعرض سعرات تلقائية في هذه الحالة؛ يمكنك اختيار <strong>باقة المتابعة (149 ر.س)</strong> أو <strong>الباقة المكثفة (249 ر.س)</strong> من صفحة حسابك ليبدأ الأخصائي بتفصيل خطتك ومتابعتك، مع انضمامك لقروب التحفيز اليومي في واتساب.</p>
+      <p id="flaggedDesc">حفاظاً على سلامتك وبناءً على إجاباتك الصحية، حالتك مستثناة من الحساب الآلي في باقة الانطلاقة المجانية، ويتولاها أخصائي التغذية المرخص شخصياً.</p>
+      <p class="muted small" style="margin:0;">لا نعرض سعرات تلقائية في هذه الحالة. يمكنك اختيار باقة المتابعة (149 ر.س) أو الباقة المكثّفة (249 ر.س) من حسابك ليراجع الأخصائي ملفك ويبني جدولك بأمان.</p>
     </div>
 
-    <!-- ملف عادي: السعرات والماكروز التقديرية -->
+    <!-- ملف عادي: السعرات والماكروز -->
     <div id="calc" class="calc-modern-card hidden">
       <div class="card__head" style="margin-bottom:14px;">
-        <span class="card__icon card__icon--accent" aria-hidden="true">🔥</span>
+        <span class="card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </span>
         <div>
-          <h2 style="margin:0; font-size:1.12rem;">احتياجك اليومي الموزون</h2>
-          <p class="muted small" style="margin:2px 0 0;">محسوب بمعادلة علمية دقيقة بناءً على قياساتك ونشاطك</p>
+          <h2 style="margin:0; font-size:1.1rem;">احتياجك اليومي التقريبي</h2>
+          <p class="muted small" style="margin:2px 0 0;">محسوب بناءً على قياساتك ومستوى نشاطك</p>
         </div>
       </div>
 
@@ -379,7 +296,6 @@
             <circle cx="30" cy="30" r="24" fill="none" stroke="#ccfbf1" stroke-width="5.5"></circle>
             <circle cx="30" cy="30" r="24" fill="none" stroke="#0f766e" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="18"></circle>
           </svg>
-          <span class="calc-ring-emoji">🎯</span>
         </div>
         <div>
           <span style="font-size:0.8rem; color:var(--primary-dark); font-weight:800; display:block;">هدف السعرات اليومية</span>
@@ -390,86 +306,27 @@
       <div class="macros-modern-grid">
         <div class="macro-modern-box">
           <b id="mP">—</b>
-          <span>🥩 بروتين (جم)</span>
+          <span>بروتين (جم)</span>
         </div>
         <div class="macro-modern-box">
           <b id="mC">—</b>
-          <span>🌾 كارب (جم)</span>
+          <span>كارب (جم)</span>
         </div>
         <div class="macro-modern-box">
           <b id="mF">—</b>
-          <span>🥑 دهون (جم)</span>
+          <span>دهون (جم)</span>
         </div>
       </div>
-      <p class="muted small" style="margin:12px 0 0;">هذا التوزيع يراجعه أخصائي التغذية لضبطه في جدولك اليومي بما يناسب ذوقك وأكلات بيتك.</p>
+      <p class="muted small" id="calcNote" style="margin:12px 0 0;"></p>
     </div>
 
-    <!-- كارت مميزات جدولك المتوازي واعتماد الأخصائي -->
-    <div class="features-card" id="planFeaturesCard">
-      <h2 class="features-card__title">
-        <span aria-hidden="true">🌟</span>
-        <span>ماذا ينتظرك في جدولك المتوازي؟</span>
-      </h2>
-      <div class="features-list">
-        <div class="feature-item">
-          <div class="feature-icon-box" aria-hidden="true">🍲</div>
-          <div class="feature-text">
-            <h4>518 وجبة من أكلات بيتك والمطاعم بميزان دقيق + زر «بدّل»</h4>
-            <p>كبسة، جريش، مشاوي، وفطورك المعتاد.. مقادير واضحة بالجرام مع تبديل فوري وحفظ تلقائي لذوقك.</p>
-          </div>
-        </div>
-
-        <div class="feature-item">
-          <div class="feature-icon-box" aria-hidden="true">🏋️</div>
-          <div class="feature-text">
-            <h4>مساران للتمارين (منزلي + نادي) بالفيديو ومؤقت راحة بدون أرض</h4>
-            <p>تمارين مصورة خطوة بخطوة لحماية الركب والمفاصل، مع مؤقت راحة حيّ وشطب تفاعلي للتمارين.</p>
-          </div>
-        </div>
-
-        <div class="feature-item">
-          <div class="feature-icon-box" aria-hidden="true">📈</div>
-          <div class="feature-text">
-            <h4>منحنى وزن وتقويم التزام يومي</h4>
-            <p>لوحة متابعة يومية للوجبات والماء والتمرين، مع رسم بياني لمنحنى وزنك الأسبوعي.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="approval-notice-box" id="approvalNoticeBox">
-        <span style="font-size:1.3rem;" aria-hidden="true">⚡</span>
-        <div>
-          <strong id="approvalNoticeTitle">تفعيل آلي سريع للأصحاء:</strong>
-          <p id="approvalNoticeDesc">إذا اجتازت استمارتك الفرز الصحي بدون حالات صحية أو أدوية، يُفعَّل جدولك آلياً في باقة الانطلاقة المجانية (بدون مراجعة أخصائي). أما الحالات الخاصة فيراجعها الأخصائي المختار شخصياً.</p>
-        </div>
-      </div>
-
-      <div class="guarantee-box">
-        <span style="font-size:1.3rem;" aria-hidden="true">🛡️</span>
-        <div>
-          <strong>ضمان التكييف والتعديل المجاني (أول 7 أيام):</strong>
-          <p>نضبط ونعدّل خيارات وجباتك أو مستوى تمارينك مجاناً خلال أسبوعك الأول حتى تكون خطتك مريحة ليومك 100%.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- كارت مخفي لاختيار الباقات -->
-    <div class="plans-cta-card hidden" id="summaryPlansCard"></div>
-
-    <!-- صندوق الإجراءات التالية -->
-    <div class="card" id="actionsCard" style="border-radius:22px;">
+    <!-- روابط ثانوية هادئة -->
+    <div class="card" id="actionsCard" style="border-radius:20px;">
       <div class="appt-actions">
-        <a class="btn btn--primary hidden" id="btnGoToPlan" href="/plan" style="margin-top:0;">
-          <span>🍽️ افتح جدولك اليومي الآن</span>
-        </a>
-        <a class="btn btn--outline" id="btnGoToAccount" href="/account" style="margin-top:0;">
-          <span>👤 الانتقال لحسابي</span>
-        </a>
-        <a class="btn ghost" id="btnEditIntake" href="/start?edit=1" style="margin-top:0;">
-          <span>✎ استعراض وتعديل الاستمارة</span>
-        </a>
+        <a class="btn btn--outline" id="btnGoToAccount" href="/account" style="margin-top:0;">الانتقال لحسابي</a>
+        <a class="btn ghost" id="btnEditIntake" href="/start?edit=1" style="margin-top:0;">استعراض وتعديل الاستمارة</a>
       </div>
-      <p class="muted small" style="margin-top:12px; text-align:center;" id="editNoticeDesc">تقدر تعدّل إجاباتك، وتحديثها سيعيد إرسالها للأخصائي للمراجعة.</p>
+      <p class="muted small" style="margin:12px 0 0; text-align:center;" id="editNoticeDesc">يمكنك تعديل إجاباتك الصحية أو وزنك المستهدف في أي وقت.</p>
     </div>
 
     <p class="disclaimer">النتائج تختلف من شخص لآخر حسب الالتزام.</p>
@@ -483,7 +340,6 @@
   </div>
 </footer>
 
-<!-- شريط التنقل السفلي الفخم للهواتف الذكية -->
 <nav class="mobile-bottom-nav" aria-label="شريط التنقل الرئيسي">
   <a href="/plan" class="mobile-nav-item">
     <div class="nav-icon-wrap">
@@ -538,10 +394,12 @@
 
   function render(p, wSnap) {
     var specCard = $("specialistCard");
+    var spName = "الأخصائي المختار";
     if (specCard && p.specialistSnapshot && p.specialistSnapshot.name) {
       var sp = (p.specialistSnapshot.id === "demo_male" || p.specialistSnapshot.id === "demo_female")
         ? Object.assign({}, p.specialistSnapshot, { is_demo: false })
         : p.specialistSnapshot;
+      spName = sp.name;
       specCard.classList.remove("hidden");
       $("specCardName").textContent = sp.name;
       $("specCardTitle").textContent = (p.assignmentMode === "auto" ? "توزيع تلقائي · " : "الأخصائي المختار · ") + (sp.title || "أخصائي تغذية");
@@ -555,7 +413,7 @@
         img.style.cssText = "width:100%; height:100%; object-fit:cover;";
         av.appendChild(img);
       } else {
-        av.textContent = sp.gender === "female" ? "👩‍⚕️" : "👨‍⚕️";
+        av.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
       }
     } else if (specCard) {
       specCard.classList.add("hidden");
@@ -581,18 +439,19 @@
     var kgReached = lostKg >= 3;
     var daysExpired = Date.now() >= endsMs;
     var starterActive = !flagged && !kgReached && !daysExpired;
+    var isFreeStarterNow = (!isSub && starterActive && !isApproved);
 
     var canOpenPlanNow = isSub ? (isApproved || !flagged) : (isApproved || starterActive);
 
     var stagesList = (!flagged && !isSub && !isApproved)
       ? [
-          { label: "تم استلام استمارتك الصحية وحساب مؤشراتك بنجاح" },
-          { label: "اجتياز الفرز الصحي التلقائي بأمان" },
-          { label: "تفعيل باقة الانطلاقة المجانية وفتح جدولك فوراً" }
+          { label: "تم استلام استمارتك وحساب مؤشراتك" },
+          { label: "اجتياز الفرز الصحي التلقائي" },
+          { label: "تفعيل باقة الانطلاقة المجانية وفتح جدولك" }
         ]
       : [
-          { label: "تم استلام استمارتك الصحية بنجاح" },
-          { label: "مراجعة وتدقيق الأخصائي لخطتك" },
+          { label: "تم استلام استمارتك بنجاح" },
+          { label: "مراجعة " + spName + " لملفك" },
           { label: "اعتماد وتفعيل جدولك المتوازي" }
         ];
 
@@ -600,17 +459,38 @@
     var cur = allDone ? 3 : 1;
 
     if (canOpenPlanNow) {
-      $("statusTitle").textContent = (!isSub && starterActive && !isApproved)
-        ? "تم تفعيل باقة الانطلاقة المجانية وجدولك جاهز ✓"
+      $("statusTitle").textContent = isFreeStarterNow
+        ? "باقة الانطلاقة المجانية مفعّلة — جدولك جاهز ✓"
         : "تم اعتماد وتفعيل جدولك بنجاح ✓";
     } else if (flagged && !isSub) {
-      $("statusTitle").textContent = "تم استلام استمارتك — تتطلب باقة بإشراف الأخصائي";
+      $("statusTitle").textContent = "حالتك تتطلب مراجعة " + spName;
     } else if (!flagged && !starterActive && !isSub) {
       $("statusTitle").textContent = kgReached
-        ? "🎉 مبروك إتمام أول 3 كجم نزول في باقة الانطلاقة!"
+        ? "مبروك إتمام أول 3 كجم نزول في باقة الانطلاقة"
         : "انتهت فترة باقة الانطلاقة المجانية (14 يوماً)";
     } else {
       $("statusTitle").textContent = "استمارتك وصلت وجاري اعتماد جدولك";
+    }
+
+    /* الزر الرئيسي في أعلى الصفحة مباشرة */
+    var topWrap = $("topPrimaryAction");
+    var btnPlan = $("btnGoToPlan");
+    var btnUpgrade = $("btnTopUpgrade");
+    if (canOpenPlanNow) {
+      topWrap.classList.remove("hidden");
+      btnPlan.classList.remove("hidden");
+      btnUpgrade.classList.add("hidden");
+    } else if (!isSub) {
+      topWrap.classList.remove("hidden");
+      btnPlan.classList.add("hidden");
+      btnUpgrade.classList.remove("hidden");
+      btnUpgrade.textContent = flagged
+        ? "اختر باقة المتابعة (149 ر.س) لمراجعة الأخصائي ←"
+        : "الترقية لباقة المتابعة (149 ر.س) ←";
+    } else {
+      topWrap.classList.add("hidden");
+      btnPlan.classList.add("hidden");
+      btnUpgrade.classList.add("hidden");
     }
 
     var ol = $("stages");
@@ -626,65 +506,37 @@
       ol.appendChild(li);
     });
 
+    /* بطاقة تنبيه الباقة المجانية الصادقة */
+    var starterCard = $("starterNoticeCard");
+    if (starterCard) {
+      if (!isSub && !flagged && !isApproved) {
+        starterCard.classList.remove("hidden");
+        if (starterActive) {
+          $("starterNoticeTitle").textContent = "تفعيل آلي لباقة الانطلاقة المجانية (بدون مراجعة أخصائي)";
+          $("starterNoticeBody").innerHTML = "جدولك الغذائي (518 وجبة وزر «بدّل») والتمارين وسجل الوزن مفتوحة مجاناً لمدة <strong>14 يوماً أو أول 3 كجم نزول</strong>. وإذا رغبت بمتابعة أسبوعية شخصية من " + spName + " يمكنك الترقية في أي وقت من حسابك.";
+        } else {
+          $("starterNoticeTitle").textContent = kgReached ? "أتممت أول 3 كجم نزول بنجاح" : "انتهت فترة الـ 14 يوماً المجانية";
+          $("starterNoticeBody").innerHTML = "للاستمرار في جدولك مع مراجعة أسبوعية من " + spName + " وقروب التحفيز اليومي، اختر <strong>باقة المتابعة (149 ر.س / 30 يوماً)</strong>.";
+        }
+      } else {
+        starterCard.classList.add("hidden");
+      }
+    }
+
     $("flagged").classList.toggle("hidden", !flagged);
+    $("flaggedDesc").textContent = "حفاظاً على سلامتك وبناءً على إجاباتك الصحية، حالتك مستثناة من الحساب الآلي في باقة الانطلاقة المجانية، ويتولاها " + spName + " شخصياً.";
+
     $("calc").classList.toggle("hidden", flagged || !p.calc);
     if (!flagged && p.calc) {
       $("kcal").textContent = p.calc.kcal;
       $("mP").textContent = p.calc.macros.protein;
       $("mC").textContent = p.calc.macros.carbs;
       $("mF").textContent = p.calc.macros.fat;
+      $("calcNote").textContent = isFreeStarterNow
+        ? "محسوبة آلياً لباقة الانطلاقة المجانية (بدون مراجعة أخصائي). للمراجعة الشخصية والمتابعة الأسبوعية مع الأخصائي يمكنك الترقية من حسابك."
+        : "يراجع " + spName + " هذا التوزيع ويضبطه بما يناسب حالتك وأكلات بيتك.";
     }
 
-    var planBtn = $("btnGoToPlan");
-    if (planBtn) {
-      planBtn.classList.toggle("hidden", !canOpenPlanNow);
-    }
-
-    var accBtn = $("btnGoToAccount");
-    if (accBtn && !canOpenPlanNow && !isSub) {
-      accBtn.href = "/account#plans";
-      accBtn.className = "btn btn--primary";
-      accBtn.innerHTML = flagged
-        ? "<span>👨‍⚕️ اختر باقة المتابعة (149 ر.س) لمراجعة الأخصائي</span>"
-        : "<span>⭐ ترقية لباقة المتابعة (149 ر.س) وقروب التحفيز</span>";
-    }
-
-    var welcomeGiftCard = $("welcomeGiftCard");
-    if (welcomeGiftCard) {
-      welcomeGiftCard.classList.toggle("hidden", isSub || flagged);
-      if (!isSub && !flagged && !starterActive && !isApproved) {
-        var titleEl = $("welcomeGiftTitle");
-        var badgeEl = $("welcomeGiftBadge");
-        var bodyEl = $("welcomeGiftBody");
-        if (titleEl) titleEl.textContent = kgReached ? "🎉 كفو! حققت هدف أول 3 كجم نزول!" : "انتهت فترة باقة الانطلاقة (14 يوماً)";
-        if (badgeEl) badgeEl.textContent = "جاهز للمرحلة التالية";
-        if (bodyEl) {
-          bodyEl.innerHTML = 'لا تفرّط في جدولك ومنحنى التزامك! أكمل رحلتك الآن في <strong>باقة المتابعة (149 ر.س / 30 يوماً)</strong> مع مراجعة الأخصائي الأسبوعية لكسر الثبات + <strong>قروب التحفيز اليومي في واتساب</strong>.';
-        }
-      }
-    }
-
-    var summaryPlansCard = $("summaryPlansCard");
-    if (summaryPlansCard) {
-      summaryPlansCard.classList.add("hidden");
-    }
-    var appNoticeTitle = $("approvalNoticeTitle");
-    var appNoticeDesc = $("approvalNoticeDesc");
-    if (appNoticeTitle && appNoticeDesc) {
-      if (flagged) {
-        var spName = (p.specialistSnapshot && p.specialistSnapshot.name) ? p.specialistSnapshot.name : "الأخصائي المختار";
-        appNoticeTitle.textContent = "مراجعة شخصية من " + spName + ":";
-        appNoticeDesc.textContent = "لوجود حالة صحية أو أدوية في استمارتك، يراجع " + spName + " بياناتك شخصياً قبل اعتماد جدولك في الباقات المدفوعة.";
-      } else {
-        appNoticeTitle.textContent = "موافقة آلية صادقة (بدون مراجعة أخصائي في المجانية):";
-        appNoticeDesc.textContent = "تمت الموافقة على باقة الانطلاقة المجانية آلياً من النظام لأن إجاباتك لا تتضمن حالات صحية أو أدوية. للمراجعة الشخصية من الأخصائي اختر إحدى الباقات المدفوعة.";
-      }
-    }
-    var planFeaturesCard = $("planFeaturesCard");
-    if (planFeaturesCard) {
-      planFeaturesCard.classList.toggle("hidden", !!canOpenPlanNow);
-    }
-    $("editNoticeDesc").textContent = "تقدر تعدّل إجاباتك الصحية أو وزنك المستهدف في أي وقت من زر تعديل الاستمارة.";
     $("app").classList.remove("hidden");
   }
 

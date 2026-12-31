@@ -32,7 +32,7 @@ if (cfgErrors.length) {
 
 /* نسخة نصّ الشروط والخصوصية التي وافق عليها العميل — حدّثها مع أي تعديل
    على terms.html أو privacy.html */
-const CONSENT_VERSION = "v1-2026-11";
+const CONSENT_VERSION = "v2-2026-12";
 
 /* يُسمح للعميل بتعديل استمارته السابقة وإعادة إرسالها لمراجعة الأخصائي في كل الحالات */
 const EDITABLE_STATUSES = ["received", "under_review", "approved", "delivered"];
