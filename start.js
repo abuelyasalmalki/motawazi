@@ -1,47 +1,60 @@
 /* ============================================================
    متوازي · الاستمارة الصحية على خطوات (المتصفح)
    ============================================================
-   يستطيع الزائر تعبئة الاستمارة كاملة بدون تسجيل دخول مسبق، وفي الخطوة
-   الأخيرة ينشئ حسابه (بريد وكلمة مرور جديدة) أو يدخل مباشرة عبر Google
-   لحفظ طلبه وإرساله للأخصائي — مع خيار تسجيل الدخول لمن لديه حساب سابق،
-   واكتشاف أي استمارة سابقة تلقائياً لإتاحة استعراضها وتعديلها.
+   الرحلة المبسّطة:
+     1) اختيار الأخصائي أو التوزيع التلقائي
+     2) رسالة الترحيب (بدون تكرار الشريط العلوي)
+     3) الأسئلة القصيرة الخمسة (4 أسئلة للرجل بدون شاشة فاضية)
+     4) شاشة الباقة (والزائر يسجّل دخوله/حسابه داخل الصفحة مباشرة قبل الدفع)
+     5) استكمال التفاصيل الناقصة فقط (بدون إعادة أي سؤال تمّت الإجابة عليه)
 
    المتصفح يجمع الإجابات ويرسلها لدالّة submitIntake — هي وحدها تتحقّق
    وتحسب السعرات وتفرز وتحفظ. التحقّق هنا للراحة فقط.
-
-   الحدود (العمر، الطول، الوزن…) تُقرأ من /config/nutrition.json — نفس
-   ملف الإعداد الذي يقرؤه الخادم (ينسخه build_site.sh). لا أرقام هنا.
+   الحدود تُقرأ من /config/nutrition.json. لا أرقام غذائية ثابتة هنا.
    ============================================================ */
 (function () {
   "use strict";
 
   var REGION = "europe-west1";   // نفس REGION في functions/config.js
   var GUEST_KEY = "mtz_intake_guest";
+  var QUICK_KEY = "mtz_quick_state";
   var $ = function (id) { return document.getElementById(id); };
 
   var CFG = null;                // nutrition.json
   var COUNTRIES = [];            // countries.json
   var UID = null;                // معرّف المستخدم المسجّل أو null للزائر
-  var A = blank();               // الإجابات
-  var idx = 0;                   // الخطوة الحالية
+  var A = blank();               // إجابات الاستمارة الكاملة
+  var idx = 0;                   // الخطوة الحالية في STEPS
   var sending = false;
   var inlineAuthBusy = false;    // يمنع تداخل onAuthStateChanged أثناء الدخول المباشر
   var hasExistingProfile = false;
   var existingProfileDoc = null;
   var editingFromReview = false;
+  var editingStepOverride = null; // لفتح خطوة مخفيّة (مثل basics) عند الضغط على «تعديل»
+  var showAllHealthInStep = false; // لإظهار كل الأسئلة الصحية عند التعديل من المراجعة
+  var fromQuickFlow = false;     // true بعد اجتياز الأسئلة القصيرة لتجنّب تكرارها
+  var selectedPlanKey = null;    // "starter" | "followup" | "intensive" | null
   var historyDepth = 0;
+
+  /* إدارة الشاشات المركزية لمنع أي تداخل */
+  var ALL_SCREENS = [
+    "boot", "specialistPicker", "quickFlow", "quickBlockedCard",
+    "quickPackageCard", "form", "tooYoung", "quickLoginCard", "existingIntakeCard"
+  ];
+  var activeScreen = "boot";
+  var screenBeforeLogin = "specialistPicker";
+  var qlMode = "signin";         // "signin" | "signup"
+  var pendingPaidPlan = null;    // "followup" | "intensive" | null
 
   /* حالة خطوة الحساب الأخيرة للزائر */
   var authStepMode = "signup";   // "signup" | "signin"
   var authCreds = { email: "", pw: "" };
 
-  /* حالة اختيار الأخصائي والأسئلة القصيرة الخمسة (الجزء الأول قبل الدفع) */
+  /* حالة اختيار الأخصائي والأسئلة القصيرة الخمسة */
   var specialistsList = [];
   var selectedSpecialist = null;
   var assignmentMode = "manual"; // "manual" | "auto"
-  var quickStep = 0;             // 0 = ترحيب الأخصائي، 1..5 = الأسئلة الخمسة
-  var quickResult = null;
-  var QUICK_KEY = "mtz_quick_state";
+  var quickStep = 0;             // 0 = ترحيب، 1..5 (أو 1..4 للرجل)
 
   function blankQuick() {
     return {
@@ -65,14 +78,16 @@
   var Q = blankQuick();
 
   function showScreen(screenId) {
-    [
-      "boot", "specialistPicker", "quickFlow", "quickBlockedCard",
-      "quickPackageCard", "form", "tooYoung", "quickLoginCard", "existingIntakeCard"
-    ].forEach(function (id) {
+    activeScreen = screenId;
+    ALL_SCREENS.forEach(function (id) {
       var node = $(id);
       if (node) node.classList.toggle("hidden", id !== screenId);
     });
     window.scrollTo(0, 0);
+  }
+
+  function quickTotalSteps() {
+    return Q.sex === "male" ? 4 : 5;
   }
 
   function avatarNode(spec) {
@@ -236,22 +251,22 @@
         var accepting = isSpecAccepting(s);
         var full = isSpecFull(s);
         var isDemo = s.is_demo === true;
-        var statusTxt = accepting ? "متاح لاستقبال حالات جديدة" : (full ? "مكتمل حالياً" : "غير متاح حالياً");
+        var statusTxt = accepting ? "متاح الآن" : (full ? "مكتمل حالياً" : "غير متاح حالياً");
         var badgeCls = accepting ? "spec-badge spec-badge--ok" : "spec-badge spec-badge--full";
 
         var nameRowKids = [el("h2", { class: "spec-name", text: s.name || "أخصائي" })];
         if (isDemo) {
           nameRowKids.push(el("span", { class: "spec-badge spec-badge--demo", text: "نموذج عرض" }));
         }
-        nameRowKids.push(el("span", { class: badgeCls, text: statusTxt }));
+        nameRowKids.push(el("span", { class: badgeCls, text: "● " + statusTxt }));
 
         var factsKids = [];
         if (Number(s.yearsExp) > 0) {
-          factsKids.push(el("span", { text: "🎓 خبرة " + Number(s.yearsExp) + " سنوات" }));
+          factsKids.push(el("span", { text: "خبرة " + Number(s.yearsExp) + " سنوات" }));
         }
         if (!isDemo && s.rating !== null && s.rating !== undefined && Number.isFinite(Number(s.rating))) {
           var rc = Number(s.ratingCount || 0);
-          factsKids.push(el("span", { text: "⭐ " + Number(s.rating).toFixed(1) + (rc > 0 ? " (" + rc + " تقييم)" : "") }));
+          factsKids.push(el("span", { text: "تقييم " + Number(s.rating).toFixed(1) + (rc > 0 ? " (" + rc + ")" : "") }));
         }
 
         var tagsWrap = el("div", { class: "spec-tags" });
@@ -282,7 +297,7 @@
           href: "/specialist?id=" + encodeURIComponent(s.id),
           class: "btn ghost",
           style: "width:100%; text-align:center; border-radius:13px; margin-top:8px; font-size:0.86rem; text-decoration:none;",
-          text: "عرض صفحة الأخصائي الكاملة"
+          text: s.gender === "female" ? "عرض صفحة الأخصائية" : "عرض صفحة الأخصائي"
         });
 
         var card = el("div", { class: "spec-card" + (isDemo ? " is-demo" : "") + (!accepting ? " is-disabled" : "") }, [
@@ -291,7 +306,7 @@
             el("div", { class: "spec-meta" }, [
               el("div", { class: "spec-name-row" }, nameRowKids),
               el("p", { class: "spec-title", text: s.title || "أخصائي تغذية" }),
-              el("div", { class: "spec-facts" }, factsKids)
+              factsKids.length ? el("div", { class: "spec-facts" }, factsKids) : null
             ])
           ]),
           tagsWrap,
@@ -313,7 +328,7 @@
     var picked = pickAutoSpecClient(specialistsList);
     if (!picked) {
       if (errEl) {
-        errEl.textContent = "لا يوجد أخصائي حقيقي متاح حالياً للتوزيع التلقائي. يمكنك تجربة الرحلة مع أحد النماذج التجريبية بالأسفل أو المحاولة لاحقاً.";
+        errEl.textContent = "لا يوجد أخصائي حقيقي متاح حالياً للتوزيع التلقائي. يمكنك الاختيار من القائمة بالأسفل أو المحاولة لاحقاً.";
       }
       return;
     }
@@ -325,7 +340,6 @@
   }
 
   function openQuickFlow() {
-    renderSpecBar("quickSpecBar", true);
     renderQuickStep();
     showScreen("quickFlow");
   }
@@ -379,12 +393,19 @@
     var bar = $("quickBar");
     var backBtn = $("quickBack");
     var nextBtn = $("quickNext");
+    var specBar = $("quickSpecBar");
     if (!body) return;
     body.innerHTML = "";
     err.textContent = "";
 
-    var totalQ = 5;
+    var totalQ = quickTotalSteps();
+
+    /* في شاشة الترحيب نخفي الشريط العلوي حتى لا تتكرر صورة واسم الأخصائي مرتين */
     if (quickStep === 0) {
+      if (specBar) {
+        specBar.classList.add("hidden");
+        specBar.innerHTML = "";
+      }
       pill.textContent = "رسالة ترحيب";
       pct.textContent = "";
       bar.style.width = "10%";
@@ -403,18 +424,28 @@
             sp.is_demo ? el("span", { class: "spec-badge spec-badge--demo", text: "نموذج عرض" }) : null
           ]),
           el("p", { class: "spec-title", style: "margin:2px 0 0;", text: (sp.title || "أخصائي تغذية") + (sp.yearsExp ? " · خبرة " + sp.yearsExp + " سنوات" : "") })
-        ])
+        ]),
+        el("button", {
+          type: "button",
+          class: "link-btn",
+          style: "font-size:0.82rem; font-weight:800; white-space:nowrap;",
+          text: "تغيير الأخصائي",
+          onclick: function () { openSpecialistPicker(); }
+        })
       ]));
       body.appendChild(el("div", {
         class: "welcome-bubble",
         text: "«" + (sp.welcomeMessage || "أهلاً بك! يسعدني مرافقتك. خلّنا نبدأ بتقييم سريع لنحدد المسار الأنسب لك.") + "»"
       }));
       body.appendChild(el("div", { class: "welcome-trust-strip" }, [
-        el("span", { class: "welcome-trust-pill", text: "🔒 إجاباتك سرية تماماً" }),
-        el("span", { class: "welcome-trust-pill", text: "✨ بدون بطاقة بنكية للبدء" })
+        el("span", { class: "welcome-trust-pill", text: "إجاباتك سرية تماماً" }),
+        el("span", { class: "welcome-trust-pill", text: "بدون بطاقة بنكية للبدء" })
       ]));
       return;
     }
+
+    renderSpecBar("quickSpecBar", true);
+    if (quickStep > totalQ) quickStep = totalQ;
 
     pill.textContent = "سؤال " + quickStep + " من " + totalQ;
     var pVal = Math.round((quickStep / totalQ) * 100);
@@ -500,7 +531,7 @@
 
     if (quickStep === 4) {
       body.appendChild(el("h1", { class: "step-title", text: "إبر التخسيس والأدوية الثابتة" }));
-      body.appendChild(el("p", { class: "step-hint", text: "مهمة جداً لتعديل الخطة بأمان ومراجعتها من الأخصائي عند الحاجة." }));
+      body.appendChild(el("p", { class: "step-hint", text: "مهمة لتعديل الخطة بأمان ومراجعتها من الأخصائي عند الحاجة." }));
       body.appendChild(yesNo("هل تستخدم إبر التخسيس حالياً؟ (مثل أوزمبك أو مونجارو أو ساكسيندا)", Q.meds.glp1, function (v) {
         Q.meds.glp1 = v;
         saveQuickState();
@@ -515,19 +546,13 @@
       return;
     }
 
-    if (quickStep === 5) {
-      if (Q.sex === "female") {
-        body.appendChild(el("h1", { class: "step-title", text: "الحمل والرضاعة" }));
-        body.appendChild(el("p", { class: "step-hint", text: "سؤال أمان أساسي قبل اختيار الباقة." }));
-        body.appendChild(yesNo("هل أنتِ حامل أو مرضعة حالياً؟", Q.pregnancyOrNursing, function (v) {
-          Q.pregnancyOrNursing = v;
-          saveQuickState();
-        }));
-      } else {
-        Q.pregnancyOrNursing = false;
-        body.appendChild(el("h1", { class: "step-title", text: "مراجعة سريعة قبل عرض الباقة" }));
-        body.appendChild(el("p", { class: "step-hint", text: "سؤال الحمل والرضاعة خاص بالنساء — أنت جاهز الآن لعرض المسار والباقة الأنسب لحالتك." }));
-      }
+    if (quickStep === 5 && Q.sex === "female") {
+      body.appendChild(el("h1", { class: "step-title", text: "الحمل والرضاعة" }));
+      body.appendChild(el("p", { class: "step-hint", text: "سؤال أمان أساسي قبل اختيار الباقة." }));
+      body.appendChild(yesNo("هل أنتِ حامل أو مرضعة حالياً؟", Q.pregnancyOrNursing, function (v) {
+        Q.pregnancyOrNursing = v;
+        saveQuickState();
+      }));
     }
   }
 
@@ -536,12 +561,10 @@
     if (!box) return;
     box.innerHTML = "";
     if (res.outcome === "apology_gain") {
-      box.appendChild(el("div", { style: "font-size:2.4rem; margin-bottom:8px; text-align:center;", text: "🙏" }));
       box.appendChild(el("h1", { class: "step-title", style: "text-align:center;", text: "نعتذر منك — هدف زيادة الوزن والتضخيم غير متاح حالياً" }));
       box.appendChild(el("p", { style: "text-align:center; line-height:1.7;", text: "تركّز منصة متوازي حالياً على خطط نزول الوزن والمحافظة عليه فقط، ولا نأخذ أي رسوم أو مدفوعات على طلبات زيادة الوزن أو التضخيم." }));
       box.appendChild(el("a", { href: "/", class: "btn ghost", style: "width:100%; text-align:center; border-radius:14px;", text: "العودة للصفحة الرئيسية" }));
     } else if (res.outcome === "medical_review") {
-      box.appendChild(el("div", { style: "font-size:2.4rem; margin-bottom:8px; text-align:center;", text: "🩺" }));
       box.appendChild(el("h1", { class: "step-title", style: "text-align:center; color:#9a3412;", text: "سلامتك أولاً — حالتك تحتاج مراجعة طبية مباشرة" }));
       box.appendChild(el("p", { style: "text-align:center; line-height:1.7;", text: "أوقفنا إكمال الطلب مؤقتاً لأن بعض إجاباتك تشير إلى علامات خطر تستدعي تقييماً طبياً مباشراً قبل بدء أي جدول غذائي أو رياضي." }));
       if (res.reasons && res.reasons.length) {
@@ -556,6 +579,7 @@
   }
 
   function applyQuickAnswersToFullForm() {
+    if (!A.country) A.country = "SA";
     if (Q.goal === "lose" || Q.goal === "maintain") A.goal = Q.goal;
     if (Q.sex === "male" || Q.sex === "female") A.sex = Q.sex;
     if (Q.age !== "") A.age = Q.age;
@@ -573,7 +597,6 @@
   }
 
   function showQuickPackages(res) {
-    quickResult = res;
     var box = $("quickPackageCard");
     if (!box) return;
     box.innerHTML = "";
@@ -581,7 +604,6 @@
     var isDemo = sp.is_demo === true;
     var isHealthy = res.outcome === "auto_free";
 
-    /* شريط الأخصائي المختار */
     var specMini = el("div", { class: "chosen-spec-bar" + (isDemo ? " is-demo" : "") }, [
       el("div", { class: "chosen-spec-info" }, [
         avatarNode(sp),
@@ -611,7 +633,7 @@
     if (isDemo) {
       box.appendChild(el("div", {
         class: "demo-stop-banner",
-        text: "🧪 وضع النموذج التجريبي: وصلتَ الآن إلى صفحة الباقات بنجاح! تتوقف الرحلة هنا قبل أي دفع فعلي لأن هذا الأخصائي عيّنة عرض فقط."
+        text: "وضع النموذج التجريبي: وصلتَ الآن إلى صفحة الباقات بنجاح. تتوقف الرحلة هنا قبل أي دفع فعلي لأن هذا الأخصائي عيّنة عرض فقط."
       }));
     }
 
@@ -651,30 +673,39 @@
         text: p.btn,
         onclick: function () {
           if (isDemo) return;
+          selectedPlanKey = p.key;
           applyQuickAnswersToFullForm();
           saveQuickState();
-          /* حفظ الإجابات القصيرة وربط الأخصائي فور تسجيل الدخول */
+
           if (p.key === "starter") {
+            fromQuickFlow = true;
+            editingStepOverride = null;
+            showAllHealthInStep = false;
+            editingFromReview = false;
             renderSpecBar("fullSpecBar", true);
-            startForm(null);
+            startForm(null, { fromQuick: true });
+            return;
+          }
+
+          /* باقة مدفوعة (followup / intensive) */
+          var targetPayUrl = "/account?pay=" + encodeURIComponent(p.key) + "#plans";
+          if (UID && window.firebase && firebase.app) {
+            btn.disabled = true;
+            btn.textContent = "جاري تحويلك للدفع الآمن…";
+            firebase.app().functions(REGION).httpsCallable("submitQuickIntake")({
+              specialistId: selectedSpecialist ? selectedSpecialist.id : "",
+              assignmentMode: assignmentMode,
+              quickAnswers: Q
+            }).then(function () {
+              clearQuickState();
+              location.href = targetPayUrl;
+            }).catch(function () {
+              /* نبقي mtz_quick_state حتى تحاول account.html مزامنتها تلقائياً */
+              location.href = targetPayUrl;
+            });
           } else {
-            var targetPayUrl = "/account?pay=" + encodeURIComponent(p.key) + "#plans";
-            if (UID && window.firebase && firebase.app) {
-              btn.disabled = true;
-              btn.textContent = "جاري تحويلك للدفع الآمن…";
-              firebase.app().functions(REGION).httpsCallable("submitQuickIntake")({
-                specialistId: selectedSpecialist ? selectedSpecialist.id : "",
-                assignmentMode: assignmentMode,
-                quickAnswers: Q
-              }).then(function () {
-                clearQuickState();
-                location.href = targetPayUrl;
-              }).catch(function () {
-                location.href = targetPayUrl;
-              });
-            } else {
-              location.href = "/login?next=" + encodeURIComponent(targetPayUrl);
-            }
+            /* الزائر يسجّل حسابه/دخوله داخل الصفحة نفسها حتى لا يضيع اختيار الأخصائي */
+            openQuickLogin({ mode: "signup", paidPlan: p.key });
           }
         }
       });
@@ -693,7 +724,7 @@
       type: "button",
       class: "btn ghost",
       style: "width:100%; border-radius:12px; margin-top:6px;",
-      text: isDemo ? "العودة لاختيار أخصائي آخر" : "تعديل الأسئلة الخمسة",
+      text: isDemo ? "العودة لاختيار أخصائي آخر" : "تعديل الأسئلة السريعة",
       onclick: function () {
         if (isDemo) openSpecialistPicker();
         else openQuickFlow();
@@ -743,6 +774,14 @@
       return;
     }
     if (quickStep === 4) {
+      if (Q.sex === "male") {
+        Q.pregnancyOrNursing = false;
+        saveQuickState();
+        var resMale = evaluateQuickClient();
+        if (resMale.blocked) showQuickBlocked(resMale);
+        else showQuickPackages(resMale);
+        return;
+      }
       quickStep = 5;
       saveQuickState();
       renderQuickStep();
@@ -802,7 +841,7 @@
   function blank() {
     return {
       name: "", phone: "",
-      country: "", sex: "", age: "", heightCm: "", weightKg: "",
+      country: "SA", sex: "", age: "", heightCm: "", weightKg: "",
       goal: "", pace: "", targetKg: "", activity: "",
       health: { diabetes: null, hypertension: null, heart: null, kidneyLiver: null,
                 pregnancy: null, surgery: null, eatingDisorder: null,
@@ -826,15 +865,15 @@
 
   function hasMeaningfulAnswers(ans) {
     if (!ans) return false;
-    return Boolean(ans.country || ans.sex || ans.weightKg || ans.heightCm || ans.goal || ans.activity);
+    return Boolean(ans.sex || ans.weightKg || ans.heightCm || ans.goal || ans.activity);
   }
 
-  /* ===== أدوات ===== */
+  /* ===== أدوات DOM والأرقام ===== */
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) {
       if (k === "text") e.textContent = attrs[k];
-      else if (k === "html") e.innerHTML = attrs[k];   // نصوصٌ ثابتة من هذا الملف فقط
+      else if (k === "html") e.innerHTML = attrs[k];
       else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), attrs[k]);
       else e.setAttribute(k, attrs[k]);
     });
@@ -842,7 +881,6 @@
     return e;
   }
 
-  /* الأرقام العربية والفارسية ⇒ لاتينية، والفاصلة العشرية العربية ⇒ نقطة */
   function toNum(v) {
     var s = String(v == null ? "" : v).trim()
       .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
@@ -863,7 +901,14 @@
 
   function storeKey() { return UID ? ("mtz_intake_" + UID) : GUEST_KEY; }
   function save() {
-    try { sessionStorage.setItem(storeKey(), JSON.stringify({ a: A, i: idx })); } catch (e) {}
+    try {
+      sessionStorage.setItem(storeKey(), JSON.stringify({
+        a: A,
+        i: idx,
+        fq: fromQuickFlow,
+        pk: selectedPlanKey
+      }));
+    } catch (e) {}
   }
   function readDraft(key) {
     try {
@@ -876,6 +921,9 @@
     var s = readDraft(storeKey()) || (UID ? readDraft(GUEST_KEY) : null);
     if (s && s.a) {
       A = merge(blank(), s.a);
+      if (!A.country) A.country = "SA";
+      if (typeof s.fq === "boolean") fromQuickFlow = s.fq;
+      if (typeof s.pk === "string") selectedPlanKey = s.pk;
       return typeof s.i === "number" ? s.i : 0;
     }
     return 0;
@@ -902,7 +950,7 @@
     if (accLink) accLink.classList.toggle("hidden", !UID);
   }
 
-  /* ===== مكوّنات ===== */
+  /* ===== مكوّنات الإدخال ===== */
   function choices(opts, value, onPick, two) {
     var box = el("div", { class: "choices" + (two ? " two" : "") });
     opts.forEach(function (o) {
@@ -948,57 +996,42 @@
   }
 
   /* ============================================================
-     الخطوات — كل خطوة: title، hint، render(box)، check() ⇒ خطأ أو null،
-     وwhen() اختيارية لإخفائها.
+     الخطوات المبسّطة (بدون تكرار أي سؤال من الجزء الأول)
+     بعد الأسئلة السريعة: 5 خطوات فقط للمسجّل، أو 6 مع حفظ الحساب للزائر.
      ============================================================ */
   var STEPS = [
     {
-      id: "intro",
-      title: "قبل ما نبدأ",
+      id: "basics",
+      title: "بياناتك الأساسية",
+      hint: "نحتاجها لحساب احتياجك اليومي بدقة.",
+      when: function () { return !fromQuickFlow || editingStepOverride === "basics"; },
       render: function (box) {
-        box.appendChild(el("p", { text: "بنسألك عن جسمك ونشاطك وصحتك وأكلك، عشان نحسب احتياجك اليومي التقريبي ويبني الأخصائي جدولك على أساسه." }));
-        box.appendChild(el("p", { class: "muted small", text: "إجاباتك الصحية سرية، ويطّلع عليها فريق متوازي المختص (أخصائي التغذية ومدرب اللياقة) فقط. تقدر تعبّي الاستمارة كاملة الآن وتحفظ طلبك في آخر خطوة." }));
-        if (!UID) {
-          box.appendChild(el("div", { class: "intro-returning-box" }, [
-            el("span", { text: "سجّلت استمارة سابقاً أو عندك حساب؟" }),
-            el("button", {
-              type: "button",
-              class: "link-btn",
-              style: "font-weight:800;",
-              text: "سجّل دخولك لاستعراضها أو تعديلها",
-              onclick: function () { openQuickLogin(); }
-            })
-          ]));
-        }
-      },
-      check: function () { return null; },
-      next: "ابدأ"
-    },
-    {
-      id: "country",
-      title: "وش دولتك؟",
-      hint: "نعرض لك أكلات بلدك الشعبية في جدولك.",
-      render: function (box) {
-        var s = el("select", { id: "f_country", onchange: function () { A.country = s.value; } });
-        s.appendChild(el("option", { value: "", text: "اختر الدولة" }));
-        COUNTRIES.forEach(function (c) { s.appendChild(el("option", { value: c.code, text: c.name })); });
-        s.value = A.country;
-        box.appendChild(s);
-      },
-      check: function () { return A.country ? null : "اختر دولتك."; }
-    },
-    {
-      id: "sexAge",
-      title: "الجنس والعمر",
-      render: function (box) {
-        box.appendChild(choices([{ value: "male", label: "ذكر" }, { value: "female", label: "أنثى" }],
-          A.sex, function (v) { A.sex = v; }, true));
-        box.appendChild(field("العمر بالسنوات", numInput("f_age", A.age, function (v) { A.age = v; }, "مثال: 30")));
+        box.appendChild(choices([
+          { value: "male", label: "ذكر" },
+          { value: "female", label: "أنثى" }
+        ], A.sex, function (v) {
+          A.sex = v;
+          if (v === "male") {
+            A.health.pregnancy = false;
+            A.health.pcos = false;
+          }
+        }, true));
+        box.appendChild(field("العمر (سنة)", numInput("f_age", A.age, function (v) { A.age = v; }, "مثال: 30")));
+        box.appendChild(field("الطول (سم)", numInput("f_h", A.heightCm, function (v) { A.heightCm = v; }, "مثال: 165")));
+        box.appendChild(field("الوزن الحالي (كجم)", numInput("f_w", A.weightKg, function (v) { A.weightKg = v; }, "مثال: 80")));
+        box.appendChild(el("p", { class: "step-hint", style: "margin:18px 0 6px; font-weight:700;", text: "هدفك:" }));
+        box.appendChild(choices([
+          { value: "lose", label: "نزول الوزن" },
+          { value: "maintain", label: "المحافظة على وزني", hint: "مع جدول أكل ورياضة منتظم" }
+        ], A.goal, function (v) { A.goal = v; }, true));
       },
       check: function () {
         if (!A.sex) return "اختر الجنس.";
-        var n = toNum(A.age);
-        if (!Number.isInteger(n) || !inRange(n, [1, CFG.limits.age[1]])) return "اكتب عمرك بالسنوات.";
+        var ag = toNum(A.age);
+        if (!Number.isInteger(ag) || !inRange(ag, [1, CFG.limits.age[1]])) return "اكتب عمرك بالسنوات.";
+        if (!inRange(toNum(A.heightCm), CFG.limits.heightCm)) return "اكتب طولك بالسنتيمتر (بين " + CFG.limits.heightCm[0] + " و" + CFG.limits.heightCm[1] + ").";
+        if (!inRange(toNum(A.weightKg), CFG.limits.weightKg)) return "اكتب وزنك بالكيلو (بين " + CFG.limits.weightKg[0] + " و" + CFG.limits.weightKg[1] + ").";
+        if (!A.goal) return "اختر هدفك.";
         return null;
       },
       after: function () {
@@ -1007,8 +1040,7 @@
       }
     },
     {
-      /* شاشة ولي الأمر — مخفيّة ما دام guardian.enabled = false في الإعداد.
-         لإرجاعها: فعّلها في functions/nutrition.config.json فقط. */
+      /* شاشة ولي الأمر — مخفيّة ما دام guardian.enabled = false في الإعداد */
       id: "guardian",
       title: "موافقة ولي الأمر",
       hint: function () { return "لأن عمرك أقل من " + CFG.minAge + " سنة، نحتاج موافقة ولي أمرك، والأخصائي بيتواصل معه."; },
@@ -1035,62 +1067,22 @@
       }
     },
     {
-      id: "body",
-      title: "الطول والوزن الحالي",
+      id: "goalDetail",
+      title: "هدفك التفصيلي ونشاطك",
+      hint: "لنضبط سعراتك وسرعة نزولك بشكل مريح ومناسب ليومك.",
       render: function (box) {
-        box.appendChild(field("الطول (سم)", numInput("f_h", A.heightCm, function (v) { A.heightCm = v; }, "مثال: 165")));
-        box.appendChild(field("الوزن الحالي (كجم)", numInput("f_w", A.weightKg, function (v) { A.weightKg = v; }, "مثال: 80")));
-      },
-      check: function () {
-        if (!inRange(toNum(A.heightCm), CFG.limits.heightCm)) return "اكتب طولك بالسنتيمتر (بين " + CFG.limits.heightCm[0] + " و" + CFG.limits.heightCm[1] + ").";
-        if (!inRange(toNum(A.weightKg), CFG.limits.weightKg)) return "اكتب وزنك بالكيلو (بين " + CFG.limits.weightKg[0] + " و" + CFG.limits.weightKg[1] + ").";
-        return null;
-      }
-    },
-    {
-      id: "goal",
-      title: "وش هدفك؟",
-      render: function (box) {
-        var paceBox = el("div", { class: A.goal === "lose" ? "" : "hidden" });
-        box.appendChild(choices([
-          { value: "lose", label: "نزول الوزن" },
-          { value: "maintain", label: "المحافظة على وزني", hint: "مع جدول أكل ورياضة منتظم" }
-        ], A.goal, function (v) { A.goal = v; paceBox.classList.toggle("hidden", v !== "lose"); }));
-        var d = CFG.paceDeficits;
-        paceBox.appendChild(el("p", { class: "step-hint", style: "margin-top:18px", text: "السرعة اللي تناسبك:" }));
-        paceBox.appendChild(choices([
-          { value: "slow", label: "هادئ", hint: "نقص تقريبي " + d.slow + " سعرة في اليوم — أسهل في الالتزام" },
-          { value: "moderate", label: "متوسط", hint: "نقص تقريبي " + d.moderate + " سعرة في اليوم" },
-          { value: "faster", label: "أسرع", hint: "نقص تقريبي " + d.faster + " سعرة في اليوم — يحتاج التزام أعلى" }
-        ], A.pace, function (v) { A.pace = v; }));
-        paceBox.appendChild(el("p", { class: "muted small", text: "السعرات ما تنزل تحت حد أدنى آمن مهما كانت السرعة، والأخصائي يراجعها." }));
-        box.appendChild(paceBox);
-      },
-      check: function () {
-        if (!A.goal) return "اختر هدفك.";
-        if (A.goal === "lose" && !A.pace) return "اختر السرعة اللي تناسبك.";
-        return null;
-      }
-    },
-    {
-      id: "target",
-      title: "وزنك المستهدف",
-      hint: "تقدر تعدّله لاحقاً مع الأخصائي.",
-      when: function () { return A.goal === "lose"; },
-      render: function (box) {
-        box.appendChild(field("الوزن المستهدف (كجم)", numInput("f_t", A.targetKg, function (v) { A.targetKg = v; }, "مثال: 70")));
-      },
-      check: function () {
-        var t = toNum(A.targetKg);
-        if (!inRange(t, CFG.limits.weightKg)) return "اكتب الوزن المستهدف بالكيلو.";
-        if (!(t < toNum(A.weightKg))) return "الوزن المستهدف لازم يكون أقل من وزنك الحالي (" + toNum(A.weightKg) + " كجم).";
-        return null;
-      }
-    },
-    {
-      id: "activity",
-      title: "مستوى نشاطك اليومي",
-      render: function (box) {
+        if (A.goal === "lose") {
+          var d = CFG.paceDeficits;
+          box.appendChild(el("p", { class: "step-hint", style: "margin:0 0 8px; font-weight:700; color:var(--text-dark);", text: "السرعة اللي تناسبك:" }));
+          box.appendChild(choices([
+            { value: "slow", label: "هادئ", hint: "نقص تقريبي " + d.slow + " سعرة يومياً — أسهل في الالتزام" },
+            { value: "moderate", label: "متوسط", hint: "نقص تقريبي " + d.moderate + " سعرة يومياً" },
+            { value: "faster", label: "أسرع", hint: "نقص تقريبي " + d.faster + " سعرة يومياً — يحتاج التزام أعلى" }
+          ], A.pace, function (v) { A.pace = v; }));
+          box.appendChild(el("p", { class: "muted small", style: "margin:8px 0 12px;", text: "السعرات لا تنزل أبداً تحت الحد الأدنى الآمن مهما كانت السرعة." }));
+          box.appendChild(field("الوزن المستهدف (كجم)", numInput("f_t", A.targetKg, function (v) { A.targetKg = v; }, "مثال: 70")));
+        }
+        box.appendChild(el("p", { class: "step-hint", style: "margin:" + (A.goal === "lose" ? "20px" : "0") + " 0 8px; font-weight:700; color:var(--text-dark);", text: "مستوى نشاطك اليومي:" }));
         box.appendChild(choices([
           { value: "sedentary", label: "خامل", hint: "أغلب يومك جالس، وما تمارس رياضة" },
           { value: "light", label: "خفيف", hint: "مشي أو رياضة خفيفة ١–٣ أيام في الأسبوع" },
@@ -1098,86 +1090,97 @@
           { value: "high", label: "عالي", hint: "رياضة قوية ٦–٧ أيام في الأسبوع، أو عمل بدني" }
         ], A.activity, function (v) { A.activity = v; }));
       },
-      check: function () { return A.activity ? null : "اختر مستوى نشاطك."; }
-    },
-    {
-      id: "health1",
-      title: "أسئلة صحية",
-      hint: "إجاباتك تساعد الأخصائي يبني لك جدول مناسب.",
-      render: function (box) {
-        var h = A.health;
-        [["diabetes", "عندك سكري؟"], ["hypertension", "عندك ضغط؟"],
-         ["heart", "عندك أي مرض في القلب؟"], ["kidneyLiver", "عندك أي مرض في الكلى أو الكبد؟"]]
-          .forEach(function (q) { box.appendChild(yesNo(q[1], h[q[0]], function (v) { h[q[0]] = v; })); });
-      },
       check: function () {
-        var h = A.health;
-        return [h.diabetes, h.hypertension, h.heart, h.kidneyLiver].some(function (v) { return v === null; })
-          ? "جاوب على كل الأسئلة." : null;
+        if (A.goal === "lose") {
+          if (!A.pace) return "اختر السرعة اللي تناسبك.";
+          var t = toNum(A.targetKg);
+          if (!inRange(t, CFG.limits.weightKg)) return "اكتب الوزن المستهدف بالكيلو.";
+          if (!(t < toNum(A.weightKg))) return "الوزن المستهدف لازم يكون أقل من وزنك الحالي (" + toNum(A.weightKg) + " كجم).";
+        }
+        if (!A.activity) return "اختر مستوى نشاطك.";
+        return null;
       }
     },
     {
-      id: "health2",
-      title: "أسئلة صحية",
+      id: "healthExtra",
+      title: "أسئلة أمان سريعة",
+      hint: function () {
+        return (fromQuickFlow && !showAllHealthInStep)
+          ? "نكمل فقط الأسئلة المتبقية التي لم تظهر لك سابقاً — إجاباتك سرية تماماً."
+          : "إجاباتك تساعد في تحديد المسار الآمن لك — وهي سرية تماماً.";
+      },
       render: function (box) {
         var h = A.health;
-        if (A.sex === "female") {
-          box.appendChild(yesNo("أنتِ حامل أو مرضعة حالياً؟", h.pregnancy, function (v) { h.pregnancy = v; }));
+        var askFull = !fromQuickFlow || showAllHealthInStep;
+        if (askFull) {
+          box.appendChild(yesNo("عندك سكري؟", h.diabetes, function (v) { h.diabetes = v; }));
+          box.appendChild(yesNo("عندك ضغط؟", h.hypertension, function (v) { h.hypertension = v; }));
+          if (A.sex === "female") {
+            box.appendChild(yesNo("أنتِ حامل أو مرضعة حالياً؟", h.pregnancy, function (v) { h.pregnancy = v; }));
+          }
         }
+        box.appendChild(yesNo("عندك أي مرض في القلب؟", h.heart, function (v) { h.heart = v; }));
+        box.appendChild(yesNo("عندك أي مرض في الكلى أو الكبد؟", h.kidneyLiver, function (v) { h.kidneyLiver = v; }));
         box.appendChild(yesNo("سويت قبل عملية في المعدة أو للسمنة؟ (مثل التكميم أو التحويل أو البالون)", h.surgery,
           function (v) { h.surgery = v; },
           field("وش العملية ومتى تقريباً؟ (اختياري)", textArea("f_surg", A.surgeryNote, function (v) { A.surgeryNote = v; }))));
+        box.appendChild(yesNo(
+          "عانيت حالياً أو سابقاً من اضطراب في الأكل؟ (مثل الشره، أو التقييد الشديد للأكل، أو الاستفراغ بعد الأكل)",
+          h.eatingDisorder, function (v) { h.eatingDisorder = v; }));
+
+        if (askFull || A.medications.has !== false) {
+          var m = A.medications;
+          box.appendChild(yesNo("تستخدم أي أدوية أو إبر حالياً؟", m.has, function (v) { m.has = v; },
+            field("وش الأدوية أو الإبر؟", textArea("f_meds", m.text, function (v) { m.text = v; }, "اسم الدواء، وإذا تعرف الجرعة"))));
+        }
       },
       check: function () {
         var h = A.health;
-        if (A.sex === "female" && h.pregnancy === null) return "جاوبي على سؤال الحمل والرضاعة.";
-        if (h.surgery === null) return "جاوب على سؤال العمليات.";
+        var askFull = !fromQuickFlow || showAllHealthInStep;
+        if (askFull) {
+          if (h.diabetes === null || h.hypertension === null) return "جاوب على كل الأسئلة.";
+          if (A.sex === "female" && h.pregnancy === null) return "جاوبي على سؤال الحمل والرضاعة.";
+        }
+        if (h.heart === null || h.kidneyLiver === null || h.surgery === null || h.eatingDisorder === null) {
+          return "جاوب على كل الأسئلة.";
+        }
+        if (askFull || A.medications.has !== false) {
+          if (A.medications.has === null) return "جاوب على سؤال الأدوية.";
+          if (A.medications.has && !A.medications.text.trim()) return "اكتب أسماء الأدوية أو الإبر.";
+        }
         return null;
       }
     },
     {
-      id: "eating",
-      title: "علاقتك بالأكل",
-      hint: "سؤال مهم، وإجابتك سرية ويطّلع عليها الأخصائي فقط.",
+      id: "foodPrefs",
+      title: "أكلك وتفضيلاتك",
+      hint: "نستخدمها لتنسيق الوجبات المناسبة لذوقك وبلدك.",
       render: function (box) {
-        box.appendChild(yesNo(
-          "عانيت حالياً أو سابقاً من اضطراب في الأكل؟ مثل نوبات أكل كثير بدون تحكّم (الشره)، أو تقييد شديد للأكل (فقدان الشهية العصبي)، أو الاستفراغ بعد الأكل.",
-          A.health.eatingDisorder, function (v) { A.health.eatingDisorder = v; }));
-      },
-      check: function () { return A.health.eatingDisorder === null ? "جاوب على السؤال." : null; }
-    },
-    {
-      id: "meds",
-      title: "الأدوية والحساسية",
-      render: function (box) {
-        var m = A.medications, al = A.allergies;
-        box.appendChild(yesNo("تستخدم أي أدوية حالياً؟", m.has, function (v) { m.has = v; },
-          field("وش الأدوية؟", textArea("f_meds", m.text, function (v) { m.text = v; }, "اسم الدواء، وإذا تعرف الجرعة"))));
+        var al = A.allergies;
+        if (!A.country) A.country = "SA";
+        var s = el("select", { id: "f_country", onchange: function () { A.country = s.value; } });
+        COUNTRIES.forEach(function (c) { s.appendChild(el("option", { value: c.code, text: c.name })); });
+        s.value = A.country;
+        box.appendChild(field("دولتك (لأكلات بلدك الشعبية)", s));
+
         box.appendChild(yesNo("عندك حساسية من أكلات معيّنة؟", al.has, function (v) { al.has = v; },
           field("وش الأكلات؟", textArea("f_all", al.text, function (v) { al.text = v; }, "مثال: الفول السوداني، الروبيان"))));
+        box.appendChild(yesNo("أنت نباتي؟", A.vegetarian, function (v) { A.vegetarian = v; }));
+        box.appendChild(field("أكلات ما تحبها (اختياري)",
+          textArea("f_dis", A.dislikes, function (v) { A.dislikes = v; }, "مثال: الباذنجان، السمك")));
       },
       check: function () {
-        var m = A.medications, al = A.allergies;
-        if (m.has === null || al.has === null) return "جاوب على السؤالين.";
-        if (m.has && !m.text.trim()) return "اكتب أسماء الأدوية.";
-        if (al.has && !al.text.trim()) return "اكتب الأكلات اللي عندك منها حساسية.";
+        if (!A.country) return "اختر دولتك.";
+        if (A.allergies.has === null) return "جاوب على سؤال الحساسية.";
+        if (A.allergies.has && !A.allergies.text.trim()) return "اكتب الأكلات اللي عندك منها حساسية.";
+        if (A.vegetarian === null) return "جاوب على سؤال النباتي.";
         return null;
       }
     },
     {
-      id: "prefs",
-      title: "تفضيلاتك في الأكل",
-      render: function (box) {
-        box.appendChild(field("أكلات ما تحبها (اختياري)",
-          textArea("f_dis", A.dislikes, function (v) { A.dislikes = v; }, "مثال: الباذنجان، السمك")));
-        box.appendChild(yesNo("أنت نباتي؟", A.vegetarian, function (v) { A.vegetarian = v; }));
-      },
-      check: function () { return A.vegetarian === null ? "جاوب على سؤال النباتي." : null; }
-    },
-    {
-      id: "contact",
-      title: "بيانات التواصل لإشعارك باعتماد جدولك 🎯",
-      hint: "اكتب اسمك ورقم الواتساب لنربط خطتك باسمك ونرسل لك إشعار اعتماد الأخصائي لجدولك.",
+      id: "contactConsent",
+      title: "بياناتك والموافقة",
+      hint: "اكتب اسمك ورقم الواتساب لحفظ خطتك وإشعارك بالتحديثات.",
       render: function (box) {
         box.appendChild(field("الاسم الكريم", el("input", {
           id: "f_name", type: "text", maxlength: "80", autocomplete: "name",
@@ -1191,34 +1194,23 @@
           value: A.phone || "",
           oninput: function (e) { A.phone = e.target.value; }
         })));
-        box.appendChild(el("p", {
-          class: "muted small",
-          style: "margin-top:10px; line-height:1.55;",
-          text: "🔒 رقمك سري ويُستخدم فقط لإشعارك باعتماد جدولك ومتابعة الأخصائي معك — بدون أي رسائل تسويقية مزعجة."
-        }));
+
+        var c = A.consent;
+        function cbox(id, key, kids) {
+          var i = el("input", { type: "checkbox", id: id, onchange: function () { c[key] = i.checked; } });
+          i.checked = c[key];
+          return el("label", { class: "check", for: id, style: "margin-top:12px;" }, [i, el("span", {}, kids)]);
+        }
+        box.appendChild(el("div", { style: "margin-top:14px; padding-top:12px; border-top:1px solid var(--border);" }, [
+          cbox("f_terms", "terms", ["قرأت ", el("a", { href: "/terms", target: "_blank", text: "الشروط والأحكام" }), " وأوافق عليها."]),
+          cbox("f_health", "health", ["أوافق على معالجة بياناتي الصحية لغرض إعداد جدولي ومتابعتي، كما هو موضح في ",
+            el("a", { href: "/privacy", target: "_blank", text: "سياسة الخصوصية" }), "."])
+        ]));
       },
       check: function () {
         if (!A.name || A.name.trim().length < 2) return "اكتب اسمك الكريم.";
         var ph = cleanPhoneStr(A.phone);
         if (!/^\+?[0-9]{7,16}$/.test(ph)) return "اكتب رقم الجوال بشكل صحيح (مثال: 05xxxxxxxx).";
-        return null;
-      }
-    },
-    {
-      id: "consent",
-      title: "الموافقات",
-      render: function (box) {
-        var c = A.consent;
-        function cbox(id, key, kids) {
-          var i = el("input", { type: "checkbox", id: id, onchange: function () { c[key] = i.checked; } });
-          i.checked = c[key];
-          return el("label", { class: "check", for: id }, [i, el("span", {}, kids)]);
-        }
-        box.appendChild(cbox("f_terms", "terms", ["قرأت ", el("a", { href: "/terms", target: "_blank", text: "الشروط والأحكام" }), " وأوافق عليها."]));
-        box.appendChild(cbox("f_health", "health", ["أوافق على معالجة بياناتي الصحية لغرض إعداد جدولي ومتابعتي، كما هو موضح في ",
-          el("a", { href: "/privacy", target: "_blank", text: "سياسة الخصوصية" }), "."]));
-      },
-      check: function () {
         if (!A.consent.terms) return "الموافقة على الشروط مطلوبة.";
         if (!A.consent.health) return "الموافقة على معالجة البيانات الصحية مطلوبة.";
         return null;
@@ -1231,34 +1223,35 @@
       },
       hint: function () {
         return hasExistingProfile
-          ? "اضغط «تعديل» بجانب أي إجابة ترغب بتحديثها، ثم اضغط «حفظ التعديلات وإرسالها»."
+          ? "اضغط «تعديل» بجانب أي إجابة ترغب بتحديثها، ثم احفظ تعديلاتك."
           : "اضغط «تعديل» عند أي إجابة تبي تغيّرها.";
       },
       render: function (box) { box.appendChild(reviewList()); },
       check: function () { return null; },
       next: function () {
-        if (!UID) return "التالي: حفظ الطلب وإرساله";
-        return hasExistingProfile ? "حفظ التعديلات وإرسالها" : "إرسال الاستمارة";
+        if (!UID) return "التالي: حفظ الطلب";
+        if (hasExistingProfile) return "حفظ التعديلات";
+        return selectedPlanKey === "starter" ? "تفعيل جدولي المجاني" : "إرسال الاستمارة";
       }
     },
     {
       id: "account",
       when: function () { return !UID; },
-      badge: "✅ اكتملت إجاباتك بنجاح — خطوة أخيرة",
+      badge: "اكتملت إجاباتك — خطوة أخيرة",
       title: function () {
-        return authStepMode === "signup"
-          ? "احفظ طلبك وأرسله للأخصائي"
-          : "سجّل دخولك لحفظ وإرسال طلبك";
+        if (authStepMode === "signin") return "سجّل دخولك لحفظ طلبك";
+        return selectedPlanKey === "starter" ? "احفظ حسابك وافتح جدولك المجاني" : "احفظ طلبك وأرسله للأخصائي";
       },
       hint: function () {
-        return authStepMode === "signup"
-          ? "لحفظ استمارتك الصحية وإرسالها لأخصائي التغذية ومتابعة اعتماد جدولك، أنشئ حسابك الآن ببريدك الإلكتروني وكلمة مرور جديدة — أو ادخل مباشرةً بحساب Google."
-          : "سجّل دخولك بحسابك الحالي لحفظ طلبك وإرساله للأخصائي (وإذا كانت لديك استمارة سابقة ستظهر لك لتتمكن من استعراضها وتعديلها).";
+        if (authStepMode === "signin") {
+          return "سجّل دخولك بحسابك الحالي لحفظ طلبك (وإذا كانت لديك استمارة سابقة ستظهر لك لتتمكن من استعراضها وتعديلها).";
+        }
+        return selectedPlanKey === "starter"
+          ? "أنشئ حسابك الآن ببريدك الإلكتروني أو عبر Google لتفعيل باقة الانطلاقة المجانية الآلية (أول 3 كجم أو 14 يوماً بدون بطاقة بنكية)."
+          : "أنشئ حسابك الآن ببريدك الإلكتروني أو عبر Google لحفظ استمارتك وإرسالها للأخصائي المختار.";
       },
       render: function (box) {
         var isUp = authStepMode === "signup";
-
-        /* محوّل التبويب بين حساب جديد وحساب حالي */
         var tabs = el("div", { class: "intake-auth-tabs", role: "tablist" }, [
           el("button", {
             type: "button",
@@ -1285,19 +1278,17 @@
         ]);
         box.appendChild(tabs);
 
-        /* زر الدخول المباشر عبر Google */
         var gBtn = el("button", {
           type: "button",
           id: "btnStepGoogle",
           class: "btn--google-modern",
-          html: GOOGLE_SVG + '<span>' + (isUp ? "حفظ وإرسال الطلب مباشرة عبر Google" : "تسجيل الدخول السريع عبر Google") + '</span>',
+          html: GOOGLE_SVG + '<span>' + (isUp ? "حفظ الطلب مباشرة عبر Google" : "تسجيل الدخول السريع عبر Google") + '</span>',
           onclick: function () { handleStepGoogleAuth(); }
         });
         box.appendChild(gBtn);
 
         box.appendChild(el("div", { class: "divider", text: "أو بالبريد الإلكتروني" }));
 
-        /* حقل البريد الإلكتروني */
         var emailInp = el("input", {
           id: "f_auth_email",
           type: "email",
@@ -1311,7 +1302,6 @@
         });
         box.appendChild(field("البريد الإلكتروني", emailInp));
 
-        /* حقل كلمة المرور مع زر إظهار/إخفاء */
         var pwInp = el("input", {
           id: "f_auth_pw",
           type: "password",
@@ -1333,14 +1323,13 @@
             eyeBtn.innerHTML = show ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
           }
         });
-        var pwWrap = el("div", { class: "pw-field-wrap" }, [pwInp, eyeBtn]);
         box.appendChild(el("div", {}, [
           el("label", { for: "f_auth_pw", text: isUp ? "كلمة المرور الجديدة" : "كلمة المرور" }),
-          pwWrap
+          el("div", { class: "pw-field-wrap" }, [pwInp, eyeBtn])
         ]));
 
         if (!isUp) {
-          var forgotRow = el("div", { style: "margin-top:8px; text-align:left;" }, [
+          box.appendChild(el("div", { style: "margin-top:8px; text-align:left;" }, [
             el("button", {
               type: "button",
               class: "link-btn",
@@ -1362,17 +1351,15 @@
                 });
               }
             })
-          ]);
-          box.appendChild(forgotRow);
+          ]));
         }
 
-        /* زر بارز وواضح للتبديل لمن لديه حساب سابق */
         box.appendChild(el("button", {
           type: "button",
           class: "btn-switch-account-mode",
           text: isUp
-            ? "👤 عندك حساب من قبل؟ اضغط هنا لتسجيل دخولك"
-            : "✨ ما عندك حساب؟ اضغط هنا لإنشاء حساب جديد",
+            ? "عندك حساب من قبل؟ اضغط هنا لتسجيل دخولك"
+            : "ما عندك حساب؟ اضغط هنا لإنشاء حساب جديد",
           onclick: function () {
             if (sending || inlineAuthBusy) return;
             authStepMode = isUp ? "signin" : "signup";
@@ -1391,7 +1378,8 @@
         return null;
       },
       next: function () {
-        return authStepMode === "signup" ? "إنشاء الحساب وإرسال الطلب" : "تسجيل الدخول والمتابعة";
+        if (authStepMode === "signin") return "تسجيل الدخول والمتابعة";
+        return selectedPlanKey === "starter" ? "إنشاء الحساب وفتح جدولي" : "إنشاء الحساب وإرسال الطلب";
       }
     }
   ];
@@ -1402,13 +1390,20 @@
   }
   function visible(i) { var s = STEPS[i]; return !s.when || s.when(); }
 
-  /* يعيد فهرس أول خطوة بيانات غير مكتملة قبل المراجعة، أو -1 إذا كانت كلها سليمة */
   function firstInvalidDataStep() {
     var revIdx = stepIndex("review");
     for (var i = 0; i < revIdx; i++) {
-      if (!visible(i)) continue;
-      if (STEPS[i].check()) return i;
-      if (STEPS[i].id === "sexAge" && eligibility(toNum(A.age)) === "too_young") return i;
+      var st = STEPS[i];
+      if (!visible(i)) {
+        /* نتحقق أيضاً من صحة خطوة basics حتى لو كانت مخفية بسبب fromQuickFlow */
+        if (st.id === "basics" && st.check()) {
+          editingStepOverride = "basics";
+          return i;
+        }
+        continue;
+      }
+      if (st.check()) return i;
+      if (st.id === "basics" && eligibility(toNum(A.age)) === "too_young") return i;
     }
     return -1;
   }
@@ -1431,29 +1426,31 @@
   function reviewList() {
     var h = A.health;
     var rows = [
-      ["country", "الدولة", countryName(A.country)],
-      ["sexAge", "الجنس والعمر", (LBL.sex[A.sex] || "—") + "، " + toNum(A.age) + " سنة"],
-      ["body", "الطول والوزن", toNum(A.heightCm) + " سم، " + toNum(A.weightKg) + " كجم"],
-      ["goal", "الهدف", (LBL.goal[A.goal] || "—") + (A.goal === "lose" ? " — " + (LBL.pace[A.pace] || "") : "")]
+      ["basics", "الجنس والعمر", (LBL.sex[A.sex] || "—") + "، " + toNum(A.age) + " سنة"],
+      ["basics", "الطول والوزن", toNum(A.heightCm) + " سم، " + toNum(A.weightKg) + " كجم"],
+      ["goalDetail", "الهدف", (LBL.goal[A.goal] || "—") + (A.goal === "lose" ? " — " + (LBL.pace[A.pace] || "") : "")]
     ];
-    if (A.goal === "lose") rows.push(["target", "الوزن المستهدف", toNum(A.targetKg) + " كجم"]);
-    rows.push(["activity", "النشاط", LBL.activity[A.activity] || "—"]);
-    rows.push(["health1", "السكري / الضغط / القلب / الكلى والكبد",
+    if (A.goal === "lose") rows.push(["goalDetail", "الوزن المستهدف", toNum(A.targetKg) + " كجم"]);
+    rows.push(["goalDetail", "النشاط", LBL.activity[A.activity] || "—"]);
+    rows.push(["healthExtra", "السكري / الضغط / القلب / الكلى والكبد",
       [h.diabetes, h.hypertension, h.heart, h.kidneyLiver].map(yn).join(" / ")]);
-    if (A.sex === "female") rows.push(["health2", "حمل أو رضاعة", yn(h.pregnancy)]);
-    rows.push(["health2", "عملية سابقة", yn(h.surgery) + (h.surgery && A.surgeryNote ? " — " + A.surgeryNote : "")]);
-    rows.push(["eating", "اضطرابات الأكل", yn(h.eatingDisorder)]);
-    rows.push(["meds", "الأدوية", A.medications.has ? A.medications.text : "لا"]);
-    rows.push(["meds", "الحساسية", A.allergies.has ? A.allergies.text : "لا"]);
-    rows.push(["prefs", "أكلات ما تحبها", A.dislikes || "—"]);
-    rows.push(["prefs", "نباتي", yn(A.vegetarian)]);
-    rows.push(["contact", "الاسم والجوال", (A.name || "").trim() + " · " + cleanPhoneStr(A.phone)]);
+    if (A.sex === "female") rows.push(["healthExtra", "حمل أو رضاعة", yn(h.pregnancy)]);
+    rows.push(["healthExtra", "عملية سابقة", yn(h.surgery) + (h.surgery && A.surgeryNote ? " — " + A.surgeryNote : "")]);
+    rows.push(["healthExtra", "اضطرابات الأكل", yn(h.eatingDisorder)]);
+    rows.push(["healthExtra", "الأدوية", A.medications.has ? A.medications.text : "لا"]);
+    rows.push(["foodPrefs", "الدولة", countryName(A.country)]);
+    rows.push(["foodPrefs", "الحساسية", A.allergies.has ? A.allergies.text : "لا"]);
+    rows.push(["foodPrefs", "أكلات ما تحبها", A.dislikes || "—"]);
+    rows.push(["foodPrefs", "نباتي", yn(A.vegetarian)]);
+    rows.push(["contactConsent", "الاسم والجوال", (A.name || "").trim() + " · " + cleanPhoneStr(A.phone)]);
 
     var dl = el("dl", { class: "review" });
     rows.forEach(function (r) {
       dl.appendChild(el("dt", {}, [r[1] + " · ", el("button", { type: "button", class: "link-btn edit", text: "تعديل",
         onclick: function () {
           editingFromReview = true;
+          if (r[0] === "basics") editingStepOverride = "basics";
+          if (r[0] === "healthExtra") showAllHealthInStep = true;
           go(stepIndex(r[0]), true);
         } })]));
       dl.appendChild(el("dd", { text: r[2] }));
@@ -1462,20 +1459,25 @@
   }
 
   /* ===== التنقّل ===== */
+  function firstVisibleIndex() {
+    for (var i = 0; i < STEPS.length; i++) if (visible(i)) return i;
+    return 0;
+  }
+
   function render() {
     if (!visible(idx)) {
-      idx = nextVisible(idx, -1);
-      if (idx < 0) idx = 0;
+      var prev = nextVisible(idx, -1);
+      idx = prev >= 0 ? prev : firstVisibleIndex();
     }
     var s = STEPS[idx];
-    var total = STEPS.filter(function (_, i) { return visible(i); }).length;
+    var visList = STEPS.filter(function (_, i) { return visible(i); });
+    var total = visList.length;
     var pos = STEPS.slice(0, idx + 1).filter(function (_, i) { return visible(i); }).length;
-    var pct = Math.round((pos / total) * 100);
+    var pct = total > 0 ? Math.round((pos / total) * 100) : 100;
     $("bar").style.width = pct + "%";
     if ($("stepCounterText")) $("stepCounterText").textContent = "الخطوة " + pos + " من " + total;
     if ($("stepPercentText")) $("stepPercentText").textContent = pct + "%";
 
-    /* تحديث شريط الاستمارة السابقة وأزراره السريعة */
     var notice = $("editNotice");
     if (notice) {
       notice.classList.toggle("hidden", !hasExistingProfile);
@@ -1505,14 +1507,15 @@
       btnReturn.classList.toggle("hidden", !(editingFromReview && s.id !== "review" && s.id !== "account"));
     }
 
-    $("back").classList.toggle("hidden", idx === 0);
+    var isFirst = (nextVisible(idx, -1) < 0);
+    $("back").classList.toggle("hidden", isFirst);
     $("back").disabled = false;
     var nextLabel = typeof s.next === "function" ? s.next() : (s.next || "التالي");
     $("next").textContent = nextLabel;
     $("next").disabled = false;
     window.scrollTo(0, 0);
     var first = box.querySelector("input,select,textarea");
-    if (first && idx > 0 && window.matchMedia("(min-width: 720px)").matches) first.focus();
+    if (first && !isFirst && window.matchMedia("(min-width: 720px)").matches) first.focus();
   }
 
   function go(i, push) {
@@ -1550,22 +1553,25 @@
       handleAccountStepEmailAuth();
       return;
     }
-    go(nextVisible(idx, 1), true);
+    var ni = nextVisible(idx, 1);
+    if (STEPS[ni] && STEPS[ni].id === "review") {
+      editingStepOverride = null;
+      showAllHealthInStep = false;
+    }
+    go(ni, true);
   }
 
   function onBack() {
     if (sending || inlineAuthBusy) return;
-    if (idx <= 0) return;
+    var prev = nextVisible(idx, -1);
+    if (prev < 0) return;
     if (historyDepth > 0) {
       history.back();
     } else {
-      var prev = nextVisible(idx, -1);
-      if (prev >= 0) {
-        idx = prev;
-        save();
-        history.replaceState({ step: idx }, "");
-        render();
-      }
+      idx = prev;
+      save();
+      history.replaceState({ step: idx }, "");
+      render();
     }
   }
 
@@ -1575,6 +1581,8 @@
     var e = s.check();
     if (e) { $("err").textContent = e; return; }
     if (s.after && !s.after()) return;
+    editingStepOverride = null;
+    showAllHealthInStep = false;
     var bad = firstInvalidDataStep();
     if (bad >= 0) {
       go(bad, true);
@@ -1585,26 +1593,30 @@
 
   window.addEventListener("popstate", function (ev) {
     if (historyDepth > 0) historyDepth--;
-    if ($("tooYoung") && !$("tooYoung").classList.contains("hidden")) {
-      $("tooYoung").classList.add("hidden");
-      $("form").classList.remove("hidden");
+    if (ev.state && ev.state.tooYoung) {
+      showScreen("tooYoung");
+      return;
     }
-    var i = ev.state && typeof ev.state.step === "number" ? ev.state.step : 0;
-    if (i >= 0 && i < STEPS.length) {
-      idx = visible(i) ? i : nextVisible(i, -1);
-      if (idx < 0) idx = 0;
-      save();
-      render();
+    if (activeScreen === "tooYoung") {
+      showScreen(fromQuickFlow && ev.state && ev.state.fromQuick ? "quickFlow" : "form");
+    }
+    if (activeScreen === "form") {
+      var i = ev.state && typeof ev.state.step === "number" ? ev.state.step : firstVisibleIndex();
+      if (i >= 0 && i < STEPS.length) {
+        idx = visible(i) ? i : nextVisible(i, -1);
+        if (idx < 0) idx = firstVisibleIndex();
+        save();
+        render();
+      }
     }
   });
 
   /* ===== أقل من السن المسموح ===== */
   function showTooYoung() {
-    $("form").classList.add("hidden");
-    $("tooYoung").classList.remove("hidden");
+    var cameFromQuick = (activeScreen === "quickFlow");
+    showScreen("tooYoung");
     historyDepth++;
-    history.pushState({ step: idx, tooYoung: true }, "");
-    window.scrollTo(0, 0);
+    history.pushState({ step: idx, tooYoung: true, fromQuick: cameFromQuick }, "");
   }
 
   /* ============================================================
@@ -1619,9 +1631,12 @@
   function loadExistingProfileForEdit(profileDoc) {
     hasExistingProfile = true;
     existingProfileDoc = profileDoc || {};
+    fromQuickFlow = false;
+    showAllHealthInStep = true;
+    editingStepOverride = null;
     clearStoredDrafts();
     A = merge(blank(), existingProfileDoc.answers || {});
-    /* الاستمارة السابقة محفوظة بموافقة مسبقة؛ نُبقي مربّعَي الموافقة مفعّلين لتسهيل التعديل المباشر */
+    if (!A.country) A.country = "SA";
     A.consent = { terms: true, health: true };
 
     var bad = firstInvalidDataStep();
@@ -1633,19 +1648,12 @@
       editingFromReview = false;
     }
 
-    $("boot").classList.add("hidden");
-    if ($("specialistPicker")) $("specialistPicker").classList.add("hidden");
-    if ($("quickFlow")) $("quickFlow").classList.add("hidden");
-    if ($("quickBlockedCard")) $("quickBlockedCard").classList.add("hidden");
-    if ($("quickPackageCard")) $("quickPackageCard").classList.add("hidden");
-    if ($("quickLoginCard")) $("quickLoginCard").classList.add("hidden");
-    if ($("existingIntakeCard")) $("existingIntakeCard").classList.add("hidden");
     if (existingProfileDoc.specialistSnapshot && existingProfileDoc.specialistSnapshot.id) {
       selectedSpecialist = existingProfileDoc.specialistSnapshot;
       assignmentMode = existingProfileDoc.assignmentMode || "manual";
     }
     renderSpecBar("fullSpecBar", false);
-    $("form").classList.remove("hidden");
+    showScreen("form");
     history.replaceState({ step: idx }, "");
     render();
   }
@@ -1658,22 +1666,16 @@
     if (metaBox) {
       metaBox.innerHTML = "";
       var lines = [];
-      if (prevAns.name) lines.push("👤 الاسم المسجّل: " + prevAns.name);
+      if (prevAns.name) lines.push("الاسم المسجّل: " + prevAns.name);
       if (prevAns.weightKg) {
         var goalTxt = prevAns.goal === "lose" ? "نزول الوزن" : (prevAns.goal === "maintain" ? "المحافظة على الوزن" : "");
-        lines.push("⚖️ الوزن في الاستمارة السابقة: " + prevAns.weightKg + " كجم" + (goalTxt ? " (" + goalTxt + ")" : ""));
+        lines.push("الوزن في الاستمارة السابقة: " + prevAns.weightKg + " كجم" + (goalTxt ? " (" + goalTxt + ")" : ""));
       }
-      lines.push("📌 حالة الطلب الحالي: " + statusLabelAr(existingProfileDoc.status));
-      lines.forEach(function (t) {
-        metaBox.appendChild(el("div", { text: t }));
-      });
+      lines.push("حالة الطلب الحالي: " + statusLabelAr(existingProfileDoc.status));
+      lines.forEach(function (t) { metaBox.appendChild(el("div", { text: t })); });
     }
     if ($("existingIntakeErr")) $("existingIntakeErr").textContent = "";
-    $("boot").classList.add("hidden");
-    $("form").classList.add("hidden");
-    if ($("quickLoginCard")) $("quickLoginCard").classList.add("hidden");
-    $("existingIntakeCard").classList.remove("hidden");
-    window.scrollTo(0, 0);
+    showScreen("existingIntakeCard");
   }
 
   function syncUserDisplayName(user) {
@@ -1689,7 +1691,6 @@
     }, { merge: true }).catch(function () {});
   }
 
-  /* يُستدعى بعد نجاح الدخول/التسجيل في الخطوة الأخيرة لإرسال الطلب أو إظهار الاستمارة السابقة */
   function afterEndStepAuth(user) {
     UID = user.uid;
     updateHeaderAuthUI();
@@ -1698,12 +1699,10 @@
     return firebase.firestore().collection("profiles").doc(user.uid).get().then(function (snap) {
       inlineAuthBusy = false;
       if (snap.exists) {
-        /* الحساب يملك استمارة سابقة بالفعل ➔ نخبر العميل ونخيّره بين تعديل استمارته السابقة أو اعتماد إجاباته الجديدة */
         sending = false;
         showExistingIntakeChoiceCard(snap.data() || {});
         return;
       }
-      /* لا توجد استمارة سابقة ➔ حفظ وإرسال الاستمارة مباشرةً */
       submitAnswersForUser(user);
     }).catch(function () {
       inlineAuthBusy = false;
@@ -1786,33 +1785,107 @@
     });
   }
 
-  /* ===== بطاقة الدخول السريع (لمن ضغط «عندك حساب؟ دخول» قبل إكمال الاستمارة) ===== */
-  function openQuickLogin() {
+  /* ===== بطاقة الدخول السريع / إنشاء الحساب للباقات المدفوعة ===== */
+  function renderQuickLoginCard() {
+    var isUp = qlMode === "signup";
+    var tabUp = $("qlTabSignup");
+    var tabIn = $("qlTabSignin");
+    if (tabUp) {
+      tabUp.classList.toggle("active", isUp);
+      tabUp.setAttribute("aria-selected", String(isUp));
+    }
+    if (tabIn) {
+      tabIn.classList.toggle("active", !isUp);
+      tabIn.setAttribute("aria-selected", String(!isUp));
+    }
+
+    var spName = (selectedSpecialist && selectedSpecialist.name) ? selectedSpecialist.name : "الأخصائي المختار";
+    var titleEl = $("qlTitle");
+    var subEl = $("qlSubtitle");
+    var gText = $("qlGoogleText");
+    var pwInp = $("qlPw");
+    var forgotWrap = $("qlForgotWrap");
+    var subBtn = $("qlSubmit");
+    var backBtn = $("qlBackToForm");
+
+    if (pendingPaidPlan) {
+      var pLabel = pendingPaidPlan === "intensive" ? "الباقة المكثّفة" : "باقة المتابعة";
+      if (titleEl) titleEl.textContent = isUp ? ("أنشئ حسابك لمتابعة الدفع (" + pLabel + ")") : ("سجّل دخولك لمتابعة الدفع (" + pLabel + ")");
+      if (subEl) subEl.textContent = "نحفظ اختيارك (" + spName + ") وإجاباتك السريعة، ثم نحوّلك مباشرة للدفع الآمن عبر ميسر.";
+      if (gText) gText.textContent = isUp ? "المتابعة بحساب Google نحو الدفع" : "تسجيل الدخول عبر Google نحو الدفع";
+      if (subBtn) subBtn.textContent = isUp ? "إنشاء الحساب والمتابعة للدفع" : "تسجيل الدخول والمتابعة للدفع";
+      if (backBtn) backBtn.textContent = "← العودة لاختيار الباقة";
+    } else {
+      if (titleEl) titleEl.textContent = isUp ? "إنشاء حساب جديد" : "تسجيل الدخول لحسابك";
+      if (subEl) subEl.textContent = isUp
+        ? "أنشئ حسابك الآن لحفظ إجاباتك ومتابعة خطتك في متوازي."
+        : "سجّل دخولك لاستعراض استمارتك السابقة وتعديلها، أو لإكمال طلبك على حسابك الحالي.";
+      if (gText) gText.textContent = "المتابعة السريعة بحساب Google";
+      if (subBtn) subBtn.textContent = isUp ? "إنشاء الحساب" : "تسجيل الدخول";
+      if (backBtn) backBtn.textContent = "← العودة";
+    }
+
+    if (pwInp) {
+      pwInp.setAttribute("autocomplete", isUp ? "new-password" : "current-password");
+      pwInp.setAttribute("placeholder", isUp ? "٦ أحرف أو أرقام على الأقل" : "••••••••");
+    }
+    if (forgotWrap) forgotWrap.classList.toggle("hidden", isUp);
+    if ($("qlMsg")) {
+      $("qlMsg").textContent = "";
+      $("qlMsg").className = "msg";
+    }
+  }
+
+  function openQuickLogin(opts) {
     if (!$("quickLoginCard")) return;
-    $("boot").classList.add("hidden");
-    $("form").classList.add("hidden");
-    if ($("tooYoung")) $("tooYoung").classList.add("hidden");
-    if ($("existingIntakeCard")) $("existingIntakeCard").classList.add("hidden");
-    $("qlMsg").textContent = "";
-    $("qlMsg").className = "msg";
-    $("quickLoginCard").classList.remove("hidden");
-    window.scrollTo(0, 0);
+    var o = opts && typeof opts === "object" ? opts : {};
+    qlMode = o.mode === "signup" ? "signup" : "signin";
+    pendingPaidPlan = o.paidPlan || null;
+    if (activeScreen && activeScreen !== "quickLoginCard" && activeScreen !== "boot") {
+      screenBeforeLogin = activeScreen;
+    }
+    renderQuickLoginCard();
+    showScreen("quickLoginCard");
     if ($("qlEmail")) $("qlEmail").focus();
   }
 
   function closeQuickLogin() {
     if (!$("quickLoginCard")) return;
-    $("quickLoginCard").classList.add("hidden");
-    $("form").classList.remove("hidden");
-    render();
+    pendingPaidPlan = null;
+    var target = screenBeforeLogin || "specialistPicker";
+    showScreen(target);
+    if (target === "form") render();
   }
 
   function handleQuickLoginSuccess(user) {
     UID = user.uid;
     updateHeaderAuthUI();
+
+    /* إذا جاء من اختيار باقة مدفوعة ⇒ نحفظ submitQuickIntake فوراً ثم ننتقل للدفع */
+    if (pendingPaidPlan) {
+      var planKey = pendingPaidPlan;
+      pendingPaidPlan = null;
+      var targetPayUrl = "/account?pay=" + encodeURIComponent(planKey) + "#plans";
+      if ($("qlMsg")) {
+        $("qlMsg").className = "msg";
+        $("qlMsg").textContent = "جاري حفظ اختيارك وتحويلك للدفع الآمن…";
+      }
+      return firebase.app().functions(REGION).httpsCallable("submitQuickIntake")({
+        specialistId: selectedSpecialist ? selectedSpecialist.id : "",
+        assignmentMode: assignmentMode,
+        quickAnswers: Q
+      }).then(function () {
+        inlineAuthBusy = false;
+        clearQuickState();
+        location.href = targetPayUrl;
+      }).catch(function () {
+        inlineAuthBusy = false;
+        location.href = targetPayUrl;
+      });
+    }
+
     return firebase.firestore().collection("profiles").doc(user.uid).get().then(function (snap) {
       inlineAuthBusy = false;
-      $("quickLoginCard").classList.add("hidden");
       if (snap.exists) {
         var docData = snap.data() || {};
         if (hasMeaningfulAnswers(A)) {
@@ -1828,20 +1901,34 @@
           idx = stepIndex("review");
         }
         save();
-        $("form").classList.remove("hidden");
-        render();
+        var target = screenBeforeLogin || "specialistPicker";
+        showScreen(target);
+        if (target === "form") render();
       }
     }).catch(function () {
       inlineAuthBusy = false;
-      $("quickLoginCard").classList.add("hidden");
-      $("form").classList.remove("hidden");
-      render();
+      var target = screenBeforeLogin || "specialistPicker";
+      showScreen(target);
+      if (target === "form") render();
     });
   }
 
   function setupQuickLoginEvents() {
     var signInBtn = $("headerSignInBtn");
-    if (signInBtn) signInBtn.addEventListener("click", openQuickLogin);
+    if (signInBtn) signInBtn.addEventListener("click", function () { openQuickLogin({ mode: "signin" }); });
+
+    var tabUp = $("qlTabSignup");
+    var tabIn = $("qlTabSignin");
+    if (tabUp) tabUp.addEventListener("click", function () {
+      if (inlineAuthBusy || qlMode === "signup") return;
+      qlMode = "signup";
+      renderQuickLoginCard();
+    });
+    if (tabIn) tabIn.addEventListener("click", function () {
+      if (inlineAuthBusy || qlMode === "signin") return;
+      qlMode = "signin";
+      renderQuickLoginCard();
+    });
 
     var backBtn = $("qlBackToForm");
     if (backBtn) backBtn.addEventListener("click", function () {
@@ -1877,19 +1964,30 @@
       });
     }
 
-    function runQuickAuth(promise) {
+    function runQuickAuth(promise, isSignupAttempt) {
       if (inlineAuthBusy) return;
       inlineAuthBusy = true;
       $("qlSubmit").disabled = true;
       $("qlGoogle").disabled = true;
       $("qlMsg").className = "msg";
-      $("qlMsg").textContent = "جاري تسجيل الدخول وفحص استمارتك…";
+      $("qlMsg").textContent = pendingPaidPlan
+        ? "جاري التحقق من الحساب وحفظ طلبك…"
+        : "جاري تسجيل الدخول وفحص استمارتك…";
       promise.then(function () {
         var u = firebase.auth().currentUser;
         if (!u) throw new Error("no_user");
         return handleQuickLoginSuccess(u);
       }).catch(function (e) {
         inlineAuthBusy = false;
+        if (isSignupAttempt && e && e.code === "auth/email-already-in-use") {
+          qlMode = "signin";
+          if ($("qlPw")) $("qlPw").value = "";
+          renderQuickLoginCard();
+          $("qlMsg").className = "msg err";
+          $("qlMsg").textContent = AUTH_ERRORS["auth/email-already-in-use"];
+          if ($("qlPw")) $("qlPw").focus();
+          return;
+        }
         $("qlMsg").className = "msg err";
         $("qlMsg").textContent = authErrText(e);
       }).then(function () {
@@ -1901,7 +1999,7 @@
     var qlGoogle = $("qlGoogle");
     if (qlGoogle) {
       qlGoogle.addEventListener("click", function () {
-        runQuickAuth(Auth.signInGoogle());
+        runQuickAuth(Auth.signInGoogle(), false);
       });
     }
 
@@ -1911,16 +2009,26 @@
         ev.preventDefault();
         var em = ($("qlEmail").value || "").trim();
         var pw = $("qlPw").value || "";
-        if (!em || !pw) {
+        var isUp = qlMode === "signup";
+        if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
           $("qlMsg").className = "msg err";
-          $("qlMsg").textContent = "اكتب البريد الإلكتروني وكلمة المرور.";
+          $("qlMsg").textContent = "اكتب بريدك الإلكتروني بشكل صحيح.";
           return;
         }
-        runQuickAuth(Auth.signInEmail(em, pw));
+        if (!pw) {
+          $("qlMsg").className = "msg err";
+          $("qlMsg").textContent = "اكتب كلمة المرور.";
+          return;
+        }
+        if (isUp && pw.length < 6) {
+          $("qlMsg").className = "msg err";
+          $("qlMsg").textContent = "كلمة المرور قصيرة — اكتب ٦ أحرف أو أرقام على الأقل.";
+          return;
+        }
+        runQuickAuth(isUp ? Auth.signUpEmail("عميل متوازي", em, pw) : Auth.signInEmail(em, pw), isUp);
       });
     }
 
-    /* أزرار بطاقة الاستمارة السابقة */
     var btnLoadExisting = $("btnLoadExistingIntake");
     if (btnLoadExisting) {
       btnLoadExisting.addEventListener("click", function () {
@@ -1937,8 +2045,7 @@
         if (!u) return;
         var bad = firstInvalidDataStep();
         if (bad >= 0) {
-          $("existingIntakeCard").classList.add("hidden");
-          $("form").classList.remove("hidden");
+          showScreen("form");
           go(bad, true);
           return;
         }
@@ -1947,46 +2054,54 @@
         if (btnLoadExisting) btnLoadExisting.disabled = true;
         submitAnswersForUser(u, function (errMsg) {
           btnUseNew.disabled = false;
-          btnUseNew.textContent = "🔄 تحديث استمارتي بالإجابات التي عبّأتها الآن";
+          btnUseNew.textContent = "تحديث استمارتي بالإجابات التي عبّأتها الآن";
           if (btnLoadExisting) btnLoadExisting.disabled = false;
           if ($("existingIntakeErr")) $("existingIntakeErr").textContent = errMsg || "تعذّر التحديث، حاول مجدداً.";
         });
       });
     }
 
-    /* أزرار شريط التنبيه العلوي للاستمارة السابقة */
     var btnJump = $("btnJumpToReview");
     if (btnJump) {
       btnJump.addEventListener("click", function () {
-        if (allDataStepsValid()) go(stepIndex("review"), true);
+        if (allDataStepsValid()) {
+          editingStepOverride = null;
+          showAllHealthInStep = false;
+          go(stepIndex("review"), true);
+        }
       });
     }
     var btnRestart = $("btnRestartStepByStep");
     if (btnRestart) {
       btnRestart.addEventListener("click", function () {
         editingFromReview = true;
-        go(0, true);
+        editingStepOverride = "basics";
+        showAllHealthInStep = true;
+        go(firstVisibleIndex(), true);
       });
     }
   }
 
   /* ===== الإرسال ===== */
   var ERR_STEP = {
-    name: "contact", phone: "contact",
-    country: "country", sex: "sexAge", age: "sexAge", heightCm: "body", weightKg: "body",
-    goal: "goal", pace: "goal", targetKg: "target", targetKg_not_lower: "target", activity: "activity",
-    "health.diabetes": "health1", "health.hypertension": "health1", "health.heart": "health1",
-    "health.kidneyLiver": "health1", "health.pregnancy": "health2", "health.surgery": "health2",
-    surgeryNote: "health2", "health.eatingDisorder": "eating",
-    medications: "meds", "medications.text": "meds", allergies: "meds", "allergies.text": "meds",
-    dislikes: "prefs", vegetarian: "prefs", "consent.terms": "consent", "consent.health": "consent"
+    name: "contactConsent", phone: "contactConsent",
+    country: "foodPrefs",
+    sex: "basics", age: "basics", heightCm: "basics", weightKg: "basics", goal: "basics",
+    pace: "goalDetail", targetKg: "goalDetail", targetKg_not_lower: "goalDetail", activity: "goalDetail",
+    "health.diabetes": "healthExtra", "health.hypertension": "healthExtra", "health.heart": "healthExtra",
+    "health.kidneyLiver": "healthExtra", "health.pregnancy": "healthExtra", "health.surgery": "healthExtra",
+    surgeryNote: "healthExtra", "health.eatingDisorder": "healthExtra",
+    medications: "healthExtra", "medications.text": "healthExtra",
+    allergies: "foodPrefs", "allergies.text": "foodPrefs",
+    dislikes: "foodPrefs", vegetarian: "foodPrefs",
+    "consent.terms": "contactConsent", "consent.health": "contactConsent"
   };
 
   function payload() {
     var h = A.health;
     var out = {
       name: (A.name || "").trim(), phone: cleanPhoneStr(A.phone),
-      country: A.country, sex: A.sex, age: toNum(A.age),
+      country: A.country || "SA", sex: A.sex, age: toNum(A.age),
       heightCm: toNum(A.heightCm), weightKg: toNum(A.weightKg),
       goal: A.goal, pace: A.goal === "lose" ? A.pace : null,
       targetKg: A.goal === "lose" ? toNum(A.targetKg) : null,
@@ -2132,14 +2247,14 @@
         if (d.errors && Array.isArray(d.errors) && d.errors.length) {
           resetSubmitButtons();
           var targetStepId = ERR_STEP[d.errors[0]];
-          if ($("existingIntakeCard")) $("existingIntakeCard").classList.add("hidden");
-          $("form").classList.remove("hidden");
+          if (targetStepId === "basics") editingStepOverride = "basics";
+          if (targetStepId === "healthExtra") showAllHealthInStep = true;
+          showScreen("form");
           if (targetStepId) go(stepIndex(targetStepId), true);
           $("err").textContent = "يرجى مراجعة البيانات في هذه الخطوة وإكمالها بشكل صحيح.";
           return;
         }
 
-        // إذا كانت دالة السحابة غير متاحة، يتم الحفظ الاحتياطي في قاعدة البيانات
         console.warn("[متوازي] دالة السحابة غير متاحة، جاري الحفظ المباشر في قاعدة البيانات:", e);
         directFirestoreSave(user, answersPayload, onErrorCb);
       });
@@ -2157,12 +2272,7 @@
       if (hasExistingProfile && existingProfileDoc && (existingProfileDoc.status || "received") === "received") {
         writePromise = docRef.update({
           answers: p,
-          consent: {
-            terms: true,
-            health: true,
-            version: "v1-2026-11",
-            at: now
-          },
+          consent: { terms: true, health: true, version: "v1-2026-11", at: now },
           updatedAt: now
         });
       } else {
@@ -2173,12 +2283,7 @@
           triage: tri,
           intakeStage: "full",
           status: "received",
-          consent: {
-            terms: true,
-            health: true,
-            version: "v1-2026-11",
-            at: now
-          },
+          consent: { terms: true, health: true, version: "v1-2026-11", at: now },
           createdAt: now,
           updatedAt: now
         };
@@ -2200,6 +2305,7 @@
         })
         .then(function () {
           clearStoredDrafts();
+          clearQuickState();
           location.replace("/summary");
         })
         .catch(function (err) {
@@ -2233,24 +2339,32 @@
     ]).then(function (res) { CFG = res[0]; COUNTRIES = res[1]; });
   }
 
-  function startForm(prefill) {
+  function startForm(prefill, opts) {
+    var o = opts && typeof opts === "object" ? opts : {};
     if (prefill) {
       clearStoredDrafts();
       A = merge(blank(), prefill);
+      if (!A.country) A.country = "SA";
       A.consent = { terms: true, health: true };
-      idx = allDataStepsValid() ? stepIndex("review") : 0;
+      fromQuickFlow = false;
+      idx = allDataStepsValid() ? stepIndex("review") : firstVisibleIndex();
+    } else if (o.fromQuick) {
+      fromQuickFlow = true;
+      editingStepOverride = null;
+      showAllHealthInStep = false;
+      idx = stepIndex("goalDetail");
+      save();
     } else {
       var i = restore();
-      if (i < 0 || i >= STEPS.length || !visible(i)) i = 0;
+      if (i < 0 || i >= STEPS.length || !visible(i)) i = firstVisibleIndex();
       if ((STEPS[i].id === "review" || STEPS[i].id === "account") && !allDataStepsValid()) {
         i = firstInvalidDataStep();
-        if (i < 0) i = 0;
+        if (i < 0) i = firstVisibleIndex();
       }
       idx = i;
     }
     history.replaceState({ step: idx }, "");
-    $("boot").classList.add("hidden");
-    $("form").classList.remove("hidden");
+    showScreen("form");
     render();
   }
 
@@ -2295,7 +2409,7 @@
     }
 
     if ($("btnAutoAssign")) $("btnAutoAssign").addEventListener("click", handleAutoAssign);
-    if ($("btnSpecSignIn")) $("btnSpecSignIn").addEventListener("click", openQuickLogin);
+    if ($("btnSpecSignIn")) $("btnSpecSignIn").addEventListener("click", function () { openQuickLogin({ mode: "signin" }); });
     if ($("quickNext")) $("quickNext").addEventListener("click", onQuickNext);
     if ($("quickBack")) $("quickBack").addEventListener("click", onQuickBack);
 
@@ -2310,18 +2424,19 @@
       UID = u ? u.uid : null;
       updateHeaderAuthUI();
 
-      /* ١ — زائر جديد (غير مسجّل دخول): يبدأ باختيار الأخصائي أولاً */
+      /* 1 — زائر غير مسجّل دخول */
       if (!u) {
         Promise.all([cfgPromise, specPromise]).then(function () {
           if (wantEdit) {
             startForm(null);
-            openQuickLogin();
+            openQuickLogin({ mode: "signin" });
             return;
           }
           if (wantFull) {
-            restoreQuickState();
+            var restored = restoreQuickState();
+            if (restored && Q.goal && Q.sex) applyQuickAnswersToFullForm();
             renderSpecBar("fullSpecBar", true);
-            startForm(null);
+            startForm(null, restored && Q.goal && Q.sex ? { fromQuick: true } : null);
             return;
           }
           launchInitialPickerOrPreselected();
@@ -2332,7 +2447,7 @@
         return;
       }
 
-      /* ٢ — مستخدم مسجّل دخول مسبقاً: نفحص إن كانت لديه استمارة سابقة */
+      /* 2 — مستخدم مسجّل دخول مسبقاً */
       Promise.all([
         cfgPromise,
         specPromise,
@@ -2350,8 +2465,10 @@
             if (p.quickAnswers) {
               Q = merge(blankQuick(), p.quickAnswers);
               applyQuickAnswersToFullForm();
+              startForm(null, { fromQuick: true });
+            } else {
+              startForm(null);
             }
-            startForm(null);
             return;
           }
           var guestDraft = readDraft(GUEST_KEY);
@@ -2363,9 +2480,10 @@
           }
         } else {
           if (wantFull) {
-            restoreQuickState();
+            var restored2 = restoreQuickState();
+            if (restored2 && Q.goal && Q.sex) applyQuickAnswersToFullForm();
             renderSpecBar("fullSpecBar", true);
-            startForm(null);
+            startForm(null, restored2 && Q.goal && Q.sex ? { fromQuick: true } : null);
             return;
           }
           launchInitialPickerOrPreselected();
