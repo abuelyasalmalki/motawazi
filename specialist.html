@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261126d">
+<link rel="stylesheet" href="/style.css?v=20261231a">
 <style>
   .prof-wrap { max-width: 660px; margin: 0 auto; padding: 24px 16px 104px; }
   .prof-back { display: inline-flex; align-items: center; gap: 6px; color: var(--primary-dark); font-weight: 800; font-size: 0.88rem; text-decoration: none; margin-bottom: 14px; }
@@ -39,6 +39,7 @@
   .prof-avatar {
     width: 96px; height: 96px; border-radius: 22px; overflow: hidden; flex-shrink: 0;
     border: 2.5px solid #5eead4; background: #f0fdfa; display: flex; align-items: center; justify-content: center;
+    color: #0f766e;
   }
   .prof-avatar img { width: 100%; height: 100%; object-fit: cover; }
   .prof-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
@@ -80,6 +81,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.24s ease, opacity 0.22s ease;
+  }
+  .prof-sticky-bar.is-shown {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
   .prof-sticky-inner {
     max-width: 660px;
@@ -103,19 +113,6 @@
     object-fit: cover;
     border: 1.5px solid #5eead4;
     flex-shrink: 0;
-  }
-  .prof-demo-recruit {
-    background: #f8fafc;
-    border: 1.5px dashed #94a3b8;
-    border-radius: 18px;
-    padding: 16px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 0.86rem;
-    color: #334155;
   }
 </style>
 </head>
@@ -158,10 +155,14 @@
   var root = document.getElementById("profRoot");
   var params = new URLSearchParams(location.search);
   var reqId = (params.get("id") || "").trim();
+  var stickyScrollHandler = null;
 
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function isBuiltinActive(s) {
+    return !!s && (s.id === "demo_male" || s.id === "demo_female");
   }
   function isFull(s) {
     var max = Number(s && s.maxActiveCases);
@@ -181,9 +182,29 @@
       '</div>';
   }
 
+  function setupStickyReveal() {
+    var sticky = document.getElementById("profStickyBar");
+    var mainCta = document.getElementById("profMainCta");
+    if (!sticky || !mainCta) return;
+
+    if (stickyScrollHandler) {
+      window.removeEventListener("scroll", stickyScrollHandler);
+      window.removeEventListener("resize", stickyScrollHandler);
+    }
+    stickyScrollHandler = function () {
+      var rect = mainCta.getBoundingClientRect();
+      var passedMain = rect.bottom < 0;
+      sticky.classList.toggle("is-shown", passedMain);
+    };
+    window.addEventListener("scroll", stickyScrollHandler, { passive: true });
+    window.addEventListener("resize", stickyScrollHandler, { passive: true });
+    stickyScrollHandler();
+  }
+
   function renderProfile(s) {
     if (!s || s.hidden === true) { renderNotFound(); return; }
-    var isDemo = s.is_demo === true;
+    var isDemo = isBuiltinActive(s) ? false : (s.is_demo === true);
+    var isFemale = s.gender === "female";
     var accepting = isAccepting(s);
     var full = isFull(s);
     var stLabel = accepting ? "متاح لاستقبال حالات جديدة" : (full ? "مكتمل حالياً" : "غير متاح حالياً");
@@ -203,13 +224,13 @@
 
     var avatarHtml = s.avatarUrl
       ? '<img src="' + esc(s.avatarUrl) + '" alt="' + esc(s.name) + '">'
-      : '<span style="font-size:2.3rem;">' + (s.gender === "female" ? "👩‍⚕️" : "👨‍⚕️") + '</span>';
+      : '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
 
     var stats = [];
-    if (Number(s.yearsExp) > 0) stats.push("🎓 خبرة " + Number(s.yearsExp) + " سنوات");
-    if (s.licenseNo) stats.push("🪪 ترخيص: " + esc(s.licenseNo));
+    if (Number(s.yearsExp) > 0) stats.push("خبرة " + Number(s.yearsExp) + " سنوات");
+    if (s.licenseNo) stats.push("ترخيص: " + esc(s.licenseNo));
     if (!isDemo && s.rating != null && isFinite(Number(s.rating))) {
-      stats.push("⭐ " + Number(s.rating).toFixed(1));
+      stats.push("تقييم " + Number(s.rating).toFixed(1));
     }
 
     var tagsHtml = (Array.isArray(s.specialties) ? s.specialties : []).map(function (t) {
@@ -217,10 +238,10 @@
     }).join("");
 
     var startUrl = "/start?specialist=" + encodeURIComponent(s.id);
-    var startLabel = s.gender === "female" ? "ابدأ جدولك معها ←" : "ابدأ جدولك معه ←";
+    var startLabel = isFemale ? "ابدأ جدولك معها ←" : "ابدأ جدولك معه ←";
     var ctaHtml = accepting
-      ? '<a href="' + esc(startUrl) + '" class="btn" style="width:100%; text-align:center; border-radius:14px; font-size:1.02rem; padding:14px 18px; text-decoration:none; margin-top:8px;">' + startLabel + '</a>'
-      : '<button type="button" class="btn" disabled style="width:100%; border-radius:14px; background:#cbd5e1; color:#475569; margin-top:8px;">' + esc(full ? "مكتمل — لا يقبل حالات جديدة حالياً" : "غير متاح حالياً") + '</button>';
+      ? '<a id="profMainCta" href="' + esc(startUrl) + '" class="btn" style="width:100%; text-align:center; border-radius:14px; font-size:1.02rem; padding:14px 18px; text-decoration:none; margin-top:8px;">' + startLabel + '</a>'
+      : '<button id="profMainCta" type="button" class="btn" disabled style="width:100%; border-radius:14px; background:#cbd5e1; color:#475569; margin-top:8px;">' + esc(full ? "مكتمل — لا يقبل حالات جديدة حالياً" : "غير متاح حالياً") + '</button>';
 
     root.innerHTML =
       '<article class="prof-card' + (isDemo ? ' is-demo' : '') + '">' +
@@ -233,7 +254,7 @@
             '</div>' +
             '<h1 class="prof-name">' + esc(s.name) + '</h1>' +
             '<p class="prof-title">' + esc(s.title || "أخصائي تغذية") + '</p>' +
-            '<div class="prof-stats">' + stats.map(function (x) { return '<span>' + x + '</span>'; }).join(" · ") + '</div>' +
+            (stats.length ? '<div class="prof-stats">' + stats.map(function (x) { return '<span>' + x + '</span>'; }).join(" · ") + '</div>' : '') +
           '</div>' +
         '</div>' +
         '<h2 style="font-size:0.98rem; font-weight:900; margin:14px 0 6px;">التخصصات ومجالات الاهتمام</h2>' +
@@ -242,7 +263,7 @@
         '<p style="margin:0; line-height:1.75; color:#334155; font-size:0.93rem;">' + esc(s.bio || "") + '</p>' +
         (s.welcomeMessage ? (
           '<div class="prof-quote">' +
-            '<strong style="display:block; font-size:0.82rem; color:#0f766e; margin-bottom:4px;">💬 كلمة ترحيبية من ' + esc(s.name) + ':</strong>' +
+            '<strong style="display:block; font-size:0.82rem; color:#0f766e; margin-bottom:4px;">كلمة ترحيبية من ' + esc(s.name) + ':</strong>' +
             esc(s.welcomeMessage) +
           '</div>'
         ) : '') +
@@ -252,11 +273,11 @@
         '<h2 style="font-size:1.05rem; font-weight:900; margin:0 0 8px;">كيف تبدأ رحلتك مع ' + esc(s.name) + '؟</h2>' +
         '<div class="prof-steps">' +
           '<div class="prof-step"><span class="prof-step-num">1</span><div><strong>تقييم أولي مختصر</strong><div class="muted small">تحدّد هدفك وقياساتك وأي حالة صحية أو أدوية لفحص الأمان وتوجيهك بصدق.</div></div></div>' +
-          '<div class="prof-step"><span class="prof-step-num">2</span><div><strong>اختيار الباقة المناسبة لحالتك</strong><div class="muted small">انطلاقة مجانية آلية للأصحاء، أو مراجعة شخصية ومتابعة أسبوعية مع ' + esc(s.name) + ' للحالات الصحية ومن يرغب بالمتابعة.</div></div></div>' +
-          '<div class="prof-step"><span class="prof-step-num">3</span><div><strong>استلام جدولك الغذائي والرياضي المتوازي</strong><div class="muted small">وجبات من أكل بيتك مع زر «بدّل» ومسار تمارين مصوّر آمن للمفاصل.</div></div></div>' +
+          '<div class="prof-step"><span class="prof-step-num">2</span><div><strong>اختيار الباقة المناسبة لحالتك</strong><div class="muted small">انطلاقة مجانية آلية للأصحاء (بدون مراجعة أخصائي)، أو مراجعة شخصية ومتابعة أسبوعية مع ' + esc(s.name) + ' في الباقات المدفوعة.</div></div></div>' +
+          '<div class="prof-step"><span class="prof-step-num">3</span><div><strong>استلام جدولك الغذائي والرياضي المتوازي</strong><div class="muted small">وجبات من أكل بيتك مع زر «بدّل» (518 وجبة) ومسار تمارين آمن للمفاصل.</div></div></div>' +
         '</div>' +
       '</section>' +
-      '<div class="prof-sticky-bar">' +
+      '<div class="prof-sticky-bar" id="profStickyBar">' +
         '<div class="prof-sticky-inner">' +
           '<div class="prof-sticky-who">' +
             (s.avatarUrl ? '<img src="' + esc(s.avatarUrl) + '" alt="' + esc(s.name) + '">' : '') +
@@ -270,6 +291,8 @@
             : '<button type="button" class="btn" disabled style="border-radius:12px; padding:10px 14px; font-size:0.84rem; background:#cbd5e1; color:#475569;">مكتمل</button>') +
         '</div>' +
       '</div>';
+
+    setupStickyReveal();
   }
 
   function load() {

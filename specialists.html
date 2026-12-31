@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261126d">
+<link rel="stylesheet" href="/style.css?v=20261231a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,7 +83,7 @@
     border: 1.5px solid #99f6e4;
     border-radius: 24px;
     padding: 28px 22px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     text-align: center;
   }
   .seo-pill {
@@ -100,18 +100,48 @@
   .seo-hero p { margin: 0 auto; max-width: 620px; color: #475569; font-size: 0.98rem; line-height: 1.7; }
   .auto-box {
     background: #ffffff;
-    border: 2px solid #14b8a6;
+    border: 1.5px solid #14b8a6;
     border-radius: 18px;
-    padding: 16px 18px;
-    margin-bottom: 20px;
+    padding: 15px 18px;
+    margin-bottom: 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.06);
+    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.05);
   }
-  .dir-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .spec-filter-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 4px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .spec-filter-btn {
+    border: 0;
+    background: transparent;
+    color: #475569;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .spec-filter-btn:hover {
+    color: var(--primary-dark);
+  }
+  .spec-filter-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 26px; }
   .dir-card {
     background: #ffffff;
     border: 1.5px solid #e2e8f0;
@@ -121,79 +151,33 @@
     flex-direction: column;
     justify-content: space-between;
     box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
   .dir-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 30px -10px rgba(15, 118, 110, 0.14);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -10px rgba(15, 118, 110, 0.14);
     border-color: #5eead4;
-  }
-  .live-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #10b981;
-    margin-left: 5px;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-  }
-  .recruit-card {
-    background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
-    color: #ffffff;
-    border-radius: 24px;
-    padding: 24px 22px;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.3);
-  }
-  .recruit-card h2 {
-    margin: 0 0 6px;
-    font-size: 1.18rem;
-    font-weight: 900;
-    color: #ffffff;
-  }
-  .recruit-card p {
-    margin: 0;
-    font-size: 0.9rem;
-    color: #cbd5e1;
-    line-height: 1.65;
-    max-width: 500px;
-  }
-  .btn-recruit-wa {
-    background: #10b981;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 0.92rem;
-    padding: 12px 20px;
-    border-radius: 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-    transition: transform 0.18s ease, background 0.18s ease;
-  }
-  .btn-recruit-wa:hover {
-    background: #059669;
-    color: #ffffff;
-    transform: translateY(-1px);
   }
   .dir-card.is-demo { border-style: dashed; border-color: #f59e0b; background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%); }
   .dir-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
   .dir-avatar {
     width: 72px; height: 72px; border-radius: 18px; overflow: hidden; flex-shrink: 0;
     border: 2px solid #99f6e4; background: #f0fdfa; display: flex; align-items: center; justify-content: center;
+    color: #0f766e;
   }
   .dir-avatar img { width: 100%; height: 100%; object-fit: cover; }
   .dir-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
-  .dir-badge { font-size: 0.73rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+  .dir-badge { font-size: 0.73rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
   .dir-badge--demo { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; }
   .dir-badge--ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
   .dir-badge--full { background: #fee2e2; border: 1px solid #fecaca; color: #991b1b; }
+  .live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+  }
   .dir-name { font-size: 1.15rem; font-weight: 900; margin: 0 0 2px; color: var(--text-dark); }
   .dir-name a { color: inherit; text-decoration: none; }
   .dir-name a:hover { color: var(--primary); }
@@ -202,13 +186,10 @@
   .dir-tag { background: #f1f5f9; color: #334155; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .dir-bio { font-size: 0.88rem; color: #475569; line-height: 1.65; margin: 0 0 14px; }
   .dir-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
-  .info-section { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 22px; padding: 22px; margin-bottom: 18px; }
-  .info-section h2 { font-size: 1.2rem; font-weight: 900; margin: 0 0 12px; color: var(--text-dark); }
-  .info-section p, .info-section li { font-size: 0.92rem; color: #475569; line-height: 1.75; }
-  .faq-item { border-top: 1px solid #f1f5f9; padding-top: 12px; margin-top: 12px; }
-  .faq-item:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
-  .faq-item h3 { font-size: 0.98rem; font-weight: 800; margin: 0 0 4px; color: #0f172a; }
-  .faq-item p { margin: 0; }
+  .info-section { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 22px; padding: 20px 22px; margin-bottom: 18px; }
+  .info-section h2 { font-size: 1.12rem; font-weight: 900; margin: 0 0 10px; color: var(--text-dark); }
+  .info-section ul { margin: 8px 0 0; padding-inline-start: 18px; }
+  .info-section p, .info-section li { font-size: 0.9rem; color: #475569; line-height: 1.7; margin-bottom: 6px; }
 </style>
 </head>
 <body class="app">
@@ -221,7 +202,7 @@
       <span class="logo__text">متوازي</span>
     </a>
     <nav class="app-header__actions" aria-label="روابط">
-      <a href="/calories" style="font-weight:700; text-decoration:none; color:var(--text);">دليل السعرات</a>
+      <a href="/" style="font-weight:700; text-decoration:none; color:var(--text);">الرئيسية</a>
       <a href="/start" class="btn" style="padding:7px 14px; font-size:0.84rem; margin-top:0;">ابدأ الآن</a>
     </nav>
   </div>
@@ -229,46 +210,120 @@
 
 <main class="seo-wrap">
   <section class="seo-hero">
-    <span class="seo-pill">👨‍⚕️ تغذية علاجية + مسار تمارين آمن للمفاصل</span>
+    <span class="seo-pill">تغذية علاجية + مسار تمارين آمن للمفاصل</span>
     <h1>اختر أخصائي أو أخصائية التغذية المناسبة لرحلتك</h1>
     <p>تصفّح ملفات المختصين، اطّلع على خبرة كل أخصائي وتخصصاته وحالة توفره، وابدأ جدولك مع من ترتاح له بخطوات واضحة ومباشرة.</p>
   </section>
 
   <div class="auto-box">
     <div style="flex:1; min-width:210px;">
-      <strong style="display:block; font-size:1rem; color:#115e59; margin-bottom:3px;">✨ محتار من تختار؟ جرّب التوزيع التلقائي</strong>
-      <span style="font-size:0.85rem; color:#475569;">نوجّهك تلقائياً إلى أنسب أخصائي متاح يستقبل حالات جديدة حالياً.</span>
+      <strong style="display:block; font-size:0.98rem; color:#115e59; margin-bottom:2px;">محتار من تختار؟ جرّب التوزيع التلقائي</strong>
+      <span style="font-size:0.84rem; color:#475569;">نوجّهك تلقائياً إلى أنسب أخصائي متاح يستقبل حالات جديدة حالياً.</span>
     </div>
     <a href="/start?mode=auto" class="btn" style="border-radius:12px; padding:10px 18px; margin-top:0; text-decoration:none;">اختيار تلقائي ←</a>
   </div>
 
+  <!-- فلتر سريع حسب الجنس -->
+  <div style="text-align:center;">
+    <div class="spec-filter-bar" role="tablist" aria-label="تصفية الأخصائيين">
+      <button type="button" class="spec-filter-btn active" role="tab" aria-selected="true" data-gender="all">الكل</button>
+      <button type="button" class="spec-filter-btn" role="tab" aria-selected="false" data-gender="male">أخصائيون</button>
+      <button type="button" class="spec-filter-btn" role="tab" aria-selected="false" data-gender="female">أخصائيات</button>
+    </div>
+  </div>
+
+  <!-- البطاقات جاهزة فوراً في HTML (للتحميل الفوري والـ SEO)، وتتحدث تلقائياً من Firestore -->
   <div id="dirGrid" class="dir-grid" aria-live="polite">
-    <div class="card" style="text-align:center; padding:28px;">جاري تحميل قائمة الأخصائيين…</div>
+    <article class="dir-card" data-gender="male">
+      <div>
+        <div class="dir-head">
+          <a href="/specialist?id=demo_male" class="dir-avatar" aria-label="أ. خالد المنصور">
+            <img src="/assets/specialist-male.jpg" alt="أ. خالد المنصور" loading="lazy">
+          </a>
+          <div style="flex:1; min-width:0;">
+            <div class="dir-badges">
+              <span class="dir-badge dir-badge--ok"><span class="live-dot"></span>متاح لاستقبال حالات جديدة</span>
+            </div>
+            <h2 class="dir-name"><a href="/specialist?id=demo_male">أ. خالد المنصور</a></h2>
+            <p class="dir-title">أخصائي تغذية علاجية وتنظيم وزن · خبرة 7 سنوات</p>
+          </div>
+        </div>
+        <div class="dir-tags">
+          <span class="dir-tag">نزول الوزن المتدرج</span>
+          <span class="dir-tag">مقاومة الإنسولين والسكري</span>
+          <span class="dir-tag">تغذية نمط الحياة والدوام</span>
+        </div>
+        <p class="dir-bio">متخصص في تصميم خطط نزول الوزن الواقعية من أكل البيت والمطاعم اليومية دون حرمان، مع مراعاة قراءات السكر والضغط وكسر ثبات الوزن.</p>
+      </div>
+      <div class="dir-actions">
+        <a href="/start?specialist=demo_male" class="btn" style="width:100%; text-align:center; border-radius:13px; text-decoration:none; margin-top:0;">ابدأ جدولك معه ←</a>
+        <a href="/specialist?id=demo_male" class="btn ghost" style="width:100%; text-align:center; border-radius:13px; text-decoration:none; margin-top:0; font-size:0.88rem;">عرض صفحة الأخصائي</a>
+      </div>
+    </article>
+
+    <article class="dir-card" data-gender="female">
+      <div>
+        <div class="dir-head">
+          <a href="/specialist?id=demo_female" class="dir-avatar" aria-label="أ. نورة العتيبي">
+            <img src="/assets/specialist-female.jpg" alt="أ. نورة العتيبي" loading="lazy">
+          </a>
+          <div style="flex:1; min-width:0;">
+            <div class="dir-badges">
+              <span class="dir-badge dir-badge--ok"><span class="live-dot"></span>متاح لاستقبال حالات جديدة</span>
+            </div>
+            <h2 class="dir-name"><a href="/specialist?id=demo_female">أ. نورة العتيبي</a></h2>
+            <p class="dir-title">أخصائية تغذية علاجية وصحة المرأة · خبرة 6 سنوات</p>
+          </div>
+        </div>
+        <div class="dir-tags">
+          <span class="dir-tag">نزول الوزن للنساء</span>
+          <span class="dir-tag">الغدة الدرقية وتكيس المبايض</span>
+          <span class="dir-tag">التغذية أثناء الحمل والرضاعة</span>
+        </div>
+        <p class="dir-bio">متخصصة في تغذية المرأة وتوازن الهرمونات ونزول الوزن الآمن لحالات خمول الغدة الدرقية وتكيس المبايض وما بعد الولادة.</p>
+      </div>
+      <div class="dir-actions">
+        <a href="/start?specialist=demo_female" class="btn" style="width:100%; text-align:center; border-radius:13px; text-decoration:none; margin-top:0;">ابدأ جدولك معها ←</a>
+        <a href="/specialist?id=demo_female" class="btn ghost" style="width:100%; text-align:center; border-radius:13px; text-decoration:none; margin-top:0; font-size:0.88rem;">عرض صفحة الأخصائية</a>
+      </div>
+    </article>
   </div>
 
   <section class="info-section">
-    <h2>لماذا تبدأ رحلة نزول الوزن باختيار أخصائي التغذية أولاً؟</h2>
-    <p>تختلف استجابة الجسم لنزول الوزن من شخص لآخر بحسب العمر، النشاط اليومي، والتاريخ الصحي. في منصة <strong>متوازي</strong> صممنا الرحلة لتكون واضحة وصادقة منذ الخطوة الأولى:</p>
+    <h2>كيف يعمل الاختيار والمراجعة في متوازي؟</h2>
     <ul>
-      <li><strong>عناية شخصية بالحالات الصحية:</strong> إذا كان لديك سكري، ضغط، خمول في الغدة الدرقية، تكيس مبايض، أو كنت تستخدم إبر التخسيس أو أدوية ثابتة، فإن الأخصائي الذي اخترته يراجع استمارتك شخصياً قبل اعتماد الجدول.</li>
-      <li><strong>مسار مجاني آلي للأصحاء:</strong> إذا كنت بالغاً سليماً ولا تستخدم أدوية، يتيح لك النظام تفعيل باقة الانطلاقة المجانية آلياً لمدة 14 يوماً أو أول 3 كجم نزول (وبشفافية تامة بدون وعود بمراجعة بشرية في الباقة المجانية).</li>
-      <li><strong>أكل بيتك ومطاعمك المعتادة:</strong> أكثر من 400 وجبة محسوبة بالميزان والمقادير المنزلية مع زر تبديل فوري، بجانب مسار تمارين منزلي أو نادي يحمي الركب والمفاصل.</li>
+      <li><strong>عناية شخصية بالحالات الصحية:</strong> مع السكري، الضغط، الغدة، تكيس المبايض، إبر التخسيس، أو الأدوية الثابتة يراجع الأخصائي المختار ملفك شخصياً قبل اعتماد الجدول.</li>
+      <li><strong>مسار مجاني آلي للأصحاء:</strong> البالغون الأصحاء بدون أدوية يمكنهم تفعيل باقة الانطلاقة المجانية آلياً (أول 3 كجم أو 14 يوماً، بدون مراجعة أخصائي).</li>
+      <li><strong>أكل بيتك ومطاعمك المعتادة:</strong> <strong>518 وجبة</strong> محسوبة بالميزان والمقادير المنزلية مع زر «بدّل»، بجانب تمارين آمنة للمفاصل (منزلي ونادي).</li>
     </ul>
   </section>
 
-  <section class="info-section">
-    <h2>أسئلة شائعة حول متابعة أخصائي التغذية أونلاين</h2>
-    <div class="faq-item">
-      <h3>كيف أختار أخصائي تغذية مناسب لحالتي؟</h3>
-      <p>يمكنك فتح صفحة أي أخصائي بالأعلى لقراءة نبذته وتخصصاته الدقيقة (مثل تغذية المرأة والغدة والتكيس أو مقاومة الإنسولين)، أو اختيار التوزيع التلقائي ليختار لك النظام الأخصائي المتاح الأقل ضغطاً.</p>
-    </div>
-    <div class="faq-item">
-      <h3>ماذا لو كان الأخصائي مكتمل العدد؟</h3>
-      <p>تظهر حالة التوفر بوضوح على بطاقة كل أخصائي قبل البدء؛ الأخصائي المكتمل لا يستقبل حالات جديدة مؤقتاً لضمان جودة المتابعة الأسبوعية للمشتركين الحاليين.</p>
-    </div>
-    <div class="faq-item">
-      <h3>هل تقدم المنصة جداول لزيادة الوزن أو التضخيم؟</h3>
-      <p>تتخصص منصة متوازي حالياً في نزول الوزن الصحي والمحافظة على الوزن فقط، ويتم الاعتذار بشفافية عن طلبات زيادة الوزن قبل أي خطوة دفع.</p>
+  <section style="margin-bottom:20px;" aria-labelledby="spec-faq-title">
+    <h2 id="spec-faq-title" style="font-size:1.15rem; font-weight:900; margin:0 0 12px; color:var(--text-dark); text-align:center;">أسئلة شائعة حول الأخصائيين</h2>
+    <div class="faq-wrap">
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>كيف أختار أخصائي تغذية مناسب لحالتي؟</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="faq-answer">يمكنك فتح صفحة أي أخصائي بالأعلى لقراءة نبذته وتخصصاته الدقيقة (مثل تغذية المرأة والغدة والتكيس أو مقاومة الإنسولين)، أو اختيار التوزيع التلقائي ليختار لك النظام الأخصائي المتاح الأقل ضغطاً.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>ماذا لو كان الأخصائي مكتمل العدد؟</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="faq-answer">تظهر حالة التوفر بوضوح على بطاقة كل أخصائي قبل البدء؛ الأخصائي المكتمل لا يستقبل حالات جديدة مؤقتاً لضمان جودة المتابعة الأسبوعية للمشتركين الحاليين.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>هل تقدم المنصة جداول لزيادة الوزن أو التضخيم؟</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="faq-answer">تتخصص منصة متوازي حالياً في نزول الوزن الصحي والمحافظة على الوزن فقط، ويتم الاعتذار بشفافية عن طلبات زيادة الوزن قبل أي خطوة دفع.</div>
+      </details>
     </div>
   </section>
 
@@ -289,10 +344,15 @@
 (function () {
   "use strict";
   var grid = document.getElementById("dirGrid");
+  var currentGender = "all";
+  var cachedList = null;
 
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function isBuiltinActive(s) {
+    return !!s && (s.id === "demo_male" || s.id === "demo_female");
   }
   function isFull(s) {
     var max = Number(s && s.maxActiveCases);
@@ -306,31 +366,66 @@
     return "/specialist?id=" + encodeURIComponent(s.id);
   }
 
+  function applyDomFilter() {
+    var cards = grid.querySelectorAll(".dir-card");
+    var visibleCount = 0;
+    cards.forEach(function (card) {
+      var g = card.getAttribute("data-gender") || "male";
+      var show = (currentGender === "all" || g === currentGender);
+      card.style.display = show ? "" : "none";
+      if (show) visibleCount++;
+    });
+    var emptyEl = document.getElementById("dirFilterEmpty");
+    if (visibleCount === 0) {
+      if (!emptyEl) {
+        emptyEl = document.createElement("div");
+        emptyEl.id = "dirFilterEmpty";
+        emptyEl.className = "card";
+        emptyEl.style.textAlign = "center";
+        emptyEl.textContent = "لا يوجد مختصون متاحون حالياً ضمن هذا التصنيف.";
+        grid.appendChild(emptyEl);
+      }
+    } else if (emptyEl) {
+      emptyEl.remove();
+    }
+  }
+
   function renderList(list) {
-    if (!list || !list.length) {
+    cachedList = list || [];
+    if (!cachedList.length) {
       grid.innerHTML = '<div class="card" style="text-align:center;">لا يوجد أخصائيون معروضون حالياً.</div>';
       return;
     }
-    grid.innerHTML = list.map(function (s) {
+    var filtered = currentGender === "all"
+      ? cachedList
+      : cachedList.filter(function (s) { return (s.gender === "female" ? "female" : "male") === currentGender; });
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="card" style="text-align:center;">لا يوجد مختصون متاحون حالياً ضمن هذا التصنيف.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(function (s) {
       var accepting = isAccepting(s);
       var full = isFull(s);
-      var isDemo = s.is_demo === true;
+      var isDemo = isBuiltinActive(s) ? false : (s.is_demo === true);
+      var isFemale = s.gender === "female";
       var stLabel = accepting ? "متاح لاستقبال حالات جديدة" : (full ? "مكتمل حالياً" : "غير متاح حالياً");
       var stCls = accepting ? "dir-badge dir-badge--ok" : "dir-badge dir-badge--full";
       var pUrl = profileHref(s);
       var startUrl = "/start?specialist=" + encodeURIComponent(s.id);
       var avatarHtml = s.avatarUrl
         ? '<img src="' + esc(s.avatarUrl) + '" alt="' + esc(s.name) + '" loading="lazy">'
-        : '<span style="font-size:1.8rem;">' + (s.gender === "female" ? "👩‍⚕️" : "👨‍⚕️") + '</span>';
+        : '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
       var tagsHtml = (Array.isArray(s.specialties) ? s.specialties : []).map(function (t) {
         return '<span class="dir-tag">' + esc(t) + '</span>';
       }).join("");
       var ratingTxt = (!isDemo && s.rating != null && isFinite(Number(s.rating)))
-        ? ' · ⭐ ' + Number(s.rating).toFixed(1)
+        ? ' · تقييم ' + Number(s.rating).toFixed(1)
         : '';
 
       return (
-        '<article class="dir-card' + (isDemo ? ' is-demo' : '') + '">' +
+        '<article class="dir-card' + (isDemo ? ' is-demo' : '') + '" data-gender="' + (isFemale ? "female" : "male") + '">' +
           '<div>' +
             '<div class="dir-head">' +
               '<a href="' + esc(pUrl) + '" class="dir-avatar" aria-label="' + esc(s.name) + '">' + avatarHtml + '</a>' +
@@ -348,14 +443,28 @@
           '</div>' +
           '<div class="dir-actions">' +
             (accepting
-              ? '<a href="' + esc(startUrl) + '" class="btn" style="width:100%; text-align:center; border-radius:13px; text-decoration:none; margin-top:0;">' + (s.gender === "female" ? "ابدأ جدولك معها ←" : "ابدأ جدولك معه ←") + '</a>'
+              ? '<a href="' + esc(startUrl) + '" class="btn" style="width:100%; text-align:center; border-radius:13px; text-decoration:none; margin-top:0;">' + (isFemale ? "ابدأ جدولك معها ←" : "ابدأ جدولك معه ←") + '</a>'
               : '<button type="button" class="btn" disabled style="width:100%; border-radius:13px; background:#cbd5e1; color:#475569;">' + esc(full ? "مكتمل — لا يقبل حالات جديدة" : "غير متاح حالياً") + '</button>') +
-            '<a href="' + esc(pUrl) + '" class="btn ghost" style="width:100%; text-align:center; border-radius:13px; text-decoration:none; margin-top:0; font-size:0.88rem;">عرض صفحة الأخصائي الكاملة</a>' +
+            '<a href="' + esc(pUrl) + '" class="btn ghost" style="width:100%; text-align:center; border-radius:13px; text-decoration:none; margin-top:0; font-size:0.88rem;">' + (isFemale ? "عرض صفحة الأخصائية" : "عرض صفحة الأخصائي") + '</a>' +
           '</div>' +
         '</article>'
       );
     }).join("");
   }
+
+  document.querySelectorAll(".spec-filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var g = btn.getAttribute("data-gender") || "all";
+      currentGender = g;
+      document.querySelectorAll(".spec-filter-btn").forEach(function (b) {
+        var active = (b === btn);
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      if (cachedList) renderList(cachedList);
+      else applyDomFilter();
+    });
+  });
 
   function load() {
     var fsP = (window.firebase && firebase.firestore)
@@ -373,11 +482,10 @@
       return fetch("/config/specialists.demo.json", { cache: "no-cache" })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (demo) {
-          renderList((Array.isArray(demo) ? demo : []).filter(function (s) { return s.hidden !== true; }));
+          var list = (Array.isArray(demo) ? demo : []).filter(function (s) { return s.hidden !== true; });
+          if (list.length) renderList(list);
         });
-    }).catch(function () {
-      grid.innerHTML = '<div class="card" style="text-align:center;">تعذّر تحميل القائمة حالياً.</div>';
-    });
+    }).catch(function () {});
   }
 
   window.addEventListener("load", load);
