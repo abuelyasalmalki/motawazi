@@ -18,7 +18,7 @@
   <meta name="apple-mobile-web-app-title" content="متوازي">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>متوازي | ابدأ جدولك الغذائي والرياضي مجاناً (أول 3 كيلو أو 14 يوم علينا)</title>
+  <title>متوازي | جدولك الغذائي والرياضي بإشراف أخصائي تختاره بنفسك</title>
   <link rel="canonical" href="https://motawazi.com/">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
@@ -26,14 +26,14 @@
   <meta property="og:locale" content="ar_SA">
   <meta property="og:site_name" content="متوازي">
   <meta property="og:url" content="https://motawazi.com/">
-  <meta property="og:title" content="متوازي | ابدأ جدولك الغذائي والرياضي مجاناً (أول 3 كيلو أو 14 يوم علينا)">
+  <meta property="og:title" content="متوازي | جدولك الغذائي والرياضي بإشراف أخصائي تختاره بنفسك">
   <meta property="og:description" content="أول 3 كيلو أو 14 يوم علينا مجاناً للأصحاء! جدول أكل من بيتك ومطاعمك مع زر بدّل ومسار تمارين آمن للمفاصل، وباقات متابعة مع أخصائي وقروب تحفيز يومي.">
   <meta property="og:image" content="https://motawazi.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta property="og:image:alt" content="منصة متوازي — التغذية واللياقة في مسار متوازي">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="متوازي | ابدأ جدولك الغذائي والرياضي مجاناً (أول 3 كيلو أو 14 يوم علينا)">
+  <meta name="twitter:title" content="متوازي | جدولك الغذائي والرياضي بإشراف أخصائي تختاره بنفسك">
   <meta name="twitter:description" content="أول 3 كيلو أو 14 يوم علينا مجاناً للأصحاء! جدول أكل من بيتك ومطاعمك ومسار تمارين آمن للمفاصل.">
   <meta name="twitter:image" content="https://motawazi.com/og-image.jpg">
 
@@ -167,7 +167,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/style.css?v=20261126d">
+  <link rel="stylesheet" href="/style.css?v=20261231a">
 </head>
 <body class="home-page">
 
@@ -193,12 +193,9 @@
 
       <nav class="nav" aria-label="التنقل الرئيسي">
         <ul class="nav__links">
-          <li><a href="#philosophy" class="nav__link">ليش متوازي؟</a></li>
-          <li><a href="/specialists" class="nav__link">الأخصائيون 👨‍⚕️</a></li>
-          <li><a href="/calories" class="nav__link">دليل السعرات 🍱</a></li>
-          <li><a href="/calculator" class="nav__link">حاسبة السعرات 🧮</a></li>
-          <li><a href="/stories" class="nav__link" style="color:var(--primary); font-weight:800;">قصص النجاح ⭐</a></li>
+          <li><a href="/specialists" class="nav__link">الأخصائيون</a></li>
           <li><a href="#plans" class="nav__link">الباقات</a></li>
+          <li><a href="/stories" class="nav__link">قصص النجاح</a></li>
           <li><a href="#faq" class="nav__link">الأسئلة الشائعة</a></li>
         </ul>
         <div class="nav__actions" id="homeNavActions">
@@ -218,557 +215,82 @@
 
   <main>
     <!-- القسم الترحيبي (Hero Section) -->
-    <section class="hero" id="heroSection" aria-labelledby="hero-title">
-      <div class="container hero__inner">
+    <section class="hero hero--centered" id="heroSection" aria-labelledby="hero-title">
+      <div class="container hero__inner hero__inner--centered">
         <div class="hero__content">
 
           <!-- لوحة الترحيب الفورية للعميل المسجّل دخوله مسبقاً -->
           <div class="member-welcome-dock" id="memberWelcomeDock" role="region" aria-label="وصول سريع لحسابك">
             <div class="member-welcome-dock__top">
-              <span class="member-welcome-dock__greet" id="memberDockGreet">أهلاً بعودتك في متوازي 👋</span>
+              <span class="member-welcome-dock__greet" id="memberDockGreet">أهلاً بعودتك في متوازي</span>
               <span class="member-welcome-dock__status" id="memberDockStatus">عضوية نشطة</span>
             </div>
             <div class="member-welcome-dock__links" id="memberDockLinks">
-              <a href="/plan" class="member-dock-pill member-dock-pill--primary" id="memberDockMainLink">📅 جدولي اليومي</a>
-              <a href="/track" class="member-dock-pill" id="memberDockTrackLink">⚖️ مسار وزني</a>
-              <a href="/account" class="member-dock-pill">👤 حسابي</a>
+              <a href="/plan" class="member-dock-pill member-dock-pill--primary" id="memberDockMainLink">جدولي اليومي</a>
+              <a href="/track" class="member-dock-pill" id="memberDockTrackLink">مسار وزني</a>
+              <a href="/account" class="member-dock-pill">حسابي</a>
             </div>
           </div>
 
           <div class="hero__badge" id="heroWelcomeBadge">
             <span class="hero__badge-pulse" aria-hidden="true"></span>
-            <span id="heroBadgeText">🚀 انطلاقتك علينا: أول 3 كيلو أو أول 14 يوم مجاناً (بدون بطاقة بنكية)</span>
+            <span id="heroBadgeText">منصة سعودية لنزول الوزن · تغذية ولياقة بتوازي</span>
           </div>
 
           <h1 id="hero-title" class="hero__title">
-            رحلة نزول وزن واضحة<br>
-            <span class="hero__title-gradient">بمسارين يمشيان معك.. بتوازي</span>
+            جدولك الغذائي والرياضي<br>
+            <span class="hero__title-gradient">بإشراف أخصائي تختاره بنفسك</span>
           </h1>
 
           <p class="hero__subtitle">
-            بدون حرمان من أكلات ديرتك المحبوبة، وبدون تمارين أرضية تُجهد مفاصلك. ابدأ اليوم <strong>مجاناً في باقة الانطلاقة</strong> وجرّب نظامك الغذائي والرياضي المتكامل بنفسك!
+            جدول يومي من أكل بيتك مع بدائل جاهزة، وتمارين آمنة في البيت أو النادي، ومتابعة أخصائي تغذية مرخّص تكسر ثبات الوزن.
           </p>
 
-          <!-- الجسر البصري الحي لمعنى "متوازي" -->
-          <div class="parallel-concept-bridge" aria-label="توضيح المسارين المتوازيين نحو الهدف">
-            <div class="parallel-bridge__row">
-              <div class="parallel-bridge__rails">
-                <div class="parallel-rail parallel-rail--nutrition">
-                  <span class="parallel-rail__tag">
-                    <span class="half-logo-inline" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 32 32" fill="none">
-                        <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-                        <circle cx="21" cy="9" r="3" fill="#0F766E"/>
-                        <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#cbd5e1" stroke-width="2.4" stroke-dasharray="2.5 3" stroke-linecap="round" opacity="0.55"/>
-                      </svg>
-                    </span>
-                    <span>أكل بيتك موزون</span>
-                  </span>
-                  <div class="parallel-rail__line" aria-hidden="true"><span class="parallel-rail__pulse"></span></div>
-                </div>
-                <div class="parallel-rail parallel-rail--fitness">
-                  <span class="parallel-rail__tag">
-                    <span class="half-logo-inline" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 32 32" fill="none">
-                        <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#cbd5e1" stroke-width="2.4" stroke-dasharray="2.5 3" stroke-linecap="round" opacity="0.55"/>
-                        <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
-                        <circle cx="25" cy="13" r="3" fill="#F97316"/>
-                      </svg>
-                    </span>
-                    <span>تمارين آمنة لوضعك</span>
-                  </span>
-                  <div class="parallel-rail__line" aria-hidden="true"><span class="parallel-rail__pulse"></span></div>
-                </div>
-              </div>
-              <div class="parallel-bridge__goal">
-                🎯 نزول ثابت
-                <span>بدون جوع ولا إجهاد</span>
-              </div>
-            </div>
-          </div>
+          <p class="hero__free-note">
+            وللبالغين الأصحاء: ابدأ مجاناً في باقة الانطلاقة (أول 3 كجم أو 14 يوماً) بدون بطاقة بنكية.
+          </p>
 
           <div class="hero__actions" id="heroActionsWrap">
             <a href="/start" class="btn btn--primary btn--lg" id="heroPrimaryCta">
-              <span id="heroPrimaryCtaText">ابدأ باقة الانطلاقة مجاناً</span>
+              <span id="heroPrimaryCtaText">ابدأ تفصيل جدولك</span>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="19" y1="12" x2="5" y2="12"></line>
                 <polyline points="12 19 5 12 12 5"></polyline>
               </svg>
             </a>
-            <button type="button" class="btn btn--accent btn--lg hidden" id="btnWatchDemoHero">
-              <span>▶️ شاهد المنصة في 90 ثانية</span>
-            </button>
-            <a href="#plans" class="btn btn--outline btn--lg" id="heroSecondaryCta">💎 استعرض الباقات</a>
+            <a href="#home-specialists" class="btn btn--outline btn--lg" id="heroSecondaryCta">تصفّح الأخصائيين</a>
           </div>
 
           <div class="hero__trust" aria-label="مزايا الثقة">
             <div class="hero__trust-item">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>مفصّل لبياناتك</span>
+              <span>أكل بيتك بحصص موزونة وزر «بدّل»</span>
             </div>
             <div class="hero__trust-item">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>أخصائيون مرخصون</span>
+              <span>تمارين آمنة للمفاصل (منزلي ونادي)</span>
             </div>
             <div class="hero__trust-item">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>بدون حرمان من أكلاتك</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- المعاينة التفاعلية الحية ليوم مشترك في متوازي -->
-        <div class="hero__visual" aria-label="معاينة خطة متوازي اليومية">
-          <div class="mockup-card mockup-card--parallel">
-            <div class="mockup-header" style="flex-wrap:wrap; gap:8px;">
-              <span class="mockup-day">🗓️ معادلة يومك المتوازي</span>
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="mockup-cal-ring-pill">
-                  <svg width="16" height="16" viewBox="0 0 36 36" aria-hidden="true">
-                    <circle cx="18" cy="18" r="14" fill="none" stroke="#e2e8f0" stroke-width="4"></circle>
-                    <circle cx="18" cy="18" r="14" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="68 88" stroke-linecap="round"></circle>
-                  </svg>
-                  <span>1,650 سعرة موزونة</span>
-                </span>
-                <span class="mockup-status">نشطة ومعتمدة ✓</span>
-              </div>
-            </div>
-
-            <div class="parallel-tracks">
-              <!-- المسار الأول: الغذائي (يحمل النصف الأخضر من الشعار) -->
-              <div class="track-card track-card--nutrition" id="nutritionCard">
-                <div class="track-card__head" style="flex-wrap:wrap; gap:6px;">
-                  <span class="track-card__label">
-                    <span class="half-logo-inline" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
-                        <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.8" stroke-linecap="round"/>
-                        <circle cx="21" cy="9" r="2.8" fill="#0F766E"/>
-                        <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="2.5 3" stroke-linecap="round" opacity="0.4"/>
-                      </svg>
-                    </span>
-                    المسار الغذائي · وجبة الغداء
-                  </span>
-                  <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-                    <button type="button" class="btn-meal-check-demo" id="btnMealDoneDemo" title="جرّب تسجيل الوجبة">○ سجّل الوجبة</button>
-                    <button type="button" class="btn-swap-demo" id="btnPrepDemo" style="border-color:#cbd5e1; color:var(--text-dark);" title="اضغط لعرض طريقة التحضير">
-                      <span id="btnPrepDemoLabel">👨‍🍳 التحضير</span>
-                    </button>
-                    <button type="button" class="btn-swap-demo" id="btnSwapDemo" title="اضغط لتجربة ميزة التبديل">
-                      <span>بدّل على ذوقك</span>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-                    </button>
-                  </div>
-                </div>
-                <h4 class="track-card__title" id="mealTitle">كبسة دجاج نجدية بحصص موزونة</h4>
-                <p class="track-card__desc" id="mealDesc" style="margin-bottom:7px;">كوب رز + ربع دجاجة صدر مشوية بدون جلد + صحن سلطة خضراء بليمون</p>
-                <div id="mealScaleBox" style="margin:0 0 10px; font-size:0.77rem; font-weight:600; color:#0f766e; background:#ffffff; border:1px solid #99f6e4; padding:5px 10px; border-radius:8px; display:inline-flex; align-items:center; gap:5px; line-height:1.45;">
-                  <span style="flex-shrink:0;">⚖️ وزن الميزان:</span>
-                  <strong id="mealScaleText">150 جم صدر دجاج مشوي + 150 جم رز كبسة مطبوخ (كوب) + 100 جم سلطة</strong>
-                </div>
-                <div class="track-card__footer">
-                  <div class="track-card__metrics" style="flex-wrap:wrap;">
-                    <span class="metric-pill" id="mealKcal">🔥 520 سعرة</span>
-                    <span class="metric-pill" id="mealProtein">🥩 42 جم بروتين</span>
-                    <span class="metric-pill" id="mealCarbs">🌾 50 جم كارب</span>
-                    <span class="metric-pill" id="mealFat">🥑 17 جم دهون</span>
-                  </div>
-                </div>
-                <div id="mealPrepDemoPanel" style="display:none; margin-top:10px; padding:10px 12px; background:#ffffff; border:1px solid #ccfbf1; border-radius:10px; font-size:0.8rem; color:var(--text);">
-                  <div id="mealPrepTime" style="font-weight:800; color:var(--primary); margin-bottom:6px; font-size:0.78rem;">⏱️ مدة التحضير والطهي: 35 دقيقة</div>
-                  <ol id="mealPrepSteps" style="margin:0; padding-inline-start:18px; display:flex; flex-direction:column; gap:4px; line-height:1.55;">
-                    <li>اسلق صدر الدجاج منزوع الجلد مع البهارات الصحيحة والطماطم والبصل 20 دقيقة، ثم أزل الدهون الطافية.</li>
-                    <li>حمّر الدجاج في القلاية الهوائية أو الفرن 8 دقائق، واطبخ الرز المغسول في المرق الخفيف 15 دقيقة.</li>
-                    <li>قدّم كوب الرز النثري مع ربع الدجاجة المشوي والسلطة الخضراء بالليمون.</li>
-                  </ol>
-                </div>
-              </div>
-
-              <!-- رابط التناغم المتوازي بين المسارين (اتحاد الشعار الكامل) -->
-              <div class="parallel-sync-connector" aria-hidden="true">
-                <span class="parallel-sync-pill">
-                  <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
-                    <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.8" stroke-linecap="round"/>
-                    <circle cx="21" cy="9" r="2.8" fill="#0F766E"/>
-                    <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.8" stroke-linecap="round"/>
-                    <circle cx="25" cy="13" r="2.8" fill="#F97316"/>
-                  </svg>
-                  <span>يمشيان معاً في يومك</span>
-                </span>
-              </div>
-
-              <!-- المسار الثاني: الرياضي (يحمل النصف البرتقالي من الشعار) -->
-              <div class="track-card track-card--fitness" id="fitnessDemoCard">
-                <div class="track-card__head" style="flex-wrap:wrap; gap:6px;">
-                  <span class="track-card__label">
-                    <span class="half-logo-inline" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
-                        <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="2.5 3" stroke-linecap="round" opacity="0.4"/>
-                        <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.8" stroke-linecap="round"/>
-                        <circle cx="25" cy="13" r="2.8" fill="#F97316"/>
-                      </svg>
-                    </span>
-                    المسار الرياضي · تمرين اليوم
-                  </span>
-                  <div class="workout-mode-mini-switch" role="group" aria-label="اختيار بيئة التمرين">
-                    <button type="button" class="workout-mode-mini-btn active" data-wmode="home">🏠 منزلي</button>
-                    <button type="button" class="workout-mode-mini-btn" data-wmode="gym">🏋️ نادي</button>
-                  </div>
-                </div>
-                <h4 class="track-card__title" id="workoutDemoTitle">مقاومة لكامل الجسم بدون نزول للأرض + مشي</h4>
-                <p class="track-card__desc" id="workoutDemoDesc">تمارين آمنة للمفاصل والركب (سكوات الكرسي، ضغط الجدار، مشي نشط) مشروحة بالفيديو ومؤقت راحة ذكي.</p>
-                <div class="track-card__footer">
-                  <div class="track-card__metrics" style="flex-wrap:wrap;">
-                    <span class="metric-pill" id="workoutDemoTime">⏱️ 25 دقيقة</span>
-                    <span class="metric-pill" id="workoutDemoBurn">⚡ ~210 سعرة محروقة</span>
-                    <span class="metric-pill">🛡️ بدون تمارين أرض</span>
-                    <span class="metric-pill">▶️ فيديو + مؤقت راحة</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- معادلة الحصيلة اليومية بدون أي بطاقات عائمة متداخلة -->
-            <div class="harmony-equation-bar">
-              <span>✨ حصص مشبعة + حركة مريحة = <strong>نزول مستمر بدون جوع</strong></span>
-              <span class="harmony-safe-pill">🛡️ حد أدنى آمن للسعرات</span>
-            </div>
-
-            <!-- ختم الاعتماد المزدوج المتوازي -->
-            <div class="dual-specialist-stamp">
-              <span style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">اعتماد مزدوج:</span>
-              <div class="dual-specialist-badges">
-                <span class="spec-badge spec-badge--nutrition">✓ أخصائي تغذية مرخص</span>
-                <span class="spec-badge spec-badge--fitness">✓ مدرب لياقة معتمد</span>
-              </div>
-            </div>
-
-            <!-- شريط تشغيل جولة الفيديو (يظهر تلقائياً فور إضافة رابط الفيديو في DEMO_VIDEO) -->
-            <button type="button" class="demo-video-trigger-banner" id="cardVideoBanner">
-              <div>
-                <div style="font-size:0.88rem; font-weight:900;">جولة حقيقية من داخل حساب مشترك</div>
-                <div style="font-size:0.75rem; color:#99f6e4; font-weight:600;">شاهد تبديل الوجبات، التمارين، ومنحنى الوزن في 90 ثانية</div>
-              </div>
-              <span class="demo-video-play-circle" aria-hidden="true">▶</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- قسم فلسفة "متوازي" التفاعلي -->
-    <section id="philosophy" class="section section--alt" aria-labelledby="philosophy-title">
-      <div class="container">
-        <header class="section__header">
-          <span class="section__badge">فلسفة متوازي</span>
-          <h2 id="philosophy-title" class="section__title">ليش الأكل والتمرين لازم يمشون بتوازي؟</h2>
-          <p class="section__subtitle">اضغط وجرّب بنفسك الفرق بين السير بمسار واحد منفرد مقابل تناغم المسارين معاً في متوازي:</p>
-        </header>
-
-        <div class="parallel-sim-wrap">
-          <!-- أزرار المحاكاة الثلاثة بتشريح الشعار (اتحاد النصفيْن في متوازي) -->
-          <div class="parallel-sim-tabs" role="tablist" aria-label="قارن بين أنماط نزول الوزن">
-            <button type="button" class="parallel-sim-tab is-active" role="tab" aria-selected="true" data-sim="parallel">
-              <span class="sim-logo-chip" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
-                  <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.8" stroke-linecap="round"/>
-                  <circle cx="21" cy="9" r="2.8" fill="#0F766E"/>
-                  <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.8" stroke-linecap="round"/>
-                  <circle cx="25" cy="13" r="2.8" fill="#F97316"/>
-                </svg>
-              </span>
-              <span>نظام «متوازي»</span>
-            </button>
-            <button type="button" class="parallel-sim-tab" role="tab" aria-selected="false" data-sim="diet">
-              <span class="sim-logo-chip" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
-                  <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.8" stroke-linecap="round"/>
-                  <circle cx="21" cy="9" r="2.8" fill="#0F766E"/>
-                  <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#cbd5e1" stroke-width="2.3" stroke-dasharray="2.5 3" stroke-linecap="round" opacity="0.65"/>
-                </svg>
-              </span>
-              <span>الأكل لوحده</span>
-            </button>
-            <button type="button" class="parallel-sim-tab" role="tab" aria-selected="false" data-sim="gym">
-              <span class="sim-logo-chip" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
-                  <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#cbd5e1" stroke-width="2.3" stroke-dasharray="2.5 3" stroke-linecap="round" opacity="0.65"/>
-                  <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.8" stroke-linecap="round"/>
-                  <circle cx="25" cy="13" r="2.8" fill="#F97316"/>
-                </svg>
-              </span>
-              <span>التمرين لوحده</span>
-            </button>
-          </div>
-
-          <!-- منصة العرض البصري الحي -->
-          <div class="parallel-sim-stage" id="parallelSimStage" role="tabpanel" aria-live="polite">
-            <div>
-              <div class="sim-union-head">
-                <div class="sim-live-logo mode-parallel" id="simLiveLogo" aria-hidden="true">
-                  <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
-                    <g id="simLogoNutriGroup">
-                      <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.6" stroke-linecap="round"/>
-                      <circle cx="21" cy="9" r="2.6" fill="#0F766E"/>
-                    </g>
-                    <g id="simLogoFitGroup">
-                      <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.6" stroke-linecap="round"/>
-                      <circle cx="25" cy="13" r="2.6" fill="#F97316"/>
-                    </g>
-                  </svg>
-                </div>
-                <div>
-                  <span class="sim-verdict-badge" id="simVerdictBadge" style="margin-bottom:0;">✅ التناغم المثالي المستدام</span>
-                </div>
-              </div>
-              <h3 class="sim-stage-title" id="simStageTitle">المساران يمشيان معاً.. حرق مستمر بدون جوع ولا إرهاق</h3>
-              <p class="sim-stage-desc" id="simStageDesc">عندما تُبنى سعرات أكلك على حجم حركتك اليومية، يحرق جسمك الدهون المخزّنة مع الحفاظ على عضلاتك ونشاطك طوال اليوم.</p>
-
-              <div class="sim-meters">
-                <div class="sim-meter-row">
-                  <div class="sim-meter-head">
-                    <span style="color:var(--primary); display:inline-flex; align-items:center; gap:6px;">
-                      <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                        <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-                        <circle cx="21" cy="9" r="3" fill="#0F766E"/>
-                      </svg>
-                      <span>مسار التغذية الموزونة</span>
-                    </span>
-                    <span id="simNutriLabel" style="color:var(--primary);">مفصّل على سعراتك 100%</span>
-                  </div>
-                  <div class="sim-meter-bar">
-                    <div class="sim-meter-fill" id="simNutriFill" style="width:100%; background:#0f766e;"></div>
-                  </div>
-                </div>
-
-                <div class="sim-meter-row">
-                  <div class="sim-meter-head">
-                    <span style="color:var(--accent); display:inline-flex; align-items:center; gap:6px;">
-                      <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                        <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
-                        <circle cx="25" cy="13" r="3" fill="#F97316"/>
-                      </svg>
-                      <span>مسار التمارين الآمنة</span>
-                    </span>
-                    <span id="simFitLabel" style="color:var(--accent);">متدرج ومناسب لمفاصلك 100%</span>
-                  </div>
-                  <div class="sim-meter-bar">
-                    <div class="sim-meter-fill" id="simFitFill" style="width:100%; background:#f97316;"></div>
-                  </div>
-                </div>
-              </div>
-
-              <ul class="sim-points-list" id="simPointsList">
-                <li><span>✅</span> <span>سعرات محسوبة من وزنك وطولك ونشاطك</span></li>
-                <li><span>✅</span> <span>أكلات بيتك وديرتك بحصص مشبعة ومفهومة</span></li>
-                <li><span>✅</span> <span>تمارين تحمي المفاصل بدون نزول للأرض</span></li>
-                <li><span>✅</span> <span>أخصائي ومدرب يراجعان الجدولين معاً</span></li>
-              </ul>
-            </div>
-
-            <!-- منحنى مسار الوزن المتوقع (SVG ديناميكي) -->
-            <div class="sim-chart-box">
-              <div class="sim-chart-title">
-                <span>📉 أثر المسار على الميزان والطاقة</span>
-                <span id="simChartTag" style="font-size:0.75rem; color:var(--primary); font-weight:900;">خلال الأشهر الأولى</span>
-              </div>
-              <svg viewBox="0 0 300 155" width="100%" height="155" aria-hidden="true" style="overflow:visible;">
-                <defs>
-                  <linearGradient id="simGradOk" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#0f766e" stop-opacity="0.22"></stop>
-                    <stop offset="100%" stop-color="#0f766e" stop-opacity="0.0"></stop>
-                  </linearGradient>
-                  <linearGradient id="simGradWarn" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#f97316" stop-opacity="0.18"></stop>
-                    <stop offset="100%" stop-color="#f97316" stop-opacity="0.0"></stop>
-                  </linearGradient>
-                </defs>
-                <!-- خطوط شبكية خفيفة -->
-                <line x1="20" y1="32" x2="280" y2="32" stroke="#e2e8f0" stroke-dasharray="4 4"></line>
-                <line x1="20" y1="78" x2="280" y2="78" stroke="#e2e8f0" stroke-dasharray="4 4"></line>
-                <line x1="20" y1="124" x2="280" y2="124" stroke="#cbd5e1" stroke-dasharray="3 3"></line>
-                <text x="278" y="26" font-size="10" font-weight="700" fill="#94a3b8" text-anchor="end">وزن البداية</text>
-                <text x="24" y="142" font-size="10" font-weight="800" fill="#0f766e" text-anchor="start">🎯 الهدف الصحي</text>
-
-                <!-- المساحة المظللة تحت المنحنى (من اليمين لليسار RTL) -->
-                <path id="simCurveArea" d="M 275 34 C 215 48, 135 88, 30 122 L 30 135 L 275 135 Z" fill="url(#simGradOk)"></path>
-                <!-- خط المنحنى الرئيسي -->
-                <path id="simCurvePath" d="M 275 34 C 215 48, 135 88, 30 122" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"></path>
-                <!-- نقطة البداية (يمين) ونقطة النتيجة (يسار) -->
-                <circle cx="275" cy="34" r="5" fill="#ffffff" stroke="#64748b" stroke-width="3"></circle>
-                <circle id="simEndDot" cx="30" cy="122" r="6.5" fill="#0f766e" stroke="#ffffff" stroke-width="2.5"></circle>
-              </svg>
-              <div class="sim-chart-outcome" id="simChartOutcome">
-                🔥 نزول تدريجي مستمر + شد للجسم وطاقة يومية عالية
-              </div>
+              <span>مراجعة أخصائي مرخّص للمتابعة والحالات الصحية</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- قسم كيف يعمل متوازي (أربع خطوات برقيّة مختصرة) -->
-    <section id="how-it-works" class="section" aria-labelledby="how-title">
-      <div class="container">
-        <header class="section__header">
-          <span class="section__badge">سهل وبسيط</span>
-          <h2 id="how-title" class="section__title">أربع خطوات وتنطلق خطتك</h2>
-          <p class="section__subtitle">مسار واضح ومباشر من إرسال بياناتك حتى استلام جدولك المخصّص.</p>
-        </header>
-
-        <div class="steps-container steps-container--parallel">
-          <div class="step-card">
-            <div class="step-card__num step-card__num--dual">1</div>
-            <h3 class="step-card__title">عبّئ استمارتك</h3>
-            <p class="step-card__desc">أدخل قياساتك، هدفك، وحالتك الصحية بخطوات بسيطة.</p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-card__num step-card__num--dual">2</div>
-            <h3 class="step-card__title">تفصيل المسارين</h3>
-            <p class="step-card__desc">نحسب احتياجك وننسّق وجباتك مع مستوى تمرينك.</p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-card__num step-card__num--dual">3</div>
-            <h3 class="step-card__title">تدقيق المختصين</h3>
-            <p class="step-card__desc">مراجعة الأخصائي والمدرب قبل تفعيل خطتك رسمياً.</p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-card__num step-card__num--dual">4</div>
-            <h3 class="step-card__title">استلم جدولك المخصّص</h3>
-            <p class="step-card__desc">خطتك مفصّلة لك بالضبط، مع 518 بديل محسوب بسعراتك لتلتزم براحة.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- قسم الإثبات الاجتماعي وقصص النجاح -->
-    <section id="testimonials" class="section section--alt" aria-labelledby="testimonials-title">
-      <div class="container">
-        <header class="section__header">
-          <span class="section__badge">مسيرة خبرة وتجارب موثقة منذ 2015م</span>
-          <h2 id="testimonials-title" class="section__title">من بين مئات التجارب.. اخترنا لكم 40 تجربة ملهمة</h2>
-          <p class="section__subtitle">تحولات حقيقية لأبطال وبطلات التزموا بتنظيم أكلهم وحركتهم اليومية فاستعادوا خفتهم ورشاقتهم بثبات.</p>
-        </header>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 18px; margin-bottom: 22px;">
-          <!-- تحول 78 كجم -->
-          <article class="card" style="border: 2px solid #fde68a; border-radius: var(--radius-lg, 20px); padding: 22px; position: relative; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 0;">
-            <span style="position: absolute; top: -11px; left: 16px; background: linear-gradient(135deg, #d97706 0%, #f97316 100%); color: #fff; font-size: 0.74rem; font-weight: 900; padding: 2px 10px; border-radius: 9999px;">خسارة نصف الوزن ⭐</span>
-            <div>
-              <div style="font-size: 2.2rem; font-weight: 900; color: var(--primary); line-height: 1; margin-bottom: 10px;">
-                78- <small style="font-size: 0.95rem; color: var(--text-dark, #0f172a); font-weight: 800;">كيلوجرام</small>
-              </div>
-              <div class="transform-bridge" aria-label="من 156 كجم إلى 78 كجم">
-                <span class="transform-bridge__before">قبل: 156 كجم</span>
-                <span class="transform-bridge__arrow">⟵</span>
-                <span class="transform-bridge__after">بعد: 78 كجم ✓</span>
-              </div>
-              <p style="font-size: 0.92rem; color: #334155; line-height: 1.65; margin: 0 0 14px; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border-right: 3px solid var(--primary);">
-                «الحمد لله نزلت 78 كيلو.. كان وزني 156 ووصلت 78 كيلو بفضل الله! البداية حمستني ألتزم بالرياضة وأرتب أكلي وأبعد عن المقليات، وكثير من ربعي ومعارفي تحمسوا واشتركوا يوم شافوا النتيجة فيني.»
-              </p>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.82rem; color: var(--text-muted, #64748b); font-weight: 700;">
-              <span>أرشيف التجارب (#216)</span>
-              <span style="color: #d97706;">★★★★★ خلال 15 شهراً</span>
-            </div>
-          </article>
-
-          <!-- تحول 57 كجم -->
-          <article class="card" style="border: 2px solid #fde68a; border-radius: var(--radius-lg, 20px); padding: 22px; position: relative; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 0;">
-            <span style="position: absolute; top: -11px; left: 16px; background: linear-gradient(135deg, #d97706 0%, #f97316 100%); color: #fff; font-size: 0.74rem; font-weight: 900; padding: 2px 10px; border-radius: 9999px;">كسر حاجز الـ 100 🎯</span>
-            <div>
-              <div style="font-size: 2.2rem; font-weight: 900; color: var(--primary); line-height: 1; margin-bottom: 10px;">
-                57- <small style="font-size: 0.95rem; color: var(--text-dark, #0f172a); font-weight: 800;">كيلوجرام</small>
-              </div>
-              <div class="transform-bridge" aria-label="من 143 كجم إلى 86 كجم">
-                <span class="transform-bridge__before">قبل: 143 كجم</span>
-                <span class="transform-bridge__arrow">⟵</span>
-                <span class="transform-bridge__after">بعد: 86 كجم ✓</span>
-              </div>
-              <p style="font-size: 0.92rem; color: #334155; line-height: 1.65; margin: 0 0 14px; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border-right: 3px solid var(--primary);">
-                «الحمد لله وصل وزني الحين 86 كيلو بعد ما كان 143 كيلو في أقل من سنة. والله ما كنت أتوقع إني أكسر حاجز المية بهالسهولة، بس الاستمرار والتدرج في الجدول فرقت معي كثير.»
-              </p>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.82rem; color: var(--text-muted, #64748b); font-weight: 700;">
-              <span>أرشيف التجارب (#208)</span>
-              <span style="color: #d97706;">★★★★★ أقل من سنة</span>
-            </div>
-          </article>
-
-          <!-- تحول 55 كجم -->
-          <article class="card" style="border: 2px solid #fde68a; border-radius: var(--radius-lg, 20px); padding: 22px; position: relative; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 0;">
-            <span style="position: absolute; top: -11px; left: 16px; background: linear-gradient(135deg, #d97706 0%, #f97316 100%); color: #fff; font-size: 0.74rem; font-weight: 900; padding: 2px 10px; border-radius: 9999px;">خفة ورشاقة 🏃</span>
-            <div>
-              <div style="font-size: 2.2rem; font-weight: 900; color: var(--primary); line-height: 1; margin-bottom: 10px;">
-                55- <small style="font-size: 0.95rem; color: var(--text-dark, #0f172a); font-weight: 800;">كيلوجرام</small>
-              </div>
-              <div class="transform-bridge" aria-label="من 143 كجم إلى 88 كجم">
-                <span class="transform-bridge__before">قبل: 143 كجم</span>
-                <span class="transform-bridge__arrow">⟵</span>
-                <span class="transform-bridge__after">بعد: 88 كجم ✓</span>
-              </div>
-              <p style="font-size: 0.92rem; color: #334155; line-height: 1.65; margin: 0 0 14px; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border-right: 3px solid var(--primary);">
-                «يوم بديت كان وزني 143 كيلو والحين ثبت على 88 كيلو ولله الحمد.. نزلت 55 كيلو في 11 شهر مع المشي كل يوم وتنظيم أكل البيت بدون حرمان، تغيرت حياتي وحركتي كلها.»
-              </p>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.82rem; color: var(--text-muted, #64748b); font-weight: 700;">
-              <span>أرشيف التجارب (#130)</span>
-              <span style="color: #d97706;">★★★★★ خلال 11 شهراً</span>
-            </div>
-          </article>
-        </div>
-
-        <!-- تجارب سريعة متنوعة -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 14px; margin-bottom: 24px;">
-          <div class="card" style="padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: #ffffff; margin-bottom: 0;">
-            <div style="color: #f59e0b; margin-bottom: 6px;">★★★★★ <span style="color: var(--primary); font-weight: 800; font-size: 0.8rem; margin-right: 6px;">نزول 6 كجم</span></div>
-            <p style="font-size: 0.89rem; line-height: 1.55; color: var(--text-dark, #0f172a); margin: 0 0 10px;">«كملت شهر واحد ملتزمة ونزلت 6 كيلو ولله الحمد، حسيت بخفة واضحة في المشي والحركة اليومية وبدون ما أحس بجوع.»</p>
-            <div style="font-size: 0.78rem; color: var(--text-muted, #64748b); font-weight: 700;">أم سارة — الدمام</div>
-          </div>
-
-          <div class="card" style="padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: #ffffff; margin-bottom: 0;">
-            <div style="color: #f59e0b; margin-bottom: 6px;">★★★★★ <span style="color: var(--primary); font-weight: 800; font-size: 0.8rem; margin-right: 6px;">كسر ثبات الوزن</span></div>
-            <p style="font-size: 0.89rem; line-height: 1.55; color: var(--text-dark, #0f172a); margin: 0 0 10px;">«رغم محاولاتي الكثيرة أول كان وزني ثابت ما يتحرك أبد، ومع هالترتيب أخيراً انكسر الثبات وبدا الميزان يتحرك وينزل.»</p>
-            <div style="font-size: 0.78rem; color: var(--text-muted, #64748b); font-weight: 700;">أمل ح. — الرياض</div>
-          </div>
-
-          <div class="card" style="padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: #ffffff; margin-bottom: 0;">
-            <div style="color: #f59e0b; margin-bottom: 6px;">★★★★★ <span style="color: var(--primary); font-weight: 800; font-size: 0.8rem; margin-right: 6px;">نشاط وراح الخمول</span></div>
-            <p style="font-size: 0.89rem; line-height: 1.55; color: var(--text-dark, #0f172a); margin: 0 0 10px;">«راح الخمول الثقيل اللي كان ملازمني كل يوم، صرت خفيفة مرة وأمشي كل يوم بنشاط وبدون أي تعب لمفاصلي.»</p>
-            <div style="font-size: 0.78rem; color: var(--text-muted, #64748b); font-weight: 700;">نورة م. — الجبيل</div>
-          </div>
-        </div>
-
-        <p style="text-align: center; font-size: 0.83rem; color: var(--text-muted, #64748b); margin: 0 0 18px; font-weight: 600;">
-          النتائج تختلف من شخص لآخر حسب الالتزام وطبيعة الجسم.
-        </p>
-
-        <div style="text-align: center;">
-          <a href="/stories" class="btn btn--outline btn--lg" style="border-radius: 9999px; font-weight: 800;">
-            <span>استعرض قصص النجاح والتقييمات الموثقة (40 تجربة)</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- قسم اختيار الأخصائي قبل الاستمارة -->
+    <!-- 1. قسم اختيار الأخصائي قبل الاستمارة -->
     <section id="home-specialists" class="section section--alt" aria-labelledby="home-spec-title">
       <div class="container">
         <header class="section__header">
-          <span class="section__badge">👨‍⚕️ اختر من يرافقك أولاً</span>
-          <h2 id="home-spec-title" class="section__title">اختر أخصائي التغذية بنفسك.. قبل ما تبدأ استمارتك</h2>
-          <p class="section__subtitle">تصفّح ملفات المختصين وتخصصاتهم وحالة توفرهم، واختر من يرافقك لتوجيهك بصدق للمسار المجاني الآلي (للأصحاء) أو المتابعة الشخصية لحالتك.</p>
+          <span class="section__badge">اختر من يرافقك</span>
+          <h2 id="home-spec-title" class="section__title">اختر أخصائي التغذية قبل أن تبدأ</h2>
+          <p class="section__subtitle">تصفّح تخصصات الأخصائيين واختر من يناسب هدفك أو حالتك الصحية، أو اترك التوزيع التلقائي يرشّح لك الأنسب.</p>
         </header>
 
         <div id="homeSpecGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px; max-width:860px; margin:0 auto 20px;">
           <!-- أ. خالد المنصور -->
-          <article class="card" style="border-radius:22px; padding:20px; border:1.5px solid #e2e8f0; background:#ffffff; display:flex; flex-direction:column; justify-content:space-between;">
+          <article class="card" style="border-radius:22px; padding:20px; border:1.5px solid #e2e8f0; background:#ffffff; display:flex; flex-direction:column; justify-content:space-between; margin-bottom:0;">
             <div>
               <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">
                 <a href="/specialist?id=demo_male" style="width:72px; height:72px; border-radius:18px; overflow:hidden; flex-shrink:0; border:2px solid #99f6e4; background:#f0fdfa; display:block;">
@@ -796,7 +318,7 @@
           </article>
 
           <!-- أ. نورة العتيبي -->
-          <article class="card" style="border-radius:22px; padding:20px; border:1.5px solid #e2e8f0; background:#ffffff; display:flex; flex-direction:column; justify-content:space-between;">
+          <article class="card" style="border-radius:22px; padding:20px; border:1.5px solid #e2e8f0; background:#ffffff; display:flex; flex-direction:column; justify-content:space-between; margin-bottom:0;">
             <div>
               <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">
                 <a href="/specialist?id=demo_female" style="width:72px; height:72px; border-radius:18px; overflow:hidden; flex-shrink:0; border:2px solid #99f6e4; background:#f0fdfa; display:block;">
@@ -826,25 +348,109 @@
 
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
           <a href="/specialists" class="btn btn--outline" style="border-radius:14px;">تصفّح دليل الأخصائيين الكامل ←</a>
-          <a href="/start?mode=auto" class="btn btn--ghost" style="border-radius:14px;">✨ أو اختر التوزيع التلقائي</a>
+          <a href="/start?mode=auto" class="btn btn--ghost" style="border-radius:14px;">أو اختر التوزيع التلقائي</a>
         </div>
       </div>
     </section>
 
-    <!-- قسم الباقات -->
+    <!-- 2. قسم ما الذي تحصل عليه؟ -->
+    <section id="what-you-get" class="section" aria-labelledby="what-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__badge">ما الذي تحصل عليه؟</span>
+          <h2 id="what-title" class="section__title">كل ما تحتاجه لتستمر في مكان واحد</h2>
+          <p class="section__subtitle">جدول عملي من واقع يومك، بدون تعقيد أو منتجات دايت مكلفة.</p>
+        </header>
+
+        <div class="features-grid">
+          <article class="feature-box">
+            <div class="feature-box__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+            </div>
+            <h3>جدول من أكل بيتك مع زر «بدّل»</h3>
+            <p>حصص مفهومة من أكلات البيت السعودي والمطاعم (518 بديلاً محسوباً على سعراتك) بدون حرمان أو طبخ منفصل عن أهلك.</p>
+          </article>
+
+          <article class="feature-box">
+            <div class="feature-box__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 6.5l11 11"></path>
+                <path d="M21 21l-1-1"></path>
+                <path d="M3 3l1 1"></path>
+                <path d="M18 22l4-4"></path>
+                <path d="M2 6l4-4"></path>
+                <path d="M3 10l7-7"></path>
+                <path d="M14 21l7-7"></path>
+              </svg>
+            </div>
+            <h3>تمارين آمنة للمفاصل (منزلي ونادي)</h3>
+            <p>مسار حركة متدرج يمشي بتوازي مع أكلك بدون تمارين أرضية مجهدة للركب، مع تبديل فوري بين البيت والنادي.</p>
+          </article>
+
+          <article class="feature-box">
+            <div class="feature-box__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3>متابعة أخصائي وسجل وزن واضح</h3>
+            <p>لوحة التزام يومي ومنحنى وزن، ومع باقتَي المتابعة والمكثفة يراجع أخصائيك نتائجك أسبوعياً ويكسر ثبات الوزن ويراعي الحالات الصحية.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. قسم كيف تبدأ (3 خطوات) -->
+    <section id="how-it-works" class="section section--alt" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__badge">سهل وواضح</span>
+          <h2 id="how-title" class="section__title">ابدأ في 3 خطوات</h2>
+          <p class="section__subtitle">من اختيار الأخصائي حتى استلام جدولك خلال دقائق.</p>
+        </header>
+
+        <div class="steps-container steps-container--three steps-container--parallel">
+          <div class="step-card">
+            <div class="step-card__num step-card__num--dual">1</div>
+            <h3 class="step-card__title">اختر أخصائيك</h3>
+            <p class="step-card__desc">تصفّح ملفات الأخصائيين واختر من يناسبك، أو فعّل التوزيع التلقائي ليرشّح لك الأنسب.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card__num step-card__num--dual">2</div>
+            <h3 class="step-card__title">أجب على 5 أسئلة سريعة</h3>
+            <p class="step-card__desc">نعرف هدفك وقياساتك وحالتك الصحية خلال دقيقة لنحدد المسار الآمن لك.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card__num step-card__num--dual">3</div>
+            <h3 class="step-card__title">ابدأ جدولك فوراً</h3>
+            <p class="step-card__desc">للأصحاء يُفتح الجدول الآلي المجاني مباشرة (أول 3 كجم أو 14 يوماً)، وللحالات الصحية والمتابعة يراجع أخصائيك ملفك شخصياً.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. قسم الباقات -->
     <section id="plans" class="section" aria-labelledby="plans-title">
       <div class="container">
         <header class="section__header">
           <span class="section__badge">الباقات</span>
           <h2 id="plans-title" class="section__title">أول 3 كيلو علينا مجاناً.. والباقي نكمله معك بتوازي</h2>
-          <p class="section__subtitle">ثلاث باقات واضحة بدون أي سحب أو تجديد تلقائي: ابدأ مجاناً لتجربة النظام المتكامل، أو اشترك للمتابعة مع الأخصائي وقروب التحفيز اليومي.</p>
+          <p class="section__subtitle">ثلاث باقات واضحة بدون أي سحب أو تجديد تلقائي: ابدأ مجاناً لتجربة النظام، أو اشترك للمتابعة مع الأخصائي.</p>
         </header>
 
         <div class="plans-grid">
           <!-- الانطلاقة (مجاناً) -->
           <div class="plan-card">
-            <h3 class="plan-card__name">🚀 الانطلاقة</h3>
-            <p class="plan-card__desc">للبالغين الأصحاء لكسر حاجز البداية وتجربة النظام المتكامل مجاناً وبدون بطاقة بنكية.</p>
+            <h3 class="plan-card__name">الانطلاقة</h3>
+            <p class="plan-card__desc">للبالغين الأصحاء لتجربة النظام مجاناً وبدون بطاقة بنكية.</p>
             <div class="plan-card__price-box">
               <span class="plan-card__price" style="color:var(--primary);">مجاناً</span>
               <span class="plan-card__cycle">أول 3 كجم أو 14 يوماً (أيهما أسبق)</span>
@@ -852,19 +458,19 @@
             <ul class="plan-card__features">
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>جدول غذائي كامل بمقادير البيت والميزان + <strong>زر «بدّل» مفتوح</strong> بين كل الوجبات</span>
+                <span>جدول غذائي كامل مع زر «بدّل» (518 وجبة)</span>
               </li>
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>مسار التمارين الكامل (<strong>منزلي بدون أرض + نادي</strong>) بالفيديو ومؤقت الراحة</span>
+                <span>مسار تمارين كامل (منزلي ونادي)</span>
               </li>
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>لوحة متابعة الالتزام اليومي وسجل ومنحنى نزول الوزن</span>
+                <span>لوحة التزام يومي وسجل ومنحنى الوزن</span>
               </li>
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                <span>حساب آلي آمن للأصحاء فقط (<strong>مستثناة للحالات الصحية</strong>، وبدون متابعة أخصائي أو قروب تحفيز)</span>
+                <span>حساب آلي للأصحاء فقط، بدون متابعة أخصائي أو حالات صحية</span>
               </li>
             </ul>
             <a href="/start" class="btn btn--outline">ابدأ الانطلاقة مجاناً</a>
@@ -872,9 +478,9 @@
 
           <!-- المتابعة (الأبرز - 149 ريال) -->
           <div class="plan-card plan-card--featured">
-            <span class="plan-card__badge">الأكثر طلباً ⭐</span>
+            <span class="plan-card__badge">الأكثر طلباً</span>
             <h3 class="plan-card__name">المتابعة</h3>
-            <p class="plan-card__desc">متابعة أسبوعية مع الأخصائي تكسر ثبات الميزان + تحفيز يومي في قروب واتساب مخصّص.</p>
+            <p class="plan-card__desc">متابعة أسبوعية مع الأخصائي + قروب تحفيز يومي في واتساب.</p>
             <div class="plan-card__price-box">
               <span class="plan-card__price">149 <small>ريال</small></span>
               <span class="plan-card__cycle">/ 30 يوماً كاملة</span>
@@ -882,28 +488,28 @@
             <ul class="plan-card__features">
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>فتح النظام وبنك الوجبات والتمارين كاملاً لمدة 30 يوماً</span>
+                <span>فتح النظام والوجبات والتمارين كاملاً 30 يوماً</span>
               </li>
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span><strong>إشراف الأخصائي + نقطة تفتيش أسبوعية (كل 7 أيام)</strong> لكسر ثبات الوزن وتعديل الحصص</span>
+                <span>مراجعة أسبوعية مع الأخصائي لكسر ثبات الوزن</span>
               </li>
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span><strong>قروب تحفيز يومي في واتساب:</strong> قروب خاص ومستقل للرجال وقروب خاص ومستقل للنساء</span>
+                <span>قروب تحفيز واتساب (منفصل للرجال والنساء)</span>
               </li>
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span><strong>تشمل الحالات الصحية</strong> مع موازنة أيام العزائم والمناسبات الأسبوعية</span>
+                <span>تشمل الحالات الصحية وموازنة المناسبات</span>
               </li>
             </ul>
-            <a href="/start" class="btn btn--primary">ابدأ بالاستمارة الصحية</a>
+            <a href="/start" class="btn btn--primary">ابدأ تفصيل جدولك ←</a>
           </div>
 
           <!-- المكثفة (249 ريال) -->
           <div class="plan-card">
-            <h3 class="plan-card__name">👑 المكثّفة</h3>
-            <p class="plan-card__desc">رعاية شخصية وتواصل مباشر فردي مع الأخصائي لمن يحتاج توجيهاً سريعاً أو عناية خاصة.</p>
+            <h3 class="plan-card__name">المكثّفة</h3>
+            <p class="plan-card__desc">رعاية شخصية وتواصل فردي مباشر مع الأخصائي.</p>
             <div class="plan-card__price-box">
               <span class="plan-card__price">249 <small>ريال</small></span>
               <span class="plan-card__cycle">/ 30 يوماً كاملة</span>
@@ -911,36 +517,109 @@
             <ul class="plan-card__features">
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>كل مزايا باقة المتابعة الأسبوعية + <strong>قروب التحفيز اليومي في واتساب</strong></span>
+                <span>كل مزايا باقة المتابعة + قروب التحفيز اليومي</span>
               </li>
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span><strong>تواصل مباشر فردي مع الأخصائي (واتساب):</strong> للاستفسار السريع في المطاعم والسفر والعزائم</span>
+                <span>تواصل مباشر فردي مع الأخصائي عبر واتساب</span>
               </li>
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span><strong>تخصيص دقيق للحالات الخاصة:</strong> (السكري، الضغط، التكميم، المفاصل، أو ثبات الوزن العنيد)</span>
+                <span>تخصيص دقيق للحالات الصحية الخاصة</span>
               </li>
               <li class="plan-card__feature">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span><strong>أولوية قصوى</strong> في اعتماد الجدول وتحديثاته على مدار الشهر</span>
+                <span>أولوية قصوى في اعتماد الجدول وتحديثاته</span>
               </li>
             </ul>
-            <a href="/start" class="btn btn--outline">ابدأ بالاستمارة الصحية</a>
+            <a href="/start" class="btn btn--outline">ابدأ تفصيل جدولك ←</a>
           </div>
         </div>
 
         <!-- شريط الطمأنينة أسفل الباقات -->
         <div class="plans-trust-strip" aria-label="ضمانات الاشتراك">
-          <div class="plans-trust-item"><span>🚀</span> <span>باقة انطلاقة مجانية بدون بطاقة بنكية</span></div>
-          <div class="plans-trust-item"><span>🔒</span> <span>بدون تجديد أو سحب تلقائي نهائياً</span></div>
-          <div class="plans-trust-item"><span>💬</span> <span>قروبات تحفيز منفصلة للرجال وللنساء للمشتركين</span></div>
+          <div class="plans-trust-item">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>انطلاقة مجانية بدون بطاقة بنكية</span>
+          </div>
+          <div class="plans-trust-item">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>بدون تجديد أو سحب تلقائي نهائياً</span>
+          </div>
+          <div class="plans-trust-item">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>قروبات تحفيز منفصلة للرجال والنساء</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- قسم الأسئلة الشائعة (الأسئلة الشرائية الحاسمة دون تكرار) -->
-    <section id="faq" class="section section--alt" aria-labelledby="faq-title">
+    <!-- 5. قسم قصص النجاح (3 تجارب متنوعة) -->
+    <section id="testimonials" class="section section--alt" aria-labelledby="testimonials-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__badge">تجارب موثقة</span>
+          <h2 id="testimonials-title" class="section__title">قصص نجاح من مشتركينا</h2>
+          <p class="section__subtitle">تجارب متنوعة التزم أصحابها بتنظيم أكلهم وحركتهم اليومية بثبات.</p>
+        </header>
+
+        <div class="stories-preview-grid">
+          <!-- نزول كبير: 78 كجم -->
+          <article class="story-preview-card story-preview-card--highlight">
+            <div>
+              <div class="story-preview-card__stat">-78 كجم</div>
+              <div class="transform-bridge" style="margin-top:10px;" aria-label="من 156 كجم إلى 78 كجم">
+                <span class="transform-bridge__before">قبل: 156 كجم</span>
+                <span class="transform-bridge__arrow">⟵</span>
+                <span class="transform-bridge__after">بعد: 78 كجم</span>
+              </div>
+              <p class="story-preview-card__quote">«الحمد لله نزلت 78 كيلو.. كان وزني 156 ووصلت 78 كيلو بفضل الله! البداية حمستني ألتزم بالرياضة وأرتب أكلي وأبعد عن المقليات.»</p>
+            </div>
+            <div class="story-preview-card__meta">
+              <span>أرشيف التجارب (#216)</span>
+              <span>خلال 15 شهراً</span>
+            </div>
+          </article>
+
+          <!-- نزول 6 كجم في شهر -->
+          <article class="story-preview-card">
+            <div>
+              <div class="story-preview-card__stat">-6 كجم في شهر</div>
+              <p class="story-preview-card__quote" style="margin-top:12px;">«كملت شهر واحد ملتزمة ونزلت 6 كيلو ولله الحمد، حسيت بخفة واضحة في المشي والحركة اليومية وبدون ما أحس بجوع.»</p>
+            </div>
+            <div class="story-preview-card__meta">
+              <span>أم سارة — الدمام</span>
+              <span>نزول متدرج</span>
+            </div>
+          </article>
+
+          <!-- كسر ثبات الوزن -->
+          <article class="story-preview-card">
+            <div>
+              <div class="story-preview-card__stat">كسر ثبات الوزن</div>
+              <p class="story-preview-card__quote" style="margin-top:12px;">«رغم محاولاتي الكثيرة أول كان وزني ثابت ما يتحرك أبد، ومع هالترتيب أخيراً انكسر الثبات وبدا الميزان يتحرك وينزل.»</p>
+            </div>
+            <div class="story-preview-card__meta">
+              <span>أمل ح. — الرياض</span>
+              <span>تنظيم والتزام</span>
+            </div>
+          </article>
+        </div>
+
+        <p style="text-align: center; font-size: 0.84rem; color: var(--text-muted); margin: 0 0 20px; font-weight: 600;">
+          النتائج تختلف من شخص لآخر حسب الالتزام وطبيعة الجسم.
+        </p>
+
+        <div style="text-align: center;">
+          <a href="/stories" class="btn btn--outline btn--lg" style="border-radius: 9999px; font-weight: 800;">
+            <span>استعرض كل قصص النجاح (40 تجربة) ←</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. قسم الأسئلة الشائعة -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="container">
         <header class="section__header">
           <span class="section__badge">إجابات سريعة</span>
@@ -1000,24 +679,15 @@
           </details>
         </div>
 
-        <!-- شريط الاستفسار الهادئ عبر الواتساب أسفل الأسئلة الشائعة مباشرة -->
-        <div style="max-width: 820px; margin: 18px auto 0; padding: 14px 18px; background: #ffffff; border: 1px solid #ccfbf1; border-radius: var(--radius-md, 14px); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-          <span style="font-size: 0.94rem; font-weight: 700; color: var(--text-dark, #0f172a);">باقي عندك سؤال قبل ما تبدأ؟ يسعدنا الرد على استفسارك مباشرة</span>
-          <a href="https://wa.me/966533848224?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%AA%D9%88%D8%A7%D8%B2%D9%8A" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: 999px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; font-size: 0.88rem; font-weight: 800; text-decoration: none; white-space: nowrap;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.02 6.49 2.02 12.01c0 1.77.46 3.49 1.34 5.01L2 22l5.12-1.34c1.47.8 3.12 1.22 4.91 1.22 5.52 0 10.01-4.49 10.01-10.01S17.55 2 12.03 2zm5.84 14.15c-.24.69-1.41 1.32-1.97 1.4-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.64-3.06-1.32-5.06-4.4-5.21-4.61-.15-.2-1.24-1.65-1.24-3.15s.79-2.24 1.07-2.54c.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.52.25.61.86 2.11.94 2.26.08.15.13.33.03.53-.1.2-.15.33-.31.51-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.31.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.46 1.52.31.15.48.13.66-.08.18-.2.76-.89.97-1.2.2-.31.41-.25.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.58.36.07.12.07.73-.18 1.42z"/></svg>
-            <span>راسلنا على الواتساب</span>
+        <!-- شريط مدمج وهادئ: الأمانة الطبية + التواصل عبر واتساب -->
+        <div class="faq-footer-note">
+          <p class="faq-footer-note__text">
+            <strong>الأمانة والشفافية الطبية:</strong> نلتزم بعدم تقديم أي ادعاءات صحية أو وعود بنزول غير واقعي؛ هدفنا نزول صحي تدريجي يدوم، والنتائج تختلف من شخص لآخر حسب الالتزام وطبيعة الجسم.
+          </p>
+          <a href="https://wa.me/966533848224?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%AA%D9%88%D8%A7%D8%B2%D9%8A" target="_blank" rel="noopener noreferrer" class="faq-wa-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.02 6.49 2.02 12.01c0 1.77.46 3.49 1.34 5.01L2 22l5.12-1.34c1.47.8 3.12 1.22 4.91 1.22 5.52 0 10.01-4.49 10.01-10.01S17.55 2 12.03 2zm5.84 14.15c-.24.69-1.41 1.32-1.97 1.4-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.64-3.06-1.32-5.06-4.4-5.21-4.61-.15-.2-1.24-1.65-1.24-3.15s.79-2.24 1.07-2.54c.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.52.25.61.86 2.11.94 2.26.08.15.13.33.03.53-.1.2-.15.33-.31.51-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.31.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.46 1.52.31.15.48.13.66-.08.18-.2.76-.89.97-1.2.2-.31.41-.25.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.58.36.07.12.07.73-.18 1.42z"/></svg>
+            <span>تواصل عبر واتساب</span>
           </a>
-        </div>
-
-        <!-- تنويه الأمانة الطبية -->
-        <div class="transparency-banner">
-          <div class="transparency-banner__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          </div>
-          <div class="transparency-banner__text">
-            <h4>التزامنا بالأمانة والشفافية الطبية</h4>
-            <p>نلتزم بعدم تقديم أي ادعاءات صحية مضللة أو وعود بنزول غير واقعي يضر بصحتك. هدفنا نزول صحي تدريجي يدوم، والنتائج تختلف من شخص لآخر حسب الالتزام وطبيعة الجسم.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -1026,13 +696,12 @@
     <section class="section section--cta" id="bottomCtaSection" aria-labelledby="cta-title">
       <div class="container">
         <div class="cta__content">
-          <span class="cta__badge">🚀 انطلاقتك علينا مجاناً</span>
-          <h2 id="cta-title" class="cta__title">أول 3 كيلو أو أول 14 يوم علينا.. جاهز تبدأ؟</h2>
+          <h2 id="cta-title" class="cta__title">جاهز تبدأ جدولك المتوازي؟</h2>
           <p class="cta__desc">
-            عبّئ استمارتك الصحية في دقائق؛ تُفتح للأصحاء باقة الانطلاقة المجانية فوراً بدون بطاقة بنكية، ويتولى أخصائي التغذية الحالات الخاصة والمتابعة الأسبوعية.
+            اختر أخصائيك وأجب على 5 أسئلة سريعة — يُفتح للأصحاء المسار المجاني فوراً بدون بطاقة، ويتولى الأخصائي الحالات الصحية والمتابعة الأسبوعية.
           </p>
           <div class="cta__actions">
-            <a href="/start" class="btn btn--primary btn--lg" id="bottomPrimaryCta">ابدأ الانطلاقة مجاناً</a>
+            <a href="/start" class="btn btn--primary btn--lg" id="bottomPrimaryCta">ابدأ تفصيل جدولك ←</a>
             <a href="/login" class="btn btn--ghost" id="bottomSecondaryCta" style="color:#ffffff; border-color:rgba(255,255,255,0.4);">تسجيل الدخول</a>
           </div>
           <p class="cta__disclaimer">النتائج تختلف من شخص لآخر حسب الالتزام.</p>
@@ -1109,17 +778,16 @@
         <button type="button" class="mobile-sheet-close" id="btnCloseMobileSheet" aria-label="إغلاق القائمة">✕</button>
       </div>
       <div class="mobile-sheet-links">
-        <a href="#philosophy" class="mobile-sheet-link" data-sheet-close><span>⚡</span> <span>ليش متوازي؟</span></a>
-        <a href="/guides" class="mobile-sheet-link"><span>📖</span> <span>أدلة نزول الوزن وكسر الثبات</span></a>
-        <a href="/calories" class="mobile-sheet-link"><span>🍱</span> <span>دليل سعرات الأكلات السعودية والمطاعم (518 وجبة)</span></a>
-        <a href="/calculator" class="mobile-sheet-link"><span>🧮</span> <span>حاسبة السعرات ونزول الوزن المجانية</span></a>
-        <a href="/bmi" class="mobile-sheet-link"><span>⚖️</span> <span>حاسبة الوزن المثالي وكتلة الجسم (BMI)</span></a>
-        <a href="#plans" class="mobile-sheet-link" data-sheet-close><span>💎</span> <span>الباقات والأسعار</span></a>
-        <a href="#faq" class="mobile-sheet-link" data-sheet-close><span>❓</span> <span>الأسئلة الشائعة</span></a>
-        <a href="/stories" class="mobile-sheet-link mobile-sheet-link--gold"><span>⭐</span> <span>قصص النجاح الموثقة (40 تجربة)</span></a>
+        <a href="/specialists" class="mobile-sheet-link"><span>الأخصائيون</span></a>
+        <a href="#plans" class="mobile-sheet-link" data-sheet-close><span>الباقات والأسعار</span></a>
+        <a href="#how-it-works" class="mobile-sheet-link" data-sheet-close><span>كيف تبدأ</span></a>
+        <a href="#faq" class="mobile-sheet-link" data-sheet-close><span>الأسئلة الشائعة</span></a>
+        <a href="/calories" class="mobile-sheet-link"><span>دليل السعرات</span></a>
+        <a href="/calculator" class="mobile-sheet-link"><span>حاسبة السعرات</span></a>
+        <a href="/stories" class="mobile-sheet-link mobile-sheet-link--gold"><span>قصص النجاح (40 تجربة)</span></a>
       </div>
       <div style="display:flex; gap:8px;">
-        <a href="/start" class="btn btn--primary" id="sheetPrimaryBtn" style="flex:1.4; padding:11px 14px; font-size:0.92rem;">ابدأ رحلتك الآن</a>
+        <a href="/start" class="btn btn--primary" id="sheetPrimaryBtn" style="flex:1.4; padding:11px 14px; font-size:0.92rem;">ابدأ تفصيل جدولك</a>
         <a href="/login" class="btn btn--ghost" id="sheetLoginBtn" style="flex:1; padding:11px 12px; font-size:0.88rem;">تسجيل الدخول</a>
       </div>
     </div>
@@ -1128,359 +796,18 @@
   <!-- الشريط العائم الذكي للجوال أثناء التمرير -->
   <div class="home-sticky-cta" id="homeStickyCta" aria-label="اختصار البدء السريع">
     <div class="home-sticky-cta__text">
-      <span id="stickyCtaLabel">أول 3 كيلو أو 14 يوم مجاناً 🚀</span>
+      <span id="stickyCtaLabel">أول 3 كجم أو 14 يوماً مجاناً</span>
       <small id="stickyCtaSub">باقة الانطلاقة للأصحاء بدون بطاقة بنكية</small>
     </div>
-    <a href="/start" class="btn btn--primary" id="stickyCtaBtn">ابدأ مجاناً ←</a>
+    <a href="/start" class="btn btn--primary" id="stickyCtaBtn">ابدأ الآن ←</a>
   </div>
 
-  <!-- مشغّل جولة الـ 90 ثانية بإطار الجوال (يتفعّل تلقائياً عند إضافة رابط الفيديو) -->
-  <div class="video-modal-backdrop" id="demoVideoModal" role="dialog" aria-modal="true" aria-label="جولة مصورة داخل منصة متوازي">
-    <div class="video-modal-phone" id="demoVideoFrame">
-      <div class="video-modal-top">
-        <span>📱 جولة داخل متوازي (90 ثانية)</span>
-        <button type="button" class="mobile-sheet-close" id="btnCloseVideoModal" aria-label="إغلاق الفيديو" style="background:#1e293b; border-color:#334155; color:#ffffff;">✕</button>
-      </div>
-      <div class="video-modal-stage" id="demoVideoStage"></div>
-      <div class="video-modal-chapters">
-        <span class="video-chapter-pill">🍽️ الجدول وبدائل الوجبات</span>
-        <span class="video-chapter-pill">💪 فيديو التمارين والراحة</span>
-        <span class="video-chapter-pill">📉 منحنى الوزن والالتزام</span>
-      </div>
-      <div style="padding:12px 14px; background:#0f172a; border-top:1px solid #1e293b;">
-        <a href="/start" class="btn btn--primary" style="width:100%; padding:11px 16px; font-size:0.94rem;">ابدأ الآن ←</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- سكربت التفاعلات الحية: تبديل الوجبات، التمارين، محاكي التوازي، القائمة، والفيديو -->
+  <!-- سكربت القائمة السفلية والشريط العائم للجوال -->
   <script>
     (function () {
       "use strict";
 
-      /* =========================================================
-         إعداد فيديو الجولة التعريفية (90 ثانية):
-         ضع معرّف يوتيوب في youtubeId أو رابط ملف mp4 في mp4Url
-         ليظهر زر ومشغّل الفيديو بإطار الجوال تلقائياً.
-         ========================================================= */
-      var DEMO_VIDEO = {
-        youtubeId: "",
-        mp4Url: "",
-        orientation: "portrait" // "portrait" لتصوير شاشة الجوال الطولي 9:16 أو "landscape" للعرضي 16:9
-      };
-
-      /* 1. وجبات المعاينة التفاعلية */
-      var demoMeals = [
-        {
-          title: "كبسة دجاج نجدية بحصص موزونة",
-          desc: "كوب رز + ربع دجاجة صدر مشوية بدون جلد + صحن سلطة خضراء بليمون",
-          scale: "150 جم صدر دجاج مشوي + 150 جم رز كبسة مطبوخ (كوب) + 100 جم سلطة",
-          kcal: "🔥 520 سعرة",
-          protein: "🥩 42 جم بروتين",
-          carbs: "🌾 50 جم كارب",
-          fat: "🥑 17 جم دهون",
-          prepTime: "⏱️ مدة التحضير والطهي: 35 دقيقة",
-          steps: [
-            "اسلق صدر الدجاج منزوع الجلد مع البهارات الصحيحة والطماطم والبصل 20 دقيقة، ثم أزل الدهون الطافية.",
-            "حمّر الدجاج في القلاية الهوائية أو الفرن 8 دقائق، واطبخ الرز المغسول في المرق الخفيف 15 دقيقة.",
-            "قدّم كوب الرز النثري مع ربع الدجاجة المشوي والسلطة الخضراء بالليمون."
-          ]
-        },
-        {
-          title: "رز بخاري مع دجاج شواية وسلطة حارة",
-          desc: "كوب رز بخاري بالجزر والحمص + ربع دجاجة شواية بدون جلد + دقوس وسلطة",
-          scale: "150 جم دجاج شواية مشوي + 150 جم رز بخاري بالجزر والحمص (كوب) + 80 جم سلطة ودقوس",
-          kcal: "🔥 515 سعرة",
-          protein: "🥩 41 جم بروتين",
-          carbs: "🌾 52 جم كارب",
-          fat: "🥑 16 جم دهون",
-          prepTime: "⏱️ مدة التحضير والطهي: 35 دقيقة",
-          steps: [
-            "تبّل ربع الدجاجة منزوع الجلد بالكمون والبابريكا واشوها في القلاية الهوائية أو الفرن على 200 درجة لمدة 22 دقيقة.",
-            "شوّح الجزر المبشور والبصل مع مسحة زيت خفيفة والحمص وعصير الطماطم، ثم أضف الرز والماء ليُطهى 18 دقيقة.",
-            "قدّم كوب الرز البخاري مع الدجاج المشوي وسلطة الدقوس الحارة."
-          ]
-        },
-        {
-          title: "مضغوط لحم هبرة مع رز أحمر وخيار باللبن",
-          desc: "كوب رز مضغوط + قطعة لحم هبرة بحجم كف اليد + زبدية خيار بالزبادي قليل الدسم",
-          scale: "120 جم لحم هبرة قليل الشحم + 140 جم رز مضغوط مطبوخ + 120 جم زبادي بخيار",
-          kcal: "🔥 525 سعرة",
-          protein: "🥩 38 جم بروتين",
-          carbs: "🌾 47 جم كارب",
-          fat: "🥑 20 جم دهون",
-          prepTime: "⏱️ مدة التحضير والطهي: 45 دقيقة",
-          steps: [
-            "اطبخ قطع اللحم الهبرة في قدر الضغط مع البصل والطماطم وبهارات المضغوط دون زيت زائد لمدة 25 دقيقة.",
-            "أضف الرز المغسول إلى المرق بعد إزالة أي دهون طافية، واضغطه 12 دقيقة حتى ينضج الرز تماماً.",
-            "قدّم كوب الرز مع قطعة اللحم بجانب زبدية خيار بالزبادي قليل الدسم."
-          ]
-        },
-        {
-          title: "مرقوق باللحم والقرع والكوسا المشكلة",
-          desc: "زبدية مرقوق بر متوسطة بالخضار المشكلة (قرع، كوسا، باذنجان) مع قطع لحم هبرة",
-          scale: "120 جم لحم هبرة مطبوخ + 280 جم مرقوق بر بالخضار (400 جم إجمالي الزبدية)",
-          kcal: "🔥 510 سعرة",
-          protein: "🥩 36 جم بروتين",
-          carbs: "🌾 54 جم كارب",
-          fat: "🥑 16 جم دهون",
-          prepTime: "⏱️ مدة التحضير والطهي: 45 دقيقة",
-          steps: [
-            "اطبخ قطع اللحم الهبرة مع البصل والطماطم واللومي والبهارات في قدر الضغط لمدة 20 دقيقة حتى تلين.",
-            "أضف الخضار المقطعة (القرع، الكوسا، الباذنجان) ورقائق عجينة البر المفرودة على دفعات في المرق المغلي.",
-            "اترك المرقوق على نار هادئة 15 دقيقة حتى ينضج العجين والخضار، وقدّمه ساخناً."
-          ]
-        }
-      ];
-
-      var currentIdx = 0;
-      var btnSwap = document.getElementById("btnSwapDemo");
-      var btnPrep = document.getElementById("btnPrepDemo");
-      var btnPrepLabel = document.getElementById("btnPrepDemoLabel");
-      var btnMealDone = document.getElementById("btnMealDoneDemo");
-      var prepPanel = document.getElementById("mealPrepDemoPanel");
-      var prepTimeEl = document.getElementById("mealPrepTime");
-      var prepStepsEl = document.getElementById("mealPrepSteps");
-      var titleEl = document.getElementById("mealTitle");
-      var descEl = document.getElementById("mealDesc");
-      var scaleEl = document.getElementById("mealScaleText");
-      var kcalEl = document.getElementById("mealKcal");
-      var proteinEl = document.getElementById("mealProtein");
-      var carbsEl = document.getElementById("mealCarbs");
-      var fatEl = document.getElementById("mealFat");
-      var nutritionCard = document.getElementById("nutritionCard");
-
-      if (btnMealDone) {
-        btnMealDone.addEventListener("click", function () {
-          var done = btnMealDone.classList.toggle("is-done");
-          btnMealDone.textContent = done ? "✓ تم تناولها" : "○ سجّل الوجبة";
-        });
-      }
-
-      if (btnPrep && prepPanel) {
-        btnPrep.addEventListener("click", function () {
-          var isOpen = prepPanel.style.display !== "none";
-          prepPanel.style.display = isOpen ? "none" : "block";
-          if (btnPrepLabel) {
-            btnPrepLabel.textContent = isOpen ? "👨‍🍳 التحضير" : "إخفاء ✕";
-          }
-        });
-      }
-
-      if (btnSwap && titleEl && descEl) {
-        btnSwap.addEventListener("click", function () {
-          currentIdx = (currentIdx + 1) % demoMeals.length;
-          var meal = demoMeals[currentIdx];
-
-          nutritionCard.style.opacity = "0.4";
-          nutritionCard.style.transform = "scale(0.98)";
-
-          setTimeout(function () {
-            titleEl.textContent = meal.title;
-            descEl.textContent = meal.desc;
-            if (scaleEl) scaleEl.textContent = meal.scale;
-            kcalEl.textContent = meal.kcal;
-            proteinEl.textContent = meal.protein;
-            carbsEl.textContent = meal.carbs;
-            if (fatEl) fatEl.textContent = meal.fat;
-            if (prepTimeEl) prepTimeEl.textContent = meal.prepTime;
-            if (prepStepsEl && meal.steps) {
-              prepStepsEl.innerHTML = meal.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
-            }
-            if (btnMealDone) {
-              btnMealDone.classList.remove("is-done");
-              btnMealDone.textContent = "○ سجّل الوجبة";
-            }
-
-            nutritionCard.style.opacity = "1";
-            nutritionCard.style.transform = "scale(1)";
-          }, 150);
-        });
-      }
-
-      /* 2. تبديل بيئة التمرين في بطاقة المقدمة (منزلي / نادي) */
-      var workoutModes = {
-        home: {
-          title: "مقاومة لكامل الجسم بدون نزول للأرض + مشي",
-          desc: "تمارين آمنة للمفاصل والركب (سكوات الكرسي، ضغط الجدار، مشي نشط) مشروحة بالفيديو ومؤقت راحة ذكي.",
-          time: "⏱️ 25 دقيقة",
-          burn: "⚡ ~210 سعرة محروقة"
-        },
-        gym: {
-          title: "أجهزة مقاومة مسنودة ومريحة للمفاصل + مشي مائل",
-          desc: "تمرين نادي منظم بدون تمارين أرضية (دفع الأرجل، سحب علوي، ضغط صدر بالجهاز) مع شرح فيديو ومؤقت راحة.",
-          time: "⏱️ 35 دقيقة",
-          burn: "⚡ ~265 سعرة محروقة"
-        }
-      };
-
-      var wModeBtns = document.querySelectorAll("[data-wmode]");
-      var wTitleEl = document.getElementById("workoutDemoTitle");
-      var wDescEl = document.getElementById("workoutDemoDesc");
-      var wTimeEl = document.getElementById("workoutDemoTime");
-      var wBurnEl = document.getElementById("workoutDemoBurn");
-      var fitnessCard = document.getElementById("fitnessDemoCard");
-
-      wModeBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var mode = btn.getAttribute("data-wmode");
-          var data = workoutModes[mode];
-          if (!data) return;
-          wModeBtns.forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          if (fitnessCard) fitnessCard.style.opacity = "0.55";
-          setTimeout(function () {
-            if (wTitleEl) wTitleEl.textContent = data.title;
-            if (wDescEl) wDescEl.textContent = data.desc;
-            if (wTimeEl) wTimeEl.textContent = data.time;
-            if (wBurnEl) wBurnEl.textContent = data.burn;
-            if (fitnessCard) fitnessCard.style.opacity = "1";
-          }, 130);
-        });
-      });
-
-      /* 3. محاكي التوازي التفاعلي (#philosophy) */
-      var SIM_STATES = {
-        parallel: {
-          warn: false,
-          badge: "✅ التناغم المثالي المستدام",
-          title: "المساران يمشيان معاً.. حرق مستمر بدون جوع ولا إرهاق",
-          desc: "عندما تُبنى سعرات أكلك على حجم حركتك اليومية، يحرق جسمك الدهون المخزّنة مع الحفاظ على عضلاتك ونشاطك طوال اليوم.",
-          nutriLabel: "مفصّل على سعراتك 100%",
-          nutriWidth: "100%",
-          nutriColor: "#0f766e",
-          fitLabel: "متدرج ومناسب لمفاصلك 100%",
-          fitWidth: "100%",
-          fitColor: "#f97316",
-          points: [
-            ["✅", "سعرات محسوبة من وزنك وطولك ونشاطك"],
-            ["✅", "أكلات بيتك وديرتك بحصص مشبعة ومفهومة"],
-            ["✅", "تمارين تحمي المفاصل بدون نزول للأرض"],
-            ["✅", "أخصائي ومدرب يراجعان الجدولين معاً"]
-          ],
-          curvePath: "M 275 34 C 215 48, 135 88, 30 122",
-          curveArea: "M 275 34 C 215 48, 135 88, 30 122 L 30 135 L 275 135 Z",
-          stroke: "#0f766e",
-          areaFill: "url(#simGradOk)",
-          endY: "122",
-          outcome: "🔥 نزول تدريجي مستمر + شد للجسم وطاقة يومية عالية"
-        },
-        diet: {
-          warn: true,
-          badge: "⚠️ مسار واحد (بدون خطة حركة)",
-          title: "تنتبه لأكلك لوحده.. فيتباطأ الحرق ويثبت الميزان سريعاً",
-          desc: "تقليل الأكل بدون حركة مدروسة يدفع الجسم لخفض معدل الحرق اليومي، فيتوقف النزول بعد أسابيع قليلة مع شعور بالخمول.",
-          nutriLabel: "اجتهاد غذائي منفرد (65%)",
-          nutriWidth: "65%",
-          nutriColor: "#0f766e",
-          fitLabel: "غائب — لا توجد خطة حركة (10%)",
-          fitWidth: "10%",
-          fitColor: "#94a3b8",
-          points: [
-            ["⚠️", "ثبات محبط للميزان بعد أول نزول بسيط"],
-            ["⚠️", "فقدان من العضلات وترهّل بدل شد القوام"],
-            ["⚠️", "تقليل أكل عشوائي يصعب الاستمرار عليه"],
-            ["⚠️", "خمول يومي لعدم تنشيط الدورة والحرق"]
-          ],
-          curvePath: "M 275 34 C 225 58, 165 76, 30 78",
-          curveArea: "M 275 34 C 225 58, 165 76, 30 78 L 30 135 L 275 135 Z",
-          stroke: "#d97706",
-          areaFill: "url(#simGradWarn)",
-          endY: "78",
-          outcome: "⚠️ نزول مبدئي بطيء يعقبه ثبات طويل للميزان وخمول"
-        },
-        gym: {
-          warn: true,
-          badge: "⚠️ مسار واحد (بدون خطة أكل)",
-          title: "تتمرن بجد.. لكن غياب الميزان الغذائي يضيع تعبك",
-          desc: "التمرين القوي يفتح الشهية؛ وبدون حصص وسعرات محسوبة يعوّض الجسم ما حرقته في وجبة واحدة، فيتسلل الإحباط وتترك التمرين.",
-          nutriLabel: "عشوائي غير محسوب السعرات (20%)",
-          nutriWidth: "20%",
-          nutriColor: "#d97706",
-          fitLabel: "مجهود بدني مرتفع ومُرهق (85%)",
-          fitWidth: "85%",
-          fitColor: "#f97316",
-          points: [
-            ["⚠️", "جوع مفتوح بعد التمرين يلغي عجز السعرات"],
-            ["⚠️", "تمارين تفوق مستواك قد تُجهد الركب والمفاصل"],
-            ["⚠️", "تعب بدني يومي بدون فرق واضح على الميزان"],
-            ["⚠️", "لا يوجد ربط بين سعرات أكلك وأيام تمرينك"]
-          ],
-          curvePath: "M 275 34 C 220 44, 150 38, 30 56",
-          curveArea: "M 275 34 C 220 44, 150 38, 30 56 L 30 135 L 275 135 Z",
-          stroke: "#ea580c",
-          areaFill: "url(#simGradWarn)",
-          endY: "56",
-          outcome: "⚠️ جوع وإرهاق متكرر مع تذبذب شبه ثابت في الوزن"
-        }
-      };
-
-      var simTabs = document.querySelectorAll("[data-sim]");
-      var simStage = document.getElementById("parallelSimStage");
-      var simLiveLogo = document.getElementById("simLiveLogo");
-      var simVerdictBadge = document.getElementById("simVerdictBadge");
-      var simStageTitle = document.getElementById("simStageTitle");
-      var simStageDesc = document.getElementById("simStageDesc");
-      var simNutriLabel = document.getElementById("simNutriLabel");
-      var simNutriFill = document.getElementById("simNutriFill");
-      var simFitLabel = document.getElementById("simFitLabel");
-      var simFitFill = document.getElementById("simFitFill");
-      var simPointsList = document.getElementById("simPointsList");
-      var simCurvePath = document.getElementById("simCurvePath");
-      var simCurveArea = document.getElementById("simCurveArea");
-      var simEndDot = document.getElementById("simEndDot");
-      var simChartOutcome = document.getElementById("simChartOutcome");
-
-      simTabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          var key = tab.getAttribute("data-sim");
-          var st = SIM_STATES[key];
-          if (!st) return;
-
-          simTabs.forEach(function (t) {
-            t.classList.remove("is-active");
-            t.setAttribute("aria-selected", "false");
-          });
-          tab.classList.add("is-active");
-          tab.setAttribute("aria-selected", "true");
-
-          if (simStage) simStage.classList.toggle("is-warn", !!st.warn);
-          if (simLiveLogo) simLiveLogo.className = "sim-live-logo mode-" + key;
-          if (simVerdictBadge) simVerdictBadge.textContent = st.badge;
-          if (simStageTitle) simStageTitle.textContent = st.title;
-          if (simStageDesc) simStageDesc.textContent = st.desc;
-          if (simNutriLabel) simNutriLabel.textContent = st.nutriLabel;
-          if (simNutriFill) {
-            simNutriFill.style.width = st.nutriWidth;
-            simNutriFill.style.background = st.nutriColor;
-          }
-          if (simFitLabel) simFitLabel.textContent = st.fitLabel;
-          if (simFitFill) {
-            simFitFill.style.width = st.fitWidth;
-            simFitFill.style.background = st.fitColor;
-          }
-          if (simPointsList) {
-            simPointsList.innerHTML = st.points.map(function (p) {
-              return "<li><span>" + p[0] + "</span> <span>" + p[1] + "</span></li>";
-            }).join("");
-          }
-          if (simCurvePath) {
-            simCurvePath.setAttribute("d", st.curvePath);
-            simCurvePath.setAttribute("stroke", st.stroke);
-          }
-          if (simCurveArea) {
-            simCurveArea.setAttribute("d", st.curveArea);
-            simCurveArea.setAttribute("fill", st.areaFill);
-          }
-          if (simEndDot) {
-            simEndDot.setAttribute("cy", st.endY);
-            simEndDot.setAttribute("fill", st.stroke);
-          }
-          if (simChartOutcome) simChartOutcome.textContent = st.outcome;
-        });
-      });
-
-      /* 4. قائمة الجوال السفلية (Bottom Sheet) */
+      /* 1. قائمة الجوال السفلية (Bottom Sheet) */
       var btnMobileMenu = document.getElementById("btnMobileMenu");
       var mobileNavSheet = document.getElementById("mobileNavSheet");
       var btnCloseMobileSheet = document.getElementById("btnCloseMobileSheet");
@@ -1507,60 +834,13 @@
         });
       }
 
-      /* 5. تفعيل مشغّل فيديو الـ 90 ثانية تلقائياً عند توفر الرابط */
-      var hasDemoVideo = Boolean((DEMO_VIDEO.youtubeId && DEMO_VIDEO.youtubeId.trim()) || (DEMO_VIDEO.mp4Url && DEMO_VIDEO.mp4Url.trim()));
-      var btnWatchHero = document.getElementById("btnWatchDemoHero");
-      var cardVideoBanner = document.getElementById("cardVideoBanner");
-      var demoVideoModal = document.getElementById("demoVideoModal");
-      var demoVideoFrame = document.getElementById("demoVideoFrame");
-      var demoVideoStage = document.getElementById("demoVideoStage");
-      var btnCloseVideoModal = document.getElementById("btnCloseVideoModal");
-
-      function openDemoVideo() {
-        if (!demoVideoModal || !demoVideoStage || !hasDemoVideo) return;
-        if (demoVideoFrame) {
-          demoVideoFrame.classList.toggle("is-landscape", DEMO_VIDEO.orientation === "landscape");
-        }
-        if (DEMO_VIDEO.mp4Url && DEMO_VIDEO.mp4Url.trim()) {
-          demoVideoStage.innerHTML = '<video src="' + DEMO_VIDEO.mp4Url.trim() + '" controls autoplay playsinline></video>';
-        } else {
-          var ytId = encodeURIComponent(DEMO_VIDEO.youtubeId.trim());
-          demoVideoStage.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="جولة داخل منصة متوازي"></iframe>';
-        }
-        demoVideoModal.classList.add("is-open");
-      }
-
-      function closeDemoVideo() {
-        if (!demoVideoModal) return;
-        demoVideoModal.classList.remove("is-open");
-        if (demoVideoStage) demoVideoStage.innerHTML = "";
-      }
-
-      if (hasDemoVideo) {
-        if (btnWatchHero) {
-          btnWatchHero.classList.remove("hidden");
-          btnWatchHero.addEventListener("click", openDemoVideo);
-        }
-        if (cardVideoBanner) {
-          cardVideoBanner.classList.add("is-ready");
-          cardVideoBanner.addEventListener("click", openDemoVideo);
-        }
-        if (btnCloseVideoModal) btnCloseVideoModal.addEventListener("click", closeDemoVideo);
-        if (demoVideoModal) {
-          demoVideoModal.addEventListener("click", function (e) {
-            if (e.target === demoVideoModal) closeDemoVideo();
-          });
-        }
-      }
-
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           closeMobileSheet();
-          closeDemoVideo();
         }
       });
 
-      /* 6. الشريط العائم الذكي للجوال أثناء التمرير */
+      /* 2. الشريط العائم الذكي للجوال أثناء التمرير */
       var homeStickyCta = document.getElementById("homeStickyCta");
       var bottomCtaSection = document.getElementById("bottomCtaSection");
 
@@ -1584,7 +864,7 @@
     })();
   </script>
 
-  <!-- تخصيص الواجهة تلقائياً للعميل المسجّل دخوله مسبقاً -->
+  <!-- تخصيص الواجهة تلقائياً للعميل المسجّل دخوله وتحديث بطاقات الأخصائيين -->
   <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
@@ -1614,7 +894,7 @@
         var bottomSecondaryCta = document.getElementById("bottomSecondaryCta");
 
         function applyMemberUI(firstName, hasIntake, isApproved) {
-          var greet = firstName ? ("أهلاً بعودتك، " + firstName + " 👋") : "أهلاً بعودتك في متوازي 👋";
+          var greet = firstName ? ("أهلاً بعودتك، " + firstName) : "أهلاً بعودتك في متوازي";
           if (memberDock) memberDock.classList.add("is-visible");
           if (memberDockGreet) memberDockGreet.textContent = greet;
 
@@ -1635,7 +915,7 @@
             if (memberDockStatus) memberDockStatus.textContent = "خطتك نشطة ومعتمدة ✓";
             if (memberDockMainLink) {
               memberDockMainLink.href = "/plan";
-              memberDockMainLink.textContent = "📅 جدولي اليومي";
+              memberDockMainLink.textContent = "جدولي اليومي";
             }
             if (memberDockTrackLink) {
               memberDockTrackLink.style.display = "inline-flex";
@@ -1653,7 +933,7 @@
             if (heroPrimaryCtaText) heroPrimaryCtaText.textContent = "افتح جدولي اليومي الآن";
             if (heroSecondaryCta) {
               heroSecondaryCta.href = "/track";
-              heroSecondaryCta.textContent = "📈 متابعتي وسجل وزني";
+              heroSecondaryCta.textContent = "متابعتي وسجل وزني";
             }
             if (stickyCtaLabel) stickyCtaLabel.textContent = greet;
             if (stickyCtaSub) stickyCtaSub.textContent = "خطتك اليومية جاهزة للمتابعة";
@@ -1666,10 +946,10 @@
               bottomPrimaryCta.textContent = "افتح جدولي اليومي";
             }
           } else if (hasIntake) {
-            if (memberDockStatus) memberDockStatus.textContent = "قيد اعتماد الأخصائي ⏳";
+            if (memberDockStatus) memberDockStatus.textContent = "قيد اعتماد الأخصائي";
             if (memberDockMainLink) {
               memberDockMainLink.href = "/summary";
-              memberDockMainLink.textContent = "📋 حالة طلبي وسعراتي";
+              memberDockMainLink.textContent = "حالة طلبي وسعراتي";
             }
             if (memberDockTrackLink) memberDockTrackLink.style.display = "none";
             if (navPrimaryBtn) {
@@ -1696,7 +976,7 @@
             if (memberDockStatus) memberDockStatus.textContent = "بانتظار إكمال الاستمارة";
             if (memberDockMainLink) {
               memberDockMainLink.href = "/start";
-              memberDockMainLink.textContent = "📝 أكمل استمارتك الصحية";
+              memberDockMainLink.textContent = "أكمل استمارتك الصحية";
             }
             if (memberDockTrackLink) memberDockTrackLink.style.display = "none";
             if (navPrimaryBtn) {
@@ -1758,7 +1038,7 @@
               return '<span style="background:#f1f5f9; color:#334155; font-size:0.76rem; font-weight:700; padding:3px 10px; border-radius:999px;">' + escH(t) + '</span>';
             }).join("");
             return (
-              '<article class="card" style="border-radius:22px; padding:20px; ' + (isDemo ? 'border:1.5px dashed #f59e0b; background:linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);' : '') + ' display:flex; flex-direction:column; justify-content:space-between;">' +
+              '<article class="card" style="border-radius:22px; padding:20px; margin-bottom:0; ' + (isDemo ? 'border:1.5px dashed #f59e0b; background:linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);' : '') + ' display:flex; flex-direction:column; justify-content:space-between;">' +
                 '<div>' +
                   '<div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">' +
                     '<a href="' + escH(pUrl) + '" style="width:72px; height:72px; border-radius:18px; overflow:hidden; flex-shrink:0; border:2px solid #99f6e4; background:#f0fdfa; display:flex; align-items:center; justify-content:center;">' +
@@ -1780,7 +1060,7 @@
                   (accepting
                     ? '<a href="' + escH(sUrl) + '" class="btn btn--primary" style="width:100%; text-align:center; border-radius:13px;">' + (s.gender === "female" ? "ابدأ جدولك معها ←" : "ابدأ جدولك معه ←") + '</a>'
                     : '<button type="button" class="btn" disabled style="width:100%; border-radius:13px; background:#cbd5e1; color:#475569;">' + (full ? "مكتمل — لا يقبل حالات جديدة" : "غير متاح حالياً") + '</button>') +
-                  '<a href="' + escH(pUrl) + '" class="btn btn--ghost" style="width:100%; text-align:center; border-radius:13px; font-size:0.86rem;">عرض صفحة الأخصائي</a>' +
+                  '<a href="' + escH(pUrl) + '" class="btn btn--ghost" style="width:100%; text-align:center; border-radius:13px; font-size:0.86rem;">' + (s.gender === "female" ? "عرض صفحة الأخصائية" : "عرض صفحة الأخصائي") + '</a>' +
                 '</div>' +
               '</article>'
             );
