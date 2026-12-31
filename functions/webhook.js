@@ -282,7 +282,7 @@ exports.moyasarWebhook = onRequest(
 
     /* ٣ — المعالجة */
     if (type === "payment_paid")  return handlePaid(res, body, data);
-    if (type === "payment_faild") return handleFailed(res, body, data);
+    if (type === "payment_failed" || type === "payment_faild") return handleFailed(res, body, data);
 
     return skip(res, "حدثٌ غير معالَج", { eventId: body.id, type: type });
   }
