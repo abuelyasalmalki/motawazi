@@ -34,8 +34,9 @@ const logger = require("firebase-functions/logger");
 const cfg = require("./config");
 /* القرارات الحسّاسة في وحدةٍ نقيّة مُختبَرة — انظر functions/test.js */
 const {
-  safeEqual, orderKeys, toMillis, nextSubEndsMs, decidePaid, decideFailed
+  safeEqual, sanitizeId, orderKeys, toMillis, nextSubEndsMs, decidePaid, decideFailed
 } = require("./verify");
+const { verifyWebhook } = require("./moyasar");
 
 /* ============================================================
    العثور على وثيقة الطلب — بالمرشّحات مرتَّبةً
@@ -230,6 +231,41 @@ async function handleFailed(res, event, data) {
   });
 }
 
+/* ============================================================
+   webhook_verification — تسجيل رمز التحقق والتأكيد التلقائي لدى ميسر
+   ============================================================ */
+async function handleVerification(res, event, data) {
+  const webhookId = sanitizeId(data.webhook_id);
+  const code = String((data && data.verification_code) || "").trim();
+
+  logger.info("ويب-هوك · استلام رمز تحقق ميسر (webhook_verification)", {
+    eventId: event.id, webhookId: webhookId, verificationCode: code
+  });
+
+  let autoVerified = false;
+  if (webhookId && code) {
+    try {
+      const sk = cfg.MOYASAR_SECRET_KEY.value();
+      if (sk) {
+        await verifyWebhook({ secretKey: sk, webhookId: webhookId, code: code });
+        autoVerified = true;
+        logger.info("ويب-هوك · تم التحقق التلقائي من الويب-هوك لدى ميسر بنجاح", {
+          eventId: event.id, webhookId: webhookId
+        });
+      }
+    } catch (e) {
+      logger.warn("ويب-هوك · تعذّر التحقق التلقائي — يمكن نسخ الرمز من السجل يدوياً", {
+        eventId: event.id, webhookId: webhookId, verificationCode: code,
+        err: String((e && e.message) || e)
+      });
+    }
+  }
+
+  return ok(res, autoVerified ? "تم التحقق التلقائي من الويب-هوك" : "تم استلام رمز التحقق وتسجيله", {
+    eventId: event.id, webhookId: webhookId, autoVerified: autoVerified
+  });
+}
+
 /* ============================================================ */
 exports.moyasarWebhook = onRequest(
   {
@@ -269,6 +305,9 @@ exports.moyasarWebhook = onRequest(
 
     const type = String(body.type || "");
     const data = (body.data && typeof body.data === "object") ? body.data : {};
+
+    /* ١-ب — حدث التحقق من الويب-هوك يصل بدون حقل live، فيُعالَج بعد التأكد من secret_token مباشرةً */
+    if (type === "webhook_verification") return handleVerification(res, body, data);
 
     /* ٢ — الوضع: `live` الحدث يطابق وضع المفتاح؟
        ⚠️ رسالةُ اختبارٍ لا تُفعِّل اشتراكًا حقيقيًّا، والعكس. */

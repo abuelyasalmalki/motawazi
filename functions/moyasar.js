@@ -87,6 +87,15 @@ async function createInvoice(opts) {
   return { id: (data && data.id) || null, url: url, raw: data };
 }
 
+/* تأكيد ويب-هوك ميسر عبر رمز التحقق المكوّن من 6 أرقام */
+async function verifyWebhook(opts) {
+  return request(
+    "/webhooks/" + encodeURIComponent(String(opts.webhookId)) + "/verify",
+    opts.secretKey,
+    { code: String(opts.code) }
+  );
+}
+
 /* كل قيمةٍ نصًّا — ولا قيمةَ فارغةٍ تُمرَّر */
 function stringifyMetadata(meta) {
   const out = {};
@@ -98,4 +107,4 @@ function stringifyMetadata(meta) {
   return out;
 }
 
-module.exports = { API_BASE, createInvoice, stringifyMetadata };
+module.exports = { API_BASE, createInvoice, verifyWebhook, stringifyMetadata };
