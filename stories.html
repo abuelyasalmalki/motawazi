@@ -433,15 +433,90 @@
       color: var(--primary);
     }
 
-    .stories-disclaimer-box {
+    .stories-transparency-wrap {
       text-align: center;
       margin-top: 22px;
-      padding: 12px 16px;
-      background: #ffffff;
-      border: 1px dashed #cbd5e1;
-      border-radius: var(--radius-md);
+    }
+
+    .stories-transparency-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
       font-size: 0.85rem;
       color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .transparency-link {
+      background: none;
+      border: 0;
+      padding: 2px 4px;
+      font: inherit;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.18s ease;
+    }
+
+    .transparency-link:hover {
+      color: var(--primary-dark);
+    }
+
+    .transparency-panel {
+      max-width: 780px;
+      margin: 14px auto 0;
+      background: #ffffff;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: right;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.06);
+    }
+
+    .transparency-panel[hidden] {
+      display: none !important;
+    }
+
+    .transparency-panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .transparency-panel__close {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .transparency-panel__close:hover {
+      border-color: var(--primary-border);
+      color: var(--text-dark);
+    }
+
+    .transparency-panel__body {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: #334155;
       font-weight: 600;
     }
 
@@ -508,17 +583,6 @@
       <p class="stories-hero__subtitle">
         قصص واقعية لأبطال وبطلات التزموا بتنظيم أكلهم وحركتهم اليومية فحققوا نزولاً ملموساً وخفة في حياتهم اليومية.
       </p>
-
-      <!-- بيان الأمانة والشفافية وتفسير العودة بحلّة متوازي الرقمية -->
-      <div style="max-width: 780px; margin: 0 auto 18px; background: #ffffff; border: 1.5px solid #99f6e4; border-radius: 16px; padding: 14px 18px; text-align: right; box-shadow: 0 4px 14px rgba(15, 118, 110, 0.06);">
-        <div style="font-size: 0.86rem; font-weight: 900; color: #0f766e; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-          <span>🛡️</span>
-          <span>بيان أمانة وتأصيل لمسيرتنا وعودتنا:</span>
-        </div>
-        <p style="margin: 0; font-size: 0.84rem; line-height: 1.68; color: #334155; font-weight: 600;">
-          هذه الشهادات موثقة من أرشيف مشتركينا الملتزمين في <strong>مرحلتنا التأسيسية الأولى (2015–2018م)</strong> والتي شملت حينها جدولاً ورقياً والمشي مع قهوة مساعدة، وقد نقّينا منها ما يرتبط بأثر تنظيم الأكل والحركة والمثابرة. وبعد توقفنا عن نموذج الجداول الورقية والمنتجات المساعدة، <strong>عدنا اليوم بحلّة تقنية وعلمية متكاملة في منصة «متوازي» الرقمية</strong> لنقدّم خلاصة تلك الخبرة بنظام يعتمد كلياً على أكل البيت الموزون والتمارين الآمنة بإشراف مختصين <strong>دون أي أعشاب أو خلطات مساعدة</strong>.
-        </p>
-      </div>
 
       <div class="stats-bar" aria-label="أبرز مؤشرات التجارب">
         <div class="stat-pill"><span aria-hidden="true">🏆</span> <span><b>40</b> تجربة موثقة ومنقّاة</span></div>
@@ -646,8 +710,21 @@
     <!-- شبكة البطاقات -->
     <div class="stories-grid" id="storiesGrid" role="tabpanel" aria-live="polite"></div>
 
-    <div class="stories-disclaimer-box">
-      تنويه أمانة: هذه الشهادات مستخرجة من أرشيف برامجنا التأسيسية السابقة (2015–2018م) بصياغة أصحابها العفوية، والنتائج تختلف من شخص لآخر حسب الالتزام والبيانات الصحية.
+    <div class="stories-transparency-wrap">
+      <div class="stories-transparency-bar">
+        <span>النتائج تختلف من شخص لآخر حسب الالتزام وطبيعة الجسم.</span>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="transparency-link" id="btnTransparencyToggle" aria-expanded="false" aria-controls="reviewsTransparencyPanel">شفافية التقييمات</button>
+      </div>
+      <div class="transparency-panel" id="reviewsTransparencyPanel" role="region" aria-labelledby="transparencyTitle" hidden>
+        <div class="transparency-panel__head">
+          <span id="transparencyTitle">بيان أمانة وتأصيل لمسيرتنا وعودتنا:</span>
+          <button type="button" class="transparency-panel__close" id="btnTransparencyClose">إغلاق</button>
+        </div>
+        <p class="transparency-panel__body">
+          هذه الشهادات موثقة من أرشيف مشتركينا الملتزمين في <strong>مرحلتنا التأسيسية الأولى (2015–2018م)</strong> والتي شملت حينها جدولاً ورقياً والمشي مع قهوة مساعدة، وقد نقّينا منها ما يرتبط بأثر تنظيم الأكل والحركة والمثابرة. وبعد توقفنا عن نموذج الجداول الورقية والمنتجات المساعدة، <strong>عدنا اليوم بحلّة تقنية وعلمية متكاملة في منصة «متوازي» الرقمية</strong> لنقدّم خلاصة تلك الخبرة بنظام يعتمد كلياً على أكل البيت الموزون والتمارين الآمنة بإشراف مختصين <strong>دون أي أعشاب أو خلطات مساعدة</strong>.
+        </p>
+      </div>
     </div>
 
     <!-- دعوة للبدء -->
@@ -1071,6 +1148,26 @@
 
     updateTabCounts();
     renderStories("high-loss");
+
+    var btnTransparencyToggle = document.getElementById("btnTransparencyToggle");
+    var btnTransparencyClose = document.getElementById("btnTransparencyClose");
+    var reviewsTransparencyPanel = document.getElementById("reviewsTransparencyPanel");
+    if (btnTransparencyToggle && reviewsTransparencyPanel) {
+      btnTransparencyToggle.addEventListener("click", function() {
+        var isHidden = reviewsTransparencyPanel.hidden;
+        reviewsTransparencyPanel.hidden = !isHidden;
+        btnTransparencyToggle.setAttribute("aria-expanded", String(isHidden));
+        if (isHidden && reviewsTransparencyPanel.scrollIntoView) {
+          reviewsTransparencyPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+    if (btnTransparencyClose && btnTransparencyToggle && reviewsTransparencyPanel) {
+      btnTransparencyClose.addEventListener("click", function() {
+        reviewsTransparencyPanel.hidden = true;
+        btnTransparencyToggle.setAttribute("aria-expanded", "false");
+      });
+    }
   })();
   </script>
 
