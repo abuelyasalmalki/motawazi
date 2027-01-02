@@ -165,7 +165,11 @@ function flattenMealsWithSlugs(mealsJson) {
 }
 
 function buildMealAlt(meal) {
-  const alt = `طبق ${meal.name} بحصة موزونة للدايت (${meal.portion}) — ${meal.baseCalories} سعرة حرارية`;
+  const name = String(meal.name || "").trim();
+  const hasPortionWord = /بحصص موزونة|بحصة موزونة/.test(name);
+  const alt = hasPortionWord
+    ? `طبق ${name} للدايت (${meal.portion}) — ${meal.baseCalories} سعرة حرارية`
+    : `طبق ${name} بحصة موزونة للدايت (${meal.portion}) — ${meal.baseCalories} سعرة حرارية`;
   for (const re of FORBIDDEN_ALT_PATTERNS) {
     if (re.test(alt)) {
       throw new Error(`النص البديل (alt) يحتوي على عبارة طبية محظورة: ${alt}`);
@@ -235,9 +239,24 @@ function loadAnchorParts(anchorPaths) {
   return parts;
 }
 
+function createGenAIClient(apiKey) {
+  const { GoogleGenAI } = require(path.join(SCRIPTS_DIR, "node_modules", "@google", "genai"));
+  const modeEnv = String(process.env.GEMINI_USE_VERTEXAI || "false").trim().toLowerCase();
+  const useVertex = modeEnv === "true";
+  console.log(
+    useVertex
+      ? "🔑 وضع الاتصال: Vertex AI Express Mode"
+      : "🔑 وضع الاتصال: Google AI Studio"
+  );
+  return new GoogleGenAI(useVertex ? { vertexai: true, apiKey } : { apiKey });
+}
+
 function getModelCandidates() {
   const primary = (process.env.GEMINI_IMAGE_MODEL || "gemini-nano-banana-3").trim();
-  const fallbacks = (process.env.GEMINI_IMAGE_FALLBACK_MODELS || "gemini-nano-banana-2.1,gemini-3.1-flash-lite-image,gemini-3-pro-image")
+  const fallbacks = (
+    process.env.GEMINI_IMAGE_FALLBACK_MODELS ||
+    "gemini-2.5-flash-image,gemini-nano-banana-2.1,gemini-3-pro-image,gemini-3.1-flash-lite-image,gemini-2.5-flash-image-preview,gemini-2.0-flash-exp-image-generation"
+  )
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
@@ -278,7 +297,8 @@ function isModelNotFoundOrUnsupported(err) {
   const status = err && (err.status || err.statusCode);
   return (
     status === 404 ||
-    /NOT_FOUND|not found|does not exist|not supported for generateContent|unsupported model/i.test(msg)
+    /NOT_FOUND|not found|does not exist|not supported|model is not available|publisher model|unknown model/i.test(msg) ||
+    (status === 400 && /INVALID_ARGUMENT/i.test(msg) && /model/i.test(msg))
   );
 }
 
@@ -504,32 +524,37 @@ async function runCheckModels() {
     console.error("❌ لم يُعثر على GEMINI_API_KEY في ملف .env. أضفه أولاً ثم أعد تشغيل --check-models.");
     process.exit(1);
   }
-  const { GoogleGenAI } = require(path.join(SCRIPTS_DIR, "node_modules", "@google", "genai"));
-  const ai = new GoogleGenAI({ apiKey });
-  console.log("🔍 جارٍ فحص النماذج المتاحة لمفتاح Google AI Studio...");
-  const pager = await ai.models.list();
-  const imageModels = [];
-  const textModels = [];
+  const ai = createGenAIClient(apiKey);
+  console.log("🔍 جارٍ فحص النماذج المتاحة لمفتاحك...");
+  try {
+    const pager = await ai.models.list();
+    const imageModels = [];
+    const textModels = [];
 
-  for await (const model of pager) {
-    const name = model.name || "";
-    if (/image|banana|imagen/i.test(name)) {
-      imageModels.push(name);
-    } else if (/gemini/i.test(name)) {
-      textModels.push(name);
+    for await (const model of pager) {
+      const name = model.name || "";
+      if (/image|banana|imagen/i.test(name)) {
+        imageModels.push(name);
+      } else if (/gemini/i.test(name)) {
+        textModels.push(name);
+      }
     }
-  }
 
-  console.log("\n📸 نماذج الصور المتاحة على حسابك:");
-  if (imageModels.length) {
-    imageModels.forEach((m) => console.log("  -", m));
-  } else {
-    console.log("  (لم تظهر نماذج بأسماء image/banana/imagen صريحة في القائمة؛ تحقق من صلاحيات المفتاح أو طبقة الحساب.)");
-  }
+    console.log("\n📸 نماذج الصور المتاحة على حسابك:");
+    if (imageModels.length) {
+      imageModels.forEach((m) => console.log("  -", m));
+    } else {
+      console.log("  (لم تظهر نماذج بأسماء image/banana/imagen صريحة في القائمة؛ سيتم تجربة القائمة الاحتياطية.)");
+    }
 
-  console.log("\n✍️ أبرز نماذج Gemini النصية المتاحة:");
-  textModels.slice(0, 15).forEach((m) => console.log("  -", m));
-  console.log(`\nالإجمالي: ${imageModels.length} نموذج صور / ${textModels.length} نموذج Gemini.`);
+    console.log("\n✍️ أبرز نماذج Gemini النصية المتاحة:");
+    textModels.slice(0, 15).forEach((m) => console.log("  -", m));
+    console.log(`\nالإجمالي: ${imageModels.length} نموذج صور / ${textModels.length} نموذج Gemini.`);
+  } catch (err) {
+    console.warn(`⚠️ تعذّر استعراض قائمة النماذج تلقائياً (${err.message || err}).`);
+    console.log("📋 قائمة النماذج المرشّحة التي سيجرّبها السكربت بالترتيب:");
+    getModelCandidates().forEach((m, i) => console.log(`  ${i + 1}. ${m}`));
+  }
 }
 
 async function main() {
@@ -616,9 +641,8 @@ async function main() {
     process.exit(1);
   }
 
-  const { GoogleGenAI } = require(path.join(SCRIPTS_DIR, "node_modules", "@google", "genai"));
+  const ai = createGenAIClient(apiKey);
   const sharp = require(path.join(SCRIPTS_DIR, "node_modules", "sharp"));
-  const ai = new GoogleGenAI({ apiKey });
   const anchorParts = loadAnchorParts(anchorPaths);
   const delayMs = getDelayMs();
   const maxRetries = Math.max(0, Number(process.env.GEMINI_MAX_RETRIES || 3));
