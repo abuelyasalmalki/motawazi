@@ -1,0 +1,16 @@
+{
+  "name": "motawazen-media-pipeline",
+  "private": true,
+  "description": "Semi-automated AI image & SEO pipeline for motawazen.com",
+  "scripts": {
+    "media:pilot:dry": "node generate_media.js --pilot --dry-run",
+    "media:pilot": "node generate_media.js --pilot",
+    "media:check-models": "node generate_media.js --check-models",
+    "verify": "node verify_seo_media.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "sharp": "^0.34.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "description": "الدفعة التجريبية الأولى (Pilot) لاعتماد الهوية البصرية للصور وشكل الصفحة وبيانات Schema",
+  "meals": [
+    {
+      "id": "sa_b_shakshouka",
+      "sceneHint": "Authentic Saudi home-style shakshouka in a small rustic ceramic skillet: two perfectly cooked eggs nestled in rich chunky sautéed tomato, onion, and green bell pepper sauce with light fresh parsley garnish, served beside half a warm whole-wheat Saudi flatbread (khubz bur) on a small side plate."
+    },
+    {
+      "id": "sa_l_kabsa_chicken",
+      "sceneHint": "Authentic Najdi Saudi chicken kabsa in a measured healthy diet portion: one neat cup of fragrant spiced long-grain kabsa rice with whole cardamom and dried black lime (loomi) accent, one golden air-fried skinless chicken breast quarter, served with a fresh green salad bowl with lemon wedge and a small dish of red daqoos sauce."
+    },
+    {
+      "id": "sa_l_saleeg_chicken",
+      "sceneHint": "Authentic Taifi Saudi saleeg in a healthy balanced portion: creamy white spiced rice cooked in light broth and milk in a matte ceramic bowl, topped with a tender golden roasted skinless chicken quarter, served alongside a small bowl of fresh red tomato daqoos salsa and green chili garnish."
+    },
+    {
+      "id": "sa_d_jareesh_soup",
+      "sceneHint": "Warm comforting Saudi jareesh and oats soup with tender shredded chicken breast pieces in a deep earthy ceramic bowl, lightly garnished with a tiny drizzle of spiced tomato kashnah and fresh herbs, cozy healthy dinner portion."
+    },
+    {
+      "id": "sa_s_dates_almonds",
+      "sceneHint": "Refined Saudi afternoon healthy snack flat-lay: exactly 3 glossy Sukkari dates arranged neatly with a small handful of raw whole almonds on a minimalist stoneware saucer beside a traditional small Arabic coffee cup (finjan) filled with golden cardamom-spiced Saudi coffee."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "saudi-diet-meal-plan",
+      "sceneHint": "Wide editorial healthy Saudi home dining table composition showing balanced portioned dishes: a neat bowl of healthy chicken kabsa with fresh green salad, a small plate of shakshouka with whole-wheat bread, and a traditional finjan of Saudi coffee with 3 Sukkari dates — warm daylight, clean minimalist cream and forest-green styling."
+    }
+  ]
+}

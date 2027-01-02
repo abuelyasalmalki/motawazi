@@ -29,6 +29,15 @@ functions/.env.*
 firebase-debug.log
 firebase-debug.*.log
 
+# متغيّرات البيئة المحلية (جذر المشروع)
+.env
+.env.*
+!.env.example
+
+# تبعيات وملفات مؤقتة لسكربتات الإنتاج
+scripts/node_modules/
+img/.tmp/
+
 # سجلات المحاكي
 firestore-debug.log
 ui-debug.log

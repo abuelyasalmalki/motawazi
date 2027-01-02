@@ -79,7 +79,7 @@ node "$ROOT/scripts/build_seo_pages.js"
 
 # حارس أمان: لا يتسرّب إلى dist ما ليس واجهة.
 for forbidden in functions scripts tests .github firestore.rules firebase.json .firebaserc \
-                 CLAUDE.md STACK.md build_site.sh; do
+                 CLAUDE.md STACK.md build_site.sh .env .env.local .env.example; do
   if [ -e "$OUT/$forbidden" ]; then
     echo "خطأ: تسرّب ملف محظور إلى dist/$forbidden — أُلغي البناء." >&2
     exit 1

@@ -23,7 +23,42 @@ const { GUIDES } = require("./seo_guides_data");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const MEALS_PATH = path.join(ROOT, "meals.json");
+const MANIFEST_PATH = path.join(ROOT, "config", "media_manifest.json");
 const TODAY = new Date().toISOString().slice(0, 10);
+const DEFAULT_PUBLISHED_DATE = "2026-12-08";
+
+const MEDIA_MANIFEST = fs.existsSync(MANIFEST_PATH)
+  ? JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"))
+  : { meals: {}, guides: {} };
+
+function resolveMedia(type, slug) {
+  const bucket = MEDIA_MANIFEST && MEDIA_MANIFEST[type];
+  const entry = bucket && bucket[slug];
+  if (entry && entry.image) {
+    const relMain = String(entry.image).replace(/^\//, "");
+    const absMain = path.join(ROOT, relMain);
+    if (fs.existsSync(absMain)) {
+      const relSm = entry.imageSm ? String(entry.imageSm).replace(/^\//, "") : "";
+      const hasSm = relSm && fs.existsSync(path.join(ROOT, relSm));
+      return {
+        image: "/" + relMain.replace(/\\/g, "/"),
+        imageSm: hasSm ? "/" + relSm.replace(/\\/g, "/") : "/" + relMain.replace(/\\/g, "/"),
+        alt: entry.alt || slug,
+        width: entry.width || 1200,
+        height: entry.height || 675,
+        thumbWidth: entry.thumbWidth || 480,
+        thumbHeight: entry.thumbHeight || 270,
+        publishedAt: entry.publishedAt || DEFAULT_PUBLISHED_DATE,
+        updatedAt: entry.updatedAt || DEFAULT_PUBLISHED_DATE
+      };
+    }
+  }
+  return null;
+}
+
+function safeJsonLd(obj) {
+  return JSON.stringify(obj).replace(/</g, "\\u003c");
+}
 
 if (!fs.existsSync(DIST)) {
   console.error("خطأ: مجلد dist/ غير موجود. شغّل build_site.sh أولاً.");
@@ -317,6 +352,85 @@ const SHARED_STYLES = `
     border-color: var(--primary-border);
     box-shadow: 0 8px 20px rgba(13, 59, 38, 0.07);
   }
+  .meal-seo-card__thumb {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+  }
+  .meal-seo-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .meal-hero-figure, .guide-hero-figure {
+    margin: 0 0 18px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--primary-border);
+    background: var(--primary-soft);
+  }
+  .meal-hero-figure img, .guide-hero-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .hero-figcaption {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: #FAF8F5;
+    border-top: 1px solid var(--border);
+  }
+  .related-guides-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-top: 22px;
+  }
+  .related-guides-box h2 {
+    margin: 0 0 12px;
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+  }
+  .related-guides-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+  .related-guide-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    transition: border-color 0.14s ease, transform 0.14s ease;
+  }
+  .related-guide-pill:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .related-guide-pill span {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
   .meal-seo-card__top {
     display: flex;
     justify-content: space-between;
@@ -470,9 +584,14 @@ function renderFooterLinksHtml() {
 
 function renderMealCardHtml(m) {
   const cm = CAT_META[m.category] || CAT_META.lunch;
+  const media = resolveMedia("meals", m.slug);
+  const thumbHtml = media
+    ? `<div class="meal-seo-card__thumb"><img src="${esc(media.imageSm)}" srcset="${esc(media.imageSm)} ${media.thumbWidth}w, ${esc(media.image)} ${media.width}w" sizes="(max-width: 640px) 100vw, 320px" width="${media.thumbWidth}" height="${media.thumbHeight}" loading="lazy" decoding="async" alt="${esc(media.alt)}"></div>`
+    : "";
   return `
   <a href="/calories/${esc(m.slug)}" class="meal-seo-card" data-cat="${esc(m.category)}" data-saudi="${isSaudiTraditional(m) ? "1" : "0"}" data-dining="${isDiningOut(m) ? "1" : "0"}" data-hp="${m.macros.protein >= 28 ? "1" : "0"}">
     <div>
+      ${thumbHtml}
       <div class="meal-seo-card__top">
         <span class="meal-seo-card__cat">${cm.icon} ${esc(cm.label)}</span>
         <span class="meal-seo-card__kcal">🔥 ${m.baseCalories} سعرة</span>
@@ -488,7 +607,12 @@ function renderMealCardHtml(m) {
   </a>`;
 }
 
-function renderHeadCommon({ title, desc, canonical, jsonLd, extraCss }) {
+function renderHeadCommon({ title, desc, canonical, jsonLd, extraCss, ogImage, ogImageAlt }) {
+  const resolvedOgImage = ogImage || "https://motawazen.com/og-image.jpg";
+  const isCustomWebp = Boolean(ogImage && ogImage.endsWith(".webp"));
+  const ogImgMetaExtras = isCustomWebp
+    ? `\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="675">${ogImageAlt ? `\n  <meta property="og:image:alt" content="${esc(ogImageAlt)}">` : ""}`
+    : (ogImageAlt ? `\n  <meta property="og:image:alt" content="${esc(ogImageAlt)}">` : "");
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -517,12 +641,12 @@ function renderHeadCommon({ title, desc, canonical, jsonLd, extraCss }) {
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
-  <meta property="og:image" content="https://motawazen.com/og-image.jpg">
+  <meta property="og:image" content="${esc(resolvedOgImage)}">${ogImgMetaExtras}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
-  <meta name="twitter:image" content="https://motawazen.com/og-image.jpg">
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <meta name="twitter:image" content="${esc(resolvedOgImage)}">
+  <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -775,6 +899,28 @@ function pickRelatedMeals(meal) {
       Math.abs(b.baseCalories - meal.baseCalories)
   );
   return sameCat.slice(0, 6);
+}
+
+function pickPrimaryCategory(meal) {
+  if (isDiningOut(meal)) return SEO_CATEGORIES.find((c) => c.slug === "restaurants-cafes");
+  if (isSaudiTraditional(meal)) return SEO_CATEGORIES.find((c) => c.slug === "saudi-traditional");
+  if (meal.category === "breakfast") return SEO_CATEGORIES.find((c) => c.slug === "breakfast");
+  if (meal.category === "lunch") return SEO_CATEGORIES.find((c) => c.slug === "lunch");
+  return SEO_CATEGORIES.find((c) => c.slug === "dinner-snacks");
+}
+
+function pickRelatedGuides(meal) {
+  const bySlug = new Map(GUIDES.map((g) => [g.slug, g]));
+  const picked = [];
+  const push = (slug) => {
+    const g = bySlug.get(slug);
+    if (g && !picked.some((x) => x.slug === g.slug)) picked.push(g);
+  };
+  if (isDiningOut(meal)) push("saudi-restaurants-diet-guide");
+  if (isSaudiTraditional(meal)) push("saudi-diet-meal-plan");
+  if (picked.length < 2) push("flexible-vs-rigid-dieting");
+  if (picked.length < 2) push("weight-loss-plateau");
+  return picked.slice(0, 2);
 }
 
 function buildIndividualMealPages() {
@@ -1162,21 +1308,66 @@ function buildIndividualMealPages() {
       )
     ).slice(0, 4);
 
-    const menuItemLd = {
-      "@type": "MenuItem",
-      "@id": canonical + "#item",
-      "name": meal.name,
-      ...(visibleAliases.length ? { "alternateName": visibleAliases } : {}),
-      "description": meal.description || desc,
-      "nutrition": {
-        "@type": "NutritionInformation",
-        "servingSize": meal.portion,
-        "calories": `${meal.baseCalories} calories`,
-        "proteinContent": `${meal.macros.protein} g`,
-        "carbohydrateContent": `${meal.macros.carbs} g`,
-        "fatContent": `${meal.macros.fat} g`
-      }
+    const media = resolveMedia("meals", meal.slug);
+    const fullImageUrl = media
+      ? `https://motawazen.com${media.image}`
+      : "https://motawazen.com/og-image.jpg";
+    const publishedDate = (media && media.publishedAt) || DEFAULT_PUBLISHED_DATE;
+    const primaryCat = pickPrimaryCategory(meal);
+    const relatedGuides = pickRelatedGuides(meal);
+
+    const nutritionLd = {
+      "@type": "NutritionInformation",
+      "servingSize": meal.portion,
+      "calories": `${meal.baseCalories} calories`,
+      "proteinContent": `${meal.macros.protein} g`,
+      "carbohydrateContent": `${meal.macros.carbs} g`,
+      "fatContent": `${meal.macros.fat} g`
     };
+
+    const prepMins = Math.max(5, Number(meal.prepTimeMinutes) || 15);
+    const recipeIngredients =
+      Array.isArray(meal.scaleWeights) && meal.scaleWeights.length
+        ? meal.scaleWeights.map((w) => `${w.item} (${w.weight} / ${w.household})`)
+        : [meal.scaleWeightText || meal.portion];
+    const recipeInstructions =
+      Array.isArray(meal.preparationSteps) && meal.preparationSteps.length
+        ? meal.preparationSteps.map((step, i) => ({
+            "@type": "HowToStep",
+            "position": i + 1,
+            "text": step
+          }))
+        : [{ "@type": "HowToStep", "position": 1, "text": meal.description || desc }];
+
+    const primaryEntityLd = dining
+      ? {
+          "@type": "MenuItem",
+          "@id": canonical + "#item",
+          "name": meal.name,
+          ...(visibleAliases.length ? { "alternateName": visibleAliases } : {}),
+          "description": meal.description || desc,
+          "image": fullImageUrl,
+          "nutrition": nutritionLd
+        }
+      : {
+          "@type": "Recipe",
+          "@id": canonical + "#recipe",
+          "name": meal.name,
+          ...(visibleAliases.length ? { "alternateName": visibleAliases } : {}),
+          "description": meal.description || desc,
+          "image": [fullImageUrl],
+          "author": { "@id": "https://motawazen.com/#organization" },
+          "datePublished": publishedDate,
+          "prepTime": `PT${prepMins}M`,
+          "totalTime": `PT${prepMins}M`,
+          "recipeYield": meal.portion,
+          "recipeCategory": cm.fullAr,
+          "recipeCuisine": isSaudiTraditional(meal) ? "Saudi" : "Arabic",
+          "keywords": (meal.tags || []).map(formatTag).join(", "),
+          "recipeIngredient": recipeIngredients,
+          "recipeInstructions": recipeInstructions,
+          "nutrition": nutritionLd
+        };
 
     const jsonLd = {
       "@context": "https://schema.org",
@@ -1189,7 +1380,7 @@ function buildIndividualMealPages() {
             { "@type": "ListItem", "position": 3, "name": meal.name, "item": canonical }
           ]
         },
-        menuItemLd,
+        primaryEntityLd,
         {
           "@type": "FAQPage",
           "mainEntity": [
@@ -1207,6 +1398,20 @@ function buildIndividualMealPages() {
         }
       ]
     };
+
+    const heroFigureHtml = media
+      ? `<figure class="meal-hero-figure">
+          <img src="${esc(media.image)}" srcset="${esc(media.imageSm)} ${media.thumbWidth}w, ${esc(media.image)} ${media.width}w" sizes="(max-width: 760px) 100vw, 960px" width="${media.width}" height="${media.height}" fetchpriority="high" decoding="async" alt="${esc(media.alt)}">
+          <figcaption class="hero-figcaption">📸 ${esc(media.alt)}</figcaption>
+        </figure>`
+      : "";
+
+    const relatedGuidesHtml = relatedGuides
+      .map(
+        (g) =>
+          `<a href="/guides/${esc(g.slug)}" class="related-guide-pill"><span>${esc(g.badge)} · ${esc(g.readTime)}</span>${esc(g.title)}</a>`
+      )
+      .join("\n");
 
     const weightsRowsHtml = (meal.scaleWeights || []).map((w) => `
       <tr>
@@ -1235,7 +1440,7 @@ function buildIndividualMealPages() {
       `التفاصيل والمقادير هنا:\n${canonical}`;
     const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
-    const html = `${renderHeadCommon({ title, desc, canonical, jsonLd, extraCss: detailCss })}
+    const html = `${renderHeadCommon({ title, desc, canonical, jsonLd, extraCss: detailCss, ogImage: fullImageUrl, ogImageAlt: media ? media.alt : meal.name })}
 <body class="cal-guide-body">
   ${renderHeaderHtml()}
 
@@ -1243,6 +1448,7 @@ function buildIndividualMealPages() {
     <nav class="cal-breadcrumbs" aria-label="مسار الصفحة">
       <a href="/">متوازن</a> <span>←</span>
       <a href="/calories">دليل السعرات</a> <span>←</span>
+      ${primaryCat ? `<a href="/calories/category/${esc(primaryCat.slug)}">${esc(primaryCat.shortTitle)}</a> <span>←</span>` : ""}
       <span>${esc(meal.name)}</span>
     </nav>
 
@@ -1266,6 +1472,8 @@ function buildIndividualMealPages() {
           <span class="kcal-big-badge__lbl" id="dispKcalLbl">سعرة حرارية</span>
         </div>
       </div>
+
+      ${heroFigureHtml}
 
       <div class="detail-macros-row" aria-label="توزيع الماكروز">
         <div class="detail-macro-pill">
@@ -1401,6 +1609,14 @@ function buildIndividualMealPages() {
       </div>
       <div class="meals-cards-grid">
         ${relatedHtml}
+      </div>
+    </section>
+
+    <section class="related-guides-box" aria-labelledby="rel-guides-h">
+      <h2 id="rel-guides-h">📖 أدلة وتصنيفات مرتبطة تساعدك في رحلتك</h2>
+      <div class="related-guides-links">
+        ${relatedGuidesHtml}
+        ${primaryCat ? `<a href="/calories/category/${esc(primaryCat.slug)}" class="related-guide-pill"><span>${primaryCat.icon} تصنيف كامل</span>تصفّح قسم ${esc(primaryCat.shortTitle)} ←</a>` : ""}
       </div>
     </section>
 
@@ -1774,9 +1990,15 @@ function buildGuidesPages() {
     ]
   };
 
-  const hubCardsHtml = GUIDES.map((g) => `
+  const hubCardsHtml = GUIDES.map((g) => {
+    const gMedia = resolveMedia("guides", g.slug);
+    const thumbHtml = gMedia
+      ? `<div class="meal-seo-card__thumb"><img src="${esc(gMedia.imageSm)}" srcset="${esc(gMedia.imageSm)} ${gMedia.thumbWidth}w, ${esc(gMedia.image)} ${gMedia.width}w" sizes="(max-width: 640px) 100vw, 480px" width="${gMedia.thumbWidth}" height="${gMedia.thumbHeight}" loading="lazy" decoding="async" alt="${esc(gMedia.alt)}"></div>`
+      : "";
+    return `
     <a href="/guides/${esc(g.slug)}" class="guide-index-card">
       <div>
+        ${thumbHtml}
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <span class="cal-pill-badge" style="margin:0;">${esc(g.badge)}</span>
           <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">⏱️ ${esc(g.readTime)}</span>
@@ -1785,7 +2007,8 @@ function buildGuidesPages() {
         <p>${esc(g.excerpt)}</p>
       </div>
       <span style="color:var(--primary); font-weight:900; font-size:0.88rem;">اقرأ الدليل الكامل ←</span>
-    </a>`).join("\n");
+    </a>`;
+  }).join("\n");
 
   const hubHtml = `${renderHeadCommon({ title: hubTitle, desc: hubDesc, canonical: hubCanonical, jsonLd: hubJsonLd, extraCss: guideCss })}
 <body class="cal-guide-body">
@@ -1815,9 +2038,16 @@ function buildGuidesPages() {
 
   fs.writeFileSync(path.join(DIST, "guides.html"), hubHtml, "utf8");
 
-  /* 2. صفحات الأدلة الـ 4 المستقلة */
+  /* 2. صفحات الأدلة المستقلة */
   GUIDES.forEach((g) => {
     const canonical = `https://motawazen.com/guides/${g.slug}`;
+    const gMedia = resolveMedia("guides", g.slug);
+    const gFullImage = gMedia
+      ? `https://motawazen.com${gMedia.image}`
+      : "https://motawazen.com/og-image.jpg";
+    const gPublished = (gMedia && gMedia.publishedAt) || DEFAULT_PUBLISHED_DATE;
+    const gModified = (gMedia && gMedia.updatedAt) || DEFAULT_PUBLISHED_DATE;
+
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
@@ -1834,10 +2064,10 @@ function buildGuidesPages() {
           "headline": g.title,
           "description": g.metaDesc,
           "inLanguage": "ar-SA",
-          "datePublished": TODAY,
-          "dateModified": TODAY,
+          "datePublished": gPublished,
+          "dateModified": gModified,
           "mainEntityOfPage": canonical,
-          "image": "https://motawazen.com/og-image.jpg",
+          "image": [gFullImage],
           "author": { "@id": "https://motawazen.com/#organization" },
           "publisher": { "@id": "https://motawazen.com/#organization" }
         },
@@ -1851,6 +2081,13 @@ function buildGuidesPages() {
         }
       ]
     };
+
+    const gHeroFigureHtml = gMedia
+      ? `<figure class="guide-hero-figure">
+          <img src="${esc(gMedia.image)}" srcset="${esc(gMedia.imageSm)} ${gMedia.thumbWidth}w, ${esc(gMedia.image)} ${gMedia.width}w" sizes="(max-width: 760px) 100vw, 960px" width="${gMedia.width}" height="${gMedia.height}" fetchpriority="high" decoding="async" alt="${esc(gMedia.alt)}">
+          <figcaption class="hero-figcaption">📸 ${esc(gMedia.alt)}</figcaption>
+        </figure>`
+      : "";
 
     const otherGuidesHtml = GUIDES.filter((x) => x.slug !== g.slug).map((x) => `
       <a href="/guides/${esc(x.slug)}" class="guide-index-card">
@@ -1869,7 +2106,7 @@ function buildGuidesPages() {
 
     const waHref = `https://wa.me/?text=${encodeURIComponent(g.title + "\n" + canonical)}`;
 
-    const html = `${renderHeadCommon({ title: g.metaTitle, desc: g.metaDesc, canonical, jsonLd, extraCss: guideCss })}
+    const html = `${renderHeadCommon({ title: g.metaTitle, desc: g.metaDesc, canonical, jsonLd, extraCss: guideCss, ogImage: gFullImage, ogImageAlt: gMedia ? gMedia.alt : g.title })}
 <body class="cal-guide-body">
   ${renderHeaderHtml()}
   <main class="cal-wrap">
@@ -1885,6 +2122,7 @@ function buildGuidesPages() {
         <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">⏱️ ${esc(g.readTime)} · مراجعة فريق متوازن</span>
       </div>
       <h1>${esc(g.title)}</h1>
+      ${gHeroFigureHtml}
       <div class="guide-body">
         ${g.bodyHtml}
       </div>
@@ -1958,11 +2196,19 @@ function buildSitemap() {
   }
 
   GUIDES.forEach((g) => {
+    const gMedia = resolveMedia("guides", g.slug);
     urls.push({
       loc: `https://motawazen.com/guides/${g.slug}`,
-      lastmod: TODAY,
+      lastmod: (gMedia && gMedia.updatedAt) || DEFAULT_PUBLISHED_DATE,
       changefreq: "monthly",
-      priority: "0.9"
+      priority: "0.9",
+      image: gMedia
+        ? {
+            loc: `https://motawazen.com${gMedia.image}`,
+            title: g.title,
+            caption: gMedia.alt
+          }
+        : null
     });
   });
 
@@ -1976,11 +2222,19 @@ function buildSitemap() {
   });
 
   allMeals.forEach((meal) => {
+    const mMedia = resolveMedia("meals", meal.slug);
     urls.push({
       loc: `https://motawazen.com/calories/${meal.slug}`,
-      lastmod: TODAY,
+      lastmod: (mMedia && mMedia.updatedAt) || DEFAULT_PUBLISHED_DATE,
       changefreq: "monthly",
-      priority: "0.75"
+      priority: "0.75",
+      image: mMedia
+        ? {
+            loc: `https://motawazen.com${mMedia.image}`,
+            title: meal.name,
+            caption: mMedia.alt
+          }
+        : null
     });
   });
 
@@ -1991,17 +2245,26 @@ function buildSitemap() {
 
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
     urls
-      .map(
-        (u) =>
+      .map((u) => {
+        const imgXml = u.image
+          ? `    <image:image>\n` +
+            `      <image:loc>${esc(u.image.loc)}</image:loc>\n` +
+            `      <image:title>${esc(u.image.title)}</image:title>\n` +
+            `      <image:caption>${esc(u.image.caption)}</image:caption>\n` +
+            `    </image:image>\n`
+          : "";
+        return (
           `  <url>\n` +
-          `    <loc>${u.loc}</loc>\n` +
+          `    <loc>${esc(u.loc)}</loc>\n` +
           `    <lastmod>${u.lastmod}</lastmod>\n` +
           `    <changefreq>${u.changefreq}</changefreq>\n` +
           `    <priority>${u.priority}</priority>\n` +
+          imgXml +
           `  </url>`
-      )
+        );
+      })
       .join("\n") +
     `\n</urlset>\n`;
 
