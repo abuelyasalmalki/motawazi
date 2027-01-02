@@ -90,6 +90,7 @@ function matchesCategory(meal, cat) {
 function parseArgs(argv) {
   const opts = {
     pilot: false,
+    priorityAll: false,
     meals: null,
     guides: null,
     category: null,
@@ -104,6 +105,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--pilot") opts.pilot = true;
+    else if (arg === "--priority-all") opts.priorityAll = true;
     else if (arg === "--dry-run") opts.dryRun = true;
     else if (arg === "--check-models") opts.checkModels = true;
     else if (arg === "--missing-only") opts.missingOnly = true;
@@ -302,7 +304,19 @@ function isModelNotFoundOrUnsupported(err) {
   );
 }
 
+function isQuotaOrBillingExhausted(err) {
+  const msg = String((err && err.message) || err || "");
+  const status = err && (err.status || err.statusCode);
+  return (
+    status === 402 ||
+    /PAYMENT_REQUIRED|exceeded your current quota|check your plan and billing|billing.*disabled|billing.*limit|insufficient.*balance|spending.*limit|budget.*exceeded|limit:\s*0|credit balance/i.test(
+      msg
+    )
+  );
+}
+
 function isRetryableError(err) {
+  if (isQuotaOrBillingExhausted(err)) return false;
   const msg = String((err && err.message) || err || "");
   const status = err && (err.status || err.statusCode);
   return (
@@ -330,7 +344,7 @@ async function generateImageBuffer({ ai, prompt, aspectRatio, anchorParts, maxRe
               ...anchorParts,
               {
                 text:
-                  "Match the exact lighting, background surface, color palette, and plating style of the reference image(s), while depicting a completely new dish as described next. " +
+                  "Use the attached reference images strictly as a photography style guide (same natural daylight, warm cream linen and travertine stone surface, deep forest-green napkin accent, brushed brass spoon, shallow depth of field). DO NOT copy the food from the reference images. Generate a brand new photograph of ONLY this subject: " +
                   prompt
               }
             ]
@@ -339,6 +353,7 @@ async function generateImageBuffer({ ai, prompt, aspectRatio, anchorParts, maxRe
       : prompt;
 
   let lastErr = null;
+  let sawHardQuota = false;
   for (const model of candidates) {
     let modalities = ["IMAGE"];
     let attempt = 0;
@@ -361,6 +376,12 @@ async function generateImageBuffer({ ai, prompt, aspectRatio, anchorParts, maxRe
         throw new Error(`لم يُرجع النموذج ${model} بيانات صورة داخل الاستجابة.`);
       } catch (err) {
         lastErr = err;
+        if (isQuotaOrBillingExhausted(err)) {
+          sawHardQuota = true;
+          err._hardQuota = true;
+          console.warn(`  🛑 تم بلوغ حد الرصيد/الحصة على النموذج ${model}.`);
+          throw err;
+        }
         if (modalities.length === 1 && isModalityOnlyError(err)) {
           modalities = ["TEXT", "IMAGE"];
           console.log(`  ↻ النموذج ${model} يطلب ["TEXT", "IMAGE"] — إعادة المحاولة...`);
@@ -385,6 +406,7 @@ async function generateImageBuffer({ ai, prompt, aspectRatio, anchorParts, maxRe
       }
     }
   }
+  if (lastErr && sawHardQuota) lastErr._hardQuota = true;
   throw lastErr || new Error("فشل توليد الصورة من جميع النماذج المرشحة.");
 }
 
@@ -438,21 +460,75 @@ function syncMealImageFields(mealId, relMain, altText) {
   }
 }
 
+function computeOverallProgress(allMeals) {
+  let completedMeals = 0;
+  for (const m of allMeals) {
+    const mainP = path.join(ROOT, "img", "meals", `${m.slug}.webp`);
+    const smP = path.join(ROOT, "img", "meals", `${m.slug}-sm.webp`);
+    if (fs.existsSync(mainP) && fs.existsSync(smP)) completedMeals++;
+  }
+  let completedGuides = 0;
+  for (const g of GUIDES) {
+    const mainP = path.join(ROOT, "img", "guides", `${g.slug}.webp`);
+    const smP = path.join(ROOT, "img", "guides", `${g.slug}-sm.webp`);
+    if (fs.existsSync(mainP) && fs.existsSync(smP)) completedGuides++;
+  }
+  return {
+    completedMeals,
+    totalMeals: allMeals.length,
+    remainingMeals: allMeals.length - completedMeals,
+    completedGuides,
+    totalGuides: GUIDES.length,
+    remainingGuides: GUIDES.length - completedGuides
+  };
+}
+
 function resolveTargets(opts, allMeals) {
   const mealTargets = [];
   const guideTargets = [];
   const mealsById = new Map(allMeals.map((m) => [m.id, m]));
   const guidesBySlug = new Map(GUIDES.map((g) => [g.slug, g]));
+  const pilot = loadJson(PILOT_PATH, { meals: [], guides: [] });
+  const mealHints = new Map((pilot.meals || []).map((pm) => [pm.id, pm.sceneHint || ""]));
+  const guideHints = new Map((pilot.guides || []).map((pg) => [pg.slug, pg.sceneHint || ""]));
+
+  if (opts.priorityAll) {
+    for (const g of GUIDES) {
+      if (!guideTargets.some((t) => t.item.slug === g.slug)) {
+        guideTargets.push({ kind: "guide", item: g, sceneHint: guideHints.get(g.slug) || "" });
+      }
+    }
+    const pushMealIfNew = (m) => {
+      if (!mealTargets.some((t) => t.item.id === m.id)) {
+        mealTargets.push({ kind: "meal", item: m, sceneHint: mealHints.get(m.id) || "" });
+      }
+    };
+    const priorityGroups = [
+      (m) => isSaudiTraditional(m),
+      (m) => isDiningOut(m),
+      (m) => (m.tags || []).includes("عالي_البروتين") || (m.macros && m.macros.protein >= 28),
+      (m) => m.category === "lunch",
+      (m) => m.category === "breakfast",
+      (m) => m.category === "dinner",
+      (m) => m.category === "snack"
+    ];
+    for (const pred of priorityGroups) {
+      for (const m of allMeals) {
+        if (pred(m)) pushMealIfNew(m);
+      }
+    }
+  }
 
   if (opts.pilot) {
-    const pilot = loadJson(PILOT_PATH, { meals: [], guides: [] });
     for (const pm of pilot.meals || []) {
       const meal = mealsById.get(pm.id);
       if (!meal) {
         console.warn(`⚠️ وجبة الدفعة التجريبية غير موجودة في meals.json: ${pm.id}`);
         continue;
       }
-      mealTargets.push({ kind: "meal", item: meal, sceneHint: pm.sceneHint || "" });
+      if (!mealTargets.some((t) => t.item.id === meal.id)) {
+        mealTargets.push({ kind: "meal", item: meal, sceneHint: pm.sceneHint || "" });
+      }
     }
     for (const pg of pilot.guides || []) {
       const guide = guidesBySlug.get(pg.slug);
@@ -460,7 +536,9 @@ function resolveTargets(opts, allMeals) {
         console.warn(`⚠️ دليل الدفعة التجريبية غير موجود في seo_guides_data.js: ${pg.slug}`);
         continue;
       }
-      guideTargets.push({ kind: "guide", item: guide, sceneHint: pg.sceneHint || "" });
+      if (!guideTargets.some((t) => t.item.slug === guide.slug)) {
+        guideTargets.push({ kind: "guide", item: guide, sceneHint: pg.sceneHint || "" });
+      }
     }
   }
 
@@ -472,7 +550,7 @@ function resolveTargets(opts, allMeals) {
         continue;
       }
       if (!mealTargets.some((t) => t.item.id === meal.id)) {
-        mealTargets.push({ kind: "meal", item: meal, sceneHint: "" });
+        mealTargets.push({ kind: "meal", item: meal, sceneHint: mealHints.get(meal.id) || "" });
       }
     }
   }
@@ -481,7 +559,7 @@ function resolveTargets(opts, allMeals) {
     for (const meal of allMeals) {
       if (matchesCategory(meal, opts.category)) {
         if (!mealTargets.some((t) => t.item.id === meal.id)) {
-          mealTargets.push({ kind: "meal", item: meal, sceneHint: "" });
+          mealTargets.push({ kind: "meal", item: meal, sceneHint: mealHints.get(meal.id) || "" });
         }
       }
     }
@@ -495,12 +573,12 @@ function resolveTargets(opts, allMeals) {
         continue;
       }
       if (!guideTargets.some((t) => t.item.slug === guide.slug)) {
-        guideTargets.push({ kind: "guide", item: guide, sceneHint: "" });
+        guideTargets.push({ kind: "guide", item: guide, sceneHint: guideHints.get(guide.slug) || "" });
       }
     }
   }
 
-  let combined = [...mealTargets, ...guideTargets];
+  let combined = opts.priorityAll ? [...guideTargets, ...mealTargets] : [...mealTargets, ...guideTargets];
 
   if (opts.missingOnly) {
     combined = combined.filter((t) => {
@@ -565,10 +643,11 @@ async function main() {
     return;
   }
 
-  if (!opts.pilot && !opts.meals && !opts.guides && !opts.category) {
+  if (!opts.pilot && !opts.priorityAll && !opts.meals && !opts.guides && !opts.category) {
     console.log(
       "الاستخدام:\n" +
         "  node scripts/generate_media.js --pilot --dry-run\n" +
+        "  node scripts/generate_media.js --priority-all --limit 35\n" +
         "  node scripts/generate_media.js --check-models\n" +
         "  node scripts/generate_media.js --pilot\n" +
         "  node scripts/generate_media.js --category saudi-traditional --limit 20 --missing-only\n" +
@@ -599,7 +678,19 @@ async function main() {
   );
 
   if (targets.length === 0) {
+    const progress = computeOverallProgress(allMeals);
+    const stopReason =
+      progress.remainingMeals === 0 && progress.remainingGuides === 0 ? "COMPLETE" : "BATCH_LIMIT";
     console.log("✅ لا توجد عناصر مطلوبة للتوليد (جميع الصور موجودة مسبقاً). استخدم --force لإعادة التوليد.");
+    console.log(`STOP_REASON=${stopReason}`);
+    console.log(
+      `PROGRESS_JSON=${JSON.stringify({
+        ...progress,
+        batchSucceeded: 0,
+        batchFailed: 0,
+        stopReason
+      })}`
+    );
     return;
   }
 
@@ -649,6 +740,8 @@ async function main() {
 
   let succeeded = 0;
   const failed = [];
+  let consecutiveQuotaErrors = 0;
+  let hitQuotaLimit = false;
 
   for (let i = 0; i < targets.length; i++) {
     const t = targets[i];
@@ -708,9 +801,33 @@ async function main() {
         `  ✅ تم الحفظ (${model}): ${(stats.bytesMain / 1024).toFixed(1)} KB (رئيسية) | ${(stats.bytesThumb / 1024).toFixed(1)} KB (مصغّرة)`
       );
       succeeded++;
+      consecutiveQuotaErrors = 0;
     } catch (err) {
-      console.error(`  ❌ فشل توليد ${slug}:`, err.message || err);
-      failed.push({ slug, label, error: String(err.message || err) });
+      const errMsg = String((err && err.message) || err);
+      console.error(`  ❌ فشل توليد ${slug}:`, errMsg);
+      failed.push({ slug, label, error: errMsg });
+
+      const isHardQuota = Boolean(err && err._hardQuota) || isQuotaOrBillingExhausted(err);
+      const isRateOrExhausted =
+        isHardQuota ||
+        (err && (err.status === 429 || err.statusCode === 429)) ||
+        /RESOURCE_EXHAUSTED|RATE_LIMIT|QUOTA/i.test(errMsg);
+
+      if (isHardQuota) {
+        hitQuotaLimit = true;
+        console.warn("\n🛑 تم إيقاف الدفعة بهدوء بسبب بلوغ حد الرصيد/الفوترة (Quota/Billing Limit).");
+        break;
+      }
+      if (isRateOrExhausted) {
+        consecutiveQuotaErrors++;
+        if (consecutiveQuotaErrors >= 3) {
+          hitQuotaLimit = true;
+          console.warn("\n🛑 تم إيقاف الدفعة بهدوء بعد 3 أخطاء حصة/معدل متتالية (RESOURCE_EXHAUSTED/429).");
+          break;
+        }
+      } else {
+        consecutiveQuotaErrors = 0;
+      }
     }
 
     if (i < targets.length - 1 && delayMs > 0) {
@@ -718,9 +835,31 @@ async function main() {
     }
   }
 
+  const progress = computeOverallProgress(allMeals);
+  let stopReason = "BATCH_LIMIT";
+  if (hitQuotaLimit) stopReason = "QUOTA_OR_BILLING_LIMIT";
+  else if (progress.remainingMeals === 0 && progress.remainingGuides === 0) stopReason = "COMPLETE";
+  else if (succeeded === 0 && failed.length > 0) stopReason = "ERROR";
+
   console.log(`\n📊 الملخص: نجح ${succeeded}/${targets.length} | فشل ${failed.length}`);
+  console.log(
+    `📈 الإجمالي التراكمي: ${progress.completedMeals}/${progress.totalMeals} وجبة (متبقٍ ${progress.remainingMeals}) | ${progress.completedGuides}/${progress.totalGuides} دليل (متبقٍ ${progress.remainingGuides})`
+  );
+  console.log(`STOP_REASON=${stopReason}`);
+  console.log(
+    `PROGRESS_JSON=${JSON.stringify({
+      ...progress,
+      batchSucceeded: succeeded,
+      batchFailed: failed.length,
+      stopReason
+    })}`
+  );
   if (failed.length) {
     failed.forEach((f) => console.error(`  - ${f.slug}: ${f.error}`));
+  }
+  if (stopReason === "QUOTA_OR_BILLING_LIMIT") {
+    process.exitCode = 2;
+  } else if (stopReason === "ERROR") {
     process.exitCode = 1;
   }
 }

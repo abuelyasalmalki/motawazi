@@ -431,6 +431,54 @@ const SHARED_STYLES = `
     color: var(--text-muted);
     font-weight: 700;
   }
+  .inline-cta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(135deg, #FAF4E6 0%, #EEF4F0 100%);
+    border: 1.5px solid var(--accent-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 16px 0 18px;
+  }
+  .inline-cta-strip__text {
+    flex: 1;
+    min-width: 210px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.5;
+  }
+  .inline-cta-strip__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .inline-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .inline-cta-btn--primary {
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .inline-cta-btn--primary:hover { background: var(--primary-dark); }
+  .inline-cta-btn--accent {
+    background: #ffffff;
+    border: 1.5px solid var(--primary-border);
+    color: var(--primary-dark);
+  }
+  .inline-cta-btn--accent:hover { border-color: var(--primary); }
   .meal-seo-card__top {
     display: flex;
     justify-content: space-between;
@@ -909,6 +957,70 @@ function pickPrimaryCategory(meal) {
   return SEO_CATEGORIES.find((c) => c.slug === "dinner-snacks");
 }
 
+function shortenArabicName(name, maxLen) {
+  let s = String(name || "")
+    .replace(/\s*\([^)]*\)\s*/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (s.length <= maxLen) return s;
+  const words = s.split(" ");
+  let out = "";
+  for (const w of words) {
+    const next = out ? out + " " + w : w;
+    if (next.length > maxLen) break;
+    out = next;
+  }
+  if (!out) out = s.slice(0, maxLen);
+  out = out.replace(/\s+(و|مع|في|من|على|بدون|بال|أو)$/g, "").trim();
+  return out;
+}
+
+function buildMealMetaTitle(meal) {
+  const kcal = meal.baseCalories;
+  const prot = (meal.macros && meal.macros.protein) || 0;
+  const fullName = String(meal.name || "").replace(/\s+/g, " ").trim();
+
+  const t1 = `سعرات ${fullName} (${kcal} سعرة | ${prot}جم بروتين) — متوازن`;
+  if (t1.length <= 60) return t1;
+
+  const short1 = shortenArabicName(fullName, 26);
+  const t2 = `سعرات ${short1} (${kcal} سعرة | ${prot}جم بروتين) — متوازن`;
+  if (t2.length <= 60) return t2;
+
+  const t3 = `سعرات ${fullName} (${kcal} سعرة) للدايت — متوازن`;
+  if (t3.length <= 60) return t3;
+
+  const prefix = "سعرات ";
+  const suffix = ` (${kcal} سعرة) للدايت — متوازن`;
+  const avail = Math.max(12, 60 - prefix.length - suffix.length);
+  return prefix + shortenArabicName(fullName, avail) + suffix;
+}
+
+function buildMealMetaDesc(meal) {
+  const kcal = meal.baseCalories;
+  const prot = (meal.macros && meal.macros.protein) || 0;
+  const carbs = (meal.macros && meal.macros.carbs) || 0;
+  const fullName = String(meal.name || "").replace(/\s+/g, " ").trim();
+
+  const build = (name, extra) =>
+    `كم سعرة في ${name}؟ تحتوي الحصة على ${kcal} سعرة و${prot} جم بروتين${extra}. هل تناسب الدايت؟ اعرف السعرات والبدائل الصحية الآن.`;
+
+  let d = build(fullName, "");
+  if (d.length < 138) {
+    const dCarbs = build(fullName, ` و${carbs} جم كارب`);
+    if (dCarbs.length <= 158) d = dCarbs;
+  }
+  if (d.length < 138) {
+    const dScale = `كم سعرة في ${fullName}؟ تحتوي الحصة الموزونة على ${kcal} سعرة و${prot} جم بروتين و${carbs} جم كارب. هل تناسب الدايت؟ اعرف السعرات والبدائل الصحية الآن.`;
+    if (dScale.length <= 158) d = dScale;
+  }
+  if (d.length <= 158) return d;
+
+  const overhead = build("", "").length;
+  const avail = Math.max(12, 155 - overhead);
+  return build(shortenArabicName(fullName, avail), "");
+}
+
 function pickRelatedGuides(meal) {
   const bySlug = new Map(GUIDES.map((g) => [g.slug, g]));
   const picked = [];
@@ -1279,8 +1391,8 @@ function buildIndividualMealPages() {
     const dining = isDiningOut(meal);
     const canonical = `https://motawazen.com/calories/${meal.slug}`;
 
-    const title = `سعرات ${meal.name} (${meal.baseCalories} سعرة) والماكروز للدايت — متوازن`;
-    const desc = `كم سعرة حرارية في ${meal.name}؟ تحتوي الحصة الموزونة (${meal.portion}) على ${meal.baseCalories} سعرة، ${meal.macros.protein} جم بروتين، ${meal.macros.carbs} جم كارب، و${meal.macros.fat} جم دهون.`;
+    const title = buildMealMetaTitle(meal);
+    const desc = buildMealMetaDesc(meal);
 
     const stepsTitle = dining
       ? "💡 نصائح الطلب الذكي وتناولها بدون تخريب الدايت"
@@ -1570,6 +1682,14 @@ function buildIndividualMealPages() {
             ${stepsHtml}
           </ol>
         </section>
+      </div>
+
+      <div class="inline-cta-strip" aria-label="خطوتك التالية">
+        <div class="inline-cta-strip__text">🎯 تبغى تدرج «${esc(meal.name)}» في يومك بدون حيرة حساب؟ اعرف سعراتك أو ابدأ جدولك الغذائي الآن.</div>
+        <div class="inline-cta-strip__actions">
+          <a href="/calculator" class="inline-cta-btn inline-cta-btn--accent">🧮 احسب سعراتك اليومية</a>
+          <a href="/start" class="inline-cta-btn inline-cta-btn--primary">📋 ابدأ جدولك الغذائي ←</a>
+        </div>
       </div>
 
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-top:12px; border-top:1px solid #f1f5f9;">
@@ -2126,7 +2246,14 @@ function buildGuidesPages() {
       <div class="guide-body">
         ${g.bodyHtml}
       </div>
-      <div style="margin-top:22px; padding-top:14px; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div class="inline-cta-strip" aria-label="خطوتك التالية">
+        <div class="inline-cta-strip__text">🎯 جاهز تحوّل هذا الدليل لجدول يومي على مقاس جسمك؟ احسب سعراتك أو ابدأ خطتك المجانية الآن.</div>
+        <div class="inline-cta-strip__actions">
+          <a href="/calculator" class="inline-cta-btn inline-cta-btn--accent">🧮 احسب سعراتك اليومية</a>
+          <a href="/start" class="inline-cta-btn inline-cta-btn--primary">📋 ابدأ جدولك الغذائي ←</a>
+        </div>
+      </div>
+      <div style="margin-top:14px; padding-top:14px; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">أفادك هذا الدليل؟ شاركه مع من يهتم:</span>
         <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; background:#f0fdf4; border:1px solid #86efac; color:#15803d; text-decoration:none; padding:8px 14px; border-radius:10px; font-size:0.84rem; font-weight:800;">📲 مشاركة الدليل في واتساب</a>
       </div>

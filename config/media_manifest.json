@@ -99,6 +99,22 @@
       "updatedAt": "2027-01-02",
       "bytesMain": 133082,
       "bytesThumb": 25766
+    },
+    "weight-loss-plateau": {
+      "id": "weight-loss-plateau",
+      "slug": "weight-loss-plateau",
+      "image": "/img/guides/weight-loss-plateau.webp",
+      "imageSm": "/img/guides/weight-loss-plateau-sm.webp",
+      "width": 1200,
+      "height": 675,
+      "thumbWidth": 480,
+      "thumbHeight": 270,
+      "alt": "ثبات الوزن في الدايت: ليش يوقف الميزان وكيف تكسره بدون تجويع؟ — دليل متوازن لنزول الوزن",
+      "model": "gemini-nano-banana-3",
+      "publishedAt": "2027-01-02",
+      "updatedAt": "2027-01-02",
+      "bytesMain": 126378,
+      "bytesThumb": 25764
     }
   }
 }

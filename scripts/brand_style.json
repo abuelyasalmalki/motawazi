@@ -28,5 +28,9 @@
       "quality": 78
     }
   },
-  "styleAnchors": []
+  "styleAnchors": [
+    "img/anchors/anchor-kabsa.webp",
+    "img/anchors/anchor-shakshouka.webp",
+    "img/anchors/anchor-dates-coffee.webp"
+  ]
 }
