@@ -174,7 +174,7 @@ async function sendResendEmail({ apiKey, from, to, subject, html }) {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      from: from || "مُتَوازِن <onboarding@resend.dev>",
+      from: from || "مُتَوازِن <info@motawazen.com>",
       to: [to],
       subject: subject,
       html: html

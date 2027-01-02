@@ -126,7 +126,7 @@ jobs:
           SITE_ORIGIN_VAL: ${{ vars.SITE_ORIGIN || 'https://motawazen.com' }}
           NOTIFY_EMAIL_VAL: ${{ vars.NOTIFY_EMAIL || 'abuelyasalmalki@gmail.com' }}
           RESEND_API_KEY_VAL: ${{ secrets.RESEND_API_KEY }}
-          RESEND_FROM_VAL: ${{ vars.RESEND_FROM || 'مُتَوازِن <onboarding@resend.dev>' }}
+          RESEND_FROM_VAL: ${{ vars.RESEND_FROM || 'مُتَوازِن <info@motawazen.com>' }}
         run: |
           cat <<EOF > functions/.env
           SITE_ORIGIN="${SITE_ORIGIN_VAL}"

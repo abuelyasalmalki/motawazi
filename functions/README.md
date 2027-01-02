@@ -1,4 +1,4 @@
-# دوال متوازي — الإعداد والنشر
+# دوال مُتَوازِن — الإعداد والنشر
 
 > **النشر بيدك وحدك.** لا مفتاحٌ حقيقيّ في هذا المستودع.
 
@@ -20,7 +20,7 @@ firebase functions:secrets:set MOYASAR_WEBHOOK_TOKEN   # نصٌّ عشوائيّ
 القيم الافتراضية تكفي. وللتغيير: `functions/.env`
 
 ```
-SITE_ORIGIN=https://motawazi.com
+SITE_ORIGIN=https://motawazen.com
 ```
 
 ## الاستمارة الصحية — `submitIntake`

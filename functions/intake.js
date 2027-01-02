@@ -328,7 +328,7 @@ exports.submitIntake = onCall(
         const actionLabel = isUpdate ? "تعديل استمارة" : "استمارة جديدة";
         await Notify.sendResendEmail({
           apiKey: apiKey,
-          from: String(cfg.RESEND_FROM.value() || "مُتَوازِن <onboarding@resend.dev>"),
+          from: String(cfg.RESEND_FROM.value() || "مُتَوازِن <info@motawazen.com>"),
           to: notifyTo,
           subject: `${flagPrefix}${actionLabel}: ${a.name} (${a.weightKg} كجم)`,
           html: html

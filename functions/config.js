@@ -27,7 +27,7 @@ const SITE_ORIGIN = defineString("SITE_ORIGIN", { default: "https://motawazen.co
 /* إعدادات إشعار استمارة العميل للأخصائي عبر البريد (Resend) — لا تُعطّل النشر إن كانت فارغة */
 const NOTIFY_EMAIL = defineString("NOTIFY_EMAIL", { default: "abuelyasalmalki@gmail.com" });
 const RESEND_API_KEY = defineString("RESEND_API_KEY", { default: "" });
-const RESEND_FROM = defineString("RESEND_FROM", { default: "مُتَوازِن <onboarding@resend.dev>" });
+const RESEND_FROM = defineString("RESEND_FROM", { default: "مُتَوازِن <info@motawazen.com>" });
 
 /* 🔴 الإقليم — اجعله **إقليم Firestore نفسه** الذي تختاره عند إنشاء قاعدة
    البيانات، وإلا صارت كل قراءةٍ وكتابةٍ عبورًا بين إقليمين.
@@ -37,10 +37,9 @@ const RESEND_FROM = defineString("RESEND_FROM", { default: "مُتَوازِن <
 const REGION = "europe-west1";
 
 /* أصول متصفّح مسموح لها بنداء الدالّة (CORS):
-   الإنتاج motawazen.com (ومؤقتاً motawazi.com)، وبيئات معاينة Cloudflare Pages. */
+   الإنتاج motawazen.com، وبيئات معاينة Cloudflare Pages. */
 const ORIGINS = [
   /^https:\/\/(www\.)?motawazen\.com$/,
-  /^https:\/\/(www\.)?motawazi\.com$/,
   /^https:\/\/[a-z0-9-]+\.pages\.dev$/
 ];
 
