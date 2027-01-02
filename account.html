@@ -11,38 +11,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#0D3B26">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="متوازي">
+<meta name="apple-mobile-web-app-title" content="مُتَوازِن">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>حسابي — متوازي</title>
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>حسابي — متوازن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261231a">
+<link rel="stylesheet" href="/style.css?v=20270102a">
 <style>
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes stepPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.35); }
-    50% { box-shadow: 0 0 0 7px rgba(249, 115, 22, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200, 159, 83, 0.35); }
+    50% { box-shadow: 0 0 0 7px rgba(200, 159, 83, 0); }
   }
 
   /* بطاقة الملف الشخصي العصرية (Profile Hero Card) */
   .profile-hero-card {
-    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 55%, #fff7ed 100%);
-    border: 1.5px solid #ccfbf1;
+    background: linear-gradient(135deg, #EEF4F0 0%, #ffffff 55%, #FAF4E6 100%);
+    border: 1.5px solid #C5D9CD;
     border-radius: 22px;
     padding: 20px;
     margin-bottom: 16px;
-    box-shadow: 0 6px 20px rgba(15, 118, 110, 0.06);
+    box-shadow: 0 6px 20px rgba(13, 59, 38, 0.06);
     position: relative;
     overflow: hidden;
   }
@@ -73,7 +75,7 @@
     width: 52px;
     height: 52px;
     border-radius: 16px;
-    background: linear-gradient(135deg, #0f766e, #0d9488);
+    background: linear-gradient(135deg, #0D3B26, #16593B);
     color: #ffffff;
     font-weight: 900;
     font-size: 1.4rem;
@@ -81,7 +83,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    box-shadow: 0 4px 12px rgba(13, 59, 38, 0.25);
   }
   .profile-user-info h1 {
     font-size: 1.28rem;
@@ -132,12 +134,12 @@
 
   /* كارت الجدول اليومي البارز */
   .plan-banner-card {
-    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
-    border: 2px solid #99f6e4;
+    background: linear-gradient(135deg, #EEF4F0 0%, #ffffff 100%);
+    border: 2px solid #C5D9CD;
     border-radius: 20px;
     padding: 20px;
     margin-bottom: 16px;
-    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.06);
+    box-shadow: 0 4px 16px rgba(13, 59, 38, 0.06);
   }
   .plan-banner-head {
     display: flex;
@@ -177,7 +179,7 @@
     color: var(--text-dark);
   }
   .btn-open-plan {
-    background: linear-gradient(135deg, #0f766e, #0d9488);
+    background: linear-gradient(135deg, #0D3B26, #16593B);
     color: #ffffff;
     padding: 12px 22px;
     border-radius: 999px;
@@ -188,7 +190,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    box-shadow: 0 4px 14px rgba(13, 59, 38, 0.25);
     transition: all 0.2s ease;
     width: 100%;
     box-sizing: border-box;
@@ -219,7 +221,7 @@
     gap: 12px;
     padding: 10px 13px;
     border-radius: 13px;
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1px solid #e2e8f0;
   }
   .v-step.done {
@@ -265,7 +267,7 @@
 
   /* كارت تثبيت التطبيق على شاشة الجوال (PWA Install Card) */
   .pwa-install-card {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #FAF8F5 100%);
     border: 1.5px solid #cbd5e1;
     border-radius: 20px;
     padding: 16px 18px;
@@ -332,10 +334,10 @@
     margin-top: 12px;
     padding: 12px 14px;
     border-radius: 13px;
-    background: #f0fdfa;
-    border: 1px solid #99f6e4;
+    background: #EEF4F0;
+    border: 1px solid #C5D9CD;
     font-size: 0.82rem;
-    color: #115e59;
+    color: #092B1B;
     line-height: 1.65;
     animation: fadeIn 0.2s ease;
   }
@@ -344,7 +346,7 @@
   }
 
   .btn-signout-pill {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1px solid #e2e8f0;
     color: #64748b;
     padding: 6px 12px;
@@ -372,12 +374,9 @@
 <body class="app has-bottom-nav">
 <header class="app-header">
   <div class="app-header__inner">
-    <a href="/" class="logo" aria-label="متوازي — الرئيسية">
-      <span class="logo__symbol" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/><path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/><circle cx="21" cy="9" r="2.5" fill="#0F766E"/><circle cx="25" cy="13" r="2.5" fill="#F97316"/></svg>
-      </span>
-      <span class="logo__text">متوازي</span>
-    </a>
+    <a href="/" class="logo" aria-label="مُتَوازِن — الرئيسية">
+        <span class="logo__text">مُتَوازِن</span>
+      </a>
     <nav class="app-header__actions" aria-label="روابط الحساب">
       <a href="/plan" style="color:var(--text); font-weight:700; text-decoration:none;">جدولي</a>
       <a href="/track" style="color:var(--primary); font-weight:700; text-decoration:none;">متابعتي</a>
@@ -433,8 +432,8 @@
     </div>
 
     <!-- بطاقة الأخصائي المختار (تظهر فقط للطلبات المرتبطة بأخصائي) -->
-    <div id="selectedSpecialistCard" class="card hidden" style="border-radius:20px; display:flex; align-items:center; gap:12px; padding:14px 16px; margin-bottom:14px; border:1.5px solid #99f6e4; background:#f0fdfa;">
-      <div id="accSpecAvatar" style="width:48px; height:48px; border-radius:14px; background:#ffffff; border:1.5px solid #5eead4; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; font-size:1.25rem;"></div>
+    <div id="selectedSpecialistCard" class="card hidden" style="border-radius:20px; display:flex; align-items:center; gap:12px; padding:14px 16px; margin-bottom:14px; border:1.5px solid #C5D9CD; background:#EEF4F0;">
+      <div id="accSpecAvatar" style="width:48px; height:48px; border-radius:14px; background:#ffffff; border:1.5px solid #C5D9CD; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; font-size:1.25rem;"></div>
       <div style="flex:1; min-width:0;">
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
           <strong id="accSpecName" style="font-size:0.98rem; color:#0f172a;"></strong>
@@ -478,7 +477,7 @@
         <span class="card__icon" style="background:#fffbeb; color:#d97706;" aria-hidden="true">⏳</span>
         <div>
           <h2 style="margin:0; font-size:1.1rem;">جدولك قيد المراجعة والاعتماد</h2>
-          <p class="muted small" style="margin:2px 0 0;">يتم تدقيق بياناتك الصحية لاعتماد خطتك المتوازية اليوم</p>
+          <p class="muted small" style="margin:2px 0 0;">يتم تدقيق بياناتك الصحية لاعتماد خطتك المتوازنة اليوم</p>
         </div>
       </div>
 
@@ -500,7 +499,7 @@
         <div class="v-step">
           <div class="v-step-dot">3</div>
           <div class="v-step-text">
-            <b>فتح وتفعيل جدولك المتوازي (30 يوماً)</b>
+            <b>فتح وتفعيل جدولك المتوازن (30 يوماً)</b>
             <span>يُفتح تلقائياً هنا فور الاعتماد</span>
           </div>
         </div>
@@ -517,13 +516,13 @@
       <p class="msg" id="orderMsg" role="status" aria-live="polite"></p>
     </div>
 
-    <!-- كارت تثبيت متوازي كتطبيق على شاشة الجوال (PWA) -->
+    <!-- كارت تثبيت متوازن كتطبيق على شاشة الجوال (PWA) -->
     <div class="pwa-install-card hidden" id="pwaInstallCard">
       <div class="pwa-install-row">
         <div class="pwa-app-info">
-          <img src="/apple-touch-icon.png" alt="أيقونة تطبيق متوازي" class="pwa-app-icon">
+          <img src="/apple-touch-icon.png" alt="أيقونة تطبيق متوازن" class="pwa-app-icon">
           <div class="pwa-app-text">
-            <h3>📲 ثبّت «متوازي» كتطبيق على شاشة جوالك</h3>
+            <h3>📲 ثبّت «متوازن» كتطبيق على شاشة جوالك</h3>
             <p>افتح جدولك اليومي ومؤقت تمارينك بلمسة واحدة وبملء الشاشة مثل التطبيقات تماماً.</p>
           </div>
         </div>
@@ -555,7 +554,7 @@
     <section id="plans" style="margin-top:22px;">
       <h2 class="section-title">باقات الاشتراك</h2>
       <p class="muted small" style="margin-bottom:10px">باقة انطلاقة مجانية آلية للأصحاء، وباقتان مدفوعتان بمراجعة ومتابعة الأخصائي المختار وقروب تحفيز يومي.</p>
-      <p class="small" style="margin:0 0 18px; padding:9px 13px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; color:#334155; font-weight:700;">
+      <p class="small" style="margin:0 0 18px; padding:9px 13px; border-radius:12px; background:#FAF8F5; border:1px solid #e2e8f0; color:#334155; font-weight:700;">
         دفع إلكتروني آمن عبر ميسر (مدى · Visa · Mastercard · Apple Pay · Google Pay) — بدون سحب أو تجديد تلقائي.
       </p>
       <div id="planList"></div>
@@ -568,7 +567,7 @@
 
 <footer class="app-footer">
   <div class="app-footer__inner">
-    <span>© 2026 متوازي (motawazi.com)</span>
+    <span>© 2026 متوازن (motawazen.com)</span>
     <nav aria-label="روابط قانونية"><a href="/terms">الشروط والأحكام</a><a href="/privacy">سياسة الخصوصية</a></nav>
   </div>
 </footer>
@@ -859,7 +858,7 @@
     } else if (profileState.hasIntake && profileState.isApproved) {
       badge.textContent = "معتمد ونشط ✓";
       badge.className = "badge on";
-      subPlanEl.textContent = "جدولك المتوازي معتمد ومفتوح في حسابك";
+      subPlanEl.textContent = "جدولك المتوازن معتمد ومفتوح في حسابك";
       subEndsEl.classList.add("hidden");
       if (barWrap) barWrap.classList.add("hidden");
     } else if (profileState.hasIntake && profileState.starterActive) {
@@ -912,7 +911,7 @@
         plansTitle.textContent = "ترقية للمتابعة الأسبوعية وقروب التحفيز";
         if (plansDesc) plansDesc.textContent = "تستمتع حالياً بباقة الانطلاقة المجانية — يمكنك في أي وقت الترقية لإضافة متابعة الأخصائي الأسبوعية والانضمام لقروب التحفيز اليومي في واتساب.";
       } else {
-        plansTitle.textContent = "باقات متوازي (3 باقات واضحة)";
+        plansTitle.textContent = "باقات متوازن (3 باقات واضحة)";
         if (plansDesc) plansDesc.textContent = "باقة انطلاقة مجانية للأصحاء، وباقتان مدفوعتان بمراجعة الأخصائي وقروب تحفيز يومي في واتساب (منفصل للرجال وللنساء).";
       }
     }

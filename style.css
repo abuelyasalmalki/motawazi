@@ -1,38 +1,42 @@
 /* ============================================================
-   متوازي (motawazi.com) · نظام التصميم والهوية البصرية
+   مُتَوازِن (motawazen.com) · نظام التصميم والهوية البصرية
    ============================================================
-   الهوية: التوازي بين التغذية الصحية واللياقة البدنية
-   اللون الأساسي (التغذية): الأخضر الزمردي الموثوق (#0F766E)
-   اللون الموازي (اللياقة): البرتقالي الحيوي المشرق (#F97316)
+   الهوية: التوازن بين التغذية الصحية واللياقة البدنية
+   Deep Emerald (الأساسي): #0D3B26
+   Warm Gold (الذهبي المميز): #C89F53
+   Champagne (ثانوي فاتح): #E5CE93
+   Off-White (الخلفية العامة): #FAF8F5
    ============================================================ */
 
 :root {
-  /* ألوان التغذية والصحة (المسار الأول) */
-  --primary: #0f766e;
-  --primary-hover: #0d5f58;
-  --primary-light: #14b8a6;
-  --primary-dark: #115e59;
-  --primary-soft: #f0fdfa;
-  --primary-border: #ccfbf1;
-  --primary-glow: rgba(15, 118, 110, 0.15);
+  /* ألوان الهوية الأساسية (Deep Emerald) */
+  --primary: #0D3B26;
+  --primary-hover: #092B1B;
+  --primary-light: #16593B;
+  --primary-dark: #072215;
+  --primary-soft: #EEF4F0;
+  --primary-border: #C5D9CD;
+  --primary-glow: rgba(13, 59, 38, 0.16);
 
-  /* ألوان اللياقة والحيوية والنشاط (المسار الثاني الموازي) */
-  --accent: #f97316;
-  --accent-hover: #ea580c;
-  --accent-light: #fb923c;
-  --accent-soft: #fff7ed;
-  --accent-border: #ffedd5;
-  --accent-glow: rgba(249, 115, 22, 0.15);
+  /* ألوان التشكيل واللمسات المميزة (Warm Gold & Champagne) */
+  --accent: #C89F53;
+  --accent-hover: #B0873D;
+  --accent-light: #E5CE93;
+  --accent-dark: #8F6B29;
+  --accent-soft: #FAF4E6;
+  --accent-border: #E5CE93;
+  --accent-glow: rgba(200, 159, 83, 0.22);
+  --champagne: #E5CE93;
 
   /* الألوان الحيادية والخلفيات */
-  --bg: #f8fafc;
-  --bg-subtle: #f1f5f9;
+  --bg: #FAF8F5;
+  --bg-subtle: #F3EFE7;
   --surface: #ffffff;
   --card: #ffffff;
   --surface-raised: #ffffff;
-  --border: #e2e8f0;
-  --border-subtle: #edf2f7;
-  --line: #e2e8f0;
+  --border: #E6E0D4;
+  --border-subtle: #EFEAE0;
+  --line: #E6E0D4;
 
   /* النصوص والتباين */
   --text: #0f172a;
@@ -46,16 +50,16 @@
   /* الحالات */
   --ok: #059669;
   --ok-soft: #ecfdf5;
-  --warn: #d97706;
+  --warn: #b45309;
   --warn-soft: #fffbeb;
   --err: #dc2626;
   --err-soft: #fef2f2;
 
   /* تدرجات الهوية */
-  --gradient-primary: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-  --gradient-accent: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
-  --gradient-parallel: linear-gradient(135deg, #0f766e 0%, #0284c7 50%, #f97316 100%);
-  --gradient-hero: radial-gradient(circle at 50% 15%, rgba(20, 184, 166, 0.12) 0%, rgba(249, 115, 22, 0.05) 50%, transparent 80%);
+  --gradient-primary: linear-gradient(135deg, #0D3B26 0%, #145236 100%);
+  --gradient-accent: linear-gradient(135deg, #C89F53 0%, #D9B66B 100%);
+  --gradient-parallel: linear-gradient(135deg, #0D3B26 0%, #1A5C3D 50%, #C89F53 100%);
+  --gradient-hero: radial-gradient(circle at 50% 15%, rgba(13, 59, 38, 0.08) 0%, rgba(200, 159, 83, 0.10) 50%, transparent 80%);
 
   /* الأبعاد والظلال */
   --radius-sm: 8px;
@@ -70,8 +74,8 @@
   --shadow-md: 0 6px 16px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
   --shadow-lg: 0 16px 32px -4px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
   --shadow-xl: 0 24px 48px -12px rgba(15, 23, 42, 0.12);
-  --shadow-glow: 0 12px 36px -6px rgba(15, 118, 110, 0.25);
-  --shadow-accent-glow: 0 12px 36px -6px rgba(249, 115, 22, 0.25);
+  --shadow-glow: 0 12px 36px -6px rgba(13, 59, 38, 0.25);
+  --shadow-accent-glow: 0 12px 36px -6px rgba(200, 159, 83, 0.28);
 }
 
 /* ============================================================
@@ -163,7 +167,7 @@ button, input, select, textarea {
   background: var(--gradient-primary);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 2px 8px rgba(13, 59, 38, 0.25);
 }
 
 .btn--primary:hover, .btn:not(.ghost):not(.btn--ghost):not(.btn--outline):not(.btn--accent):not(.link-btn):hover {
@@ -175,9 +179,9 @@ button, input, select, textarea {
 
 .btn--accent {
   background: var(--gradient-accent);
-  color: #ffffff;
+  color: #0D3B26;
   border-color: transparent;
-  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.25);
+  box-shadow: 0 2px 8px rgba(200, 159, 83, 0.25);
 }
 
 .btn--accent:hover {
@@ -250,7 +254,7 @@ button, input, select, textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(250, 248, 245, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -272,19 +276,6 @@ button, input, select, textarea {
   color: var(--text);
 }
 
-.logo__symbol {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px;
-  flex-shrink: 0;
-}
 
 .logo__brand {
   display: flex;
@@ -292,18 +283,18 @@ button, input, select, textarea {
 }
 
 .logo__text {
-  font-size: 1.45rem;
+  font-size: 1.65rem;
   font-weight: 900;
-  letter-spacing: -0.02em;
-  color: var(--text-dark);
-  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--primary);
+  line-height: 1.15;
 }
 
 .logo__tagline {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--primary);
-  letter-spacing: 0.02em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  letter-spacing: 0.01em;
 }
 
 .nav {
@@ -362,7 +353,7 @@ button, input, select, textarea {
   width: 450px;
   height: 450px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(15, 118, 110, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(13, 59, 38, 0.08) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -374,7 +365,7 @@ button, input, select, textarea {
   width: 400px;
   height: 400px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(249, 115, 22, 0.07) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(200, 159, 83, 0.07) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -406,14 +397,14 @@ button, input, select, textarea {
   height: 8px;
   border-radius: 50%;
   background-color: var(--primary);
-  box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.6);
+  box-shadow: 0 0 0 0 rgba(13, 59, 38, 0.6);
   animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(15, 118, 110, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 59, 38, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(13, 59, 38, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 59, 38, 0); }
 }
 
 .hero__title {
@@ -785,7 +776,7 @@ button, input, select, textarea {
 }
 
 /* ============================================================
-   قسم فلسفة "متوازي" (Comparison Section)
+   قسم فلسفة "متوازن" (Comparison Section)
    ============================================================ */
 .comparison-grid {
   display: grid;
@@ -917,12 +908,12 @@ button, input, select, textarea {
   font-weight: 900;
   font-size: 1.3rem;
   margin-bottom: 20px;
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 4px 12px rgba(13, 59, 38, 0.25);
 }
 
 .step-card:nth-child(even) .step-card__num {
   background: var(--gradient-accent);
-  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+  box-shadow: 0 4px 12px rgba(200, 159, 83, 0.25);
 }
 
 .step-card__title {
@@ -1036,7 +1027,7 @@ button, input, select, textarea {
   border-radius: var(--radius-full);
   font-size: 0.82rem;
   font-weight: 800;
-  box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
+  box-shadow: 0 4px 10px rgba(200, 159, 83, 0.3);
 }
 
 .plan-card__name {
@@ -1171,7 +1162,7 @@ button, input, select, textarea {
    تنويه الشفافية والأمانة الطبية
    ============================================================ */
 .transparency-banner {
-  background: #f8fafc;
+  background: #FAF8F5;
   border: 1.5px dashed var(--border);
   border-radius: var(--radius-lg);
   padding: 24px 30px;
@@ -1212,7 +1203,7 @@ button, input, select, textarea {
    قسم الحث على اتخاذ قرار (CTA Section)
    ============================================================ */
 .section--cta {
-  background: linear-gradient(135deg, #094b46 0%, #0f766e 60%, #115e59 100%);
+  background: linear-gradient(135deg, #072215 0%, #0D3B26 60%, #092B1B 100%);
   color: #ffffff;
   text-align: center;
   position: relative;
@@ -1228,7 +1219,7 @@ button, input, select, textarea {
   transform: translateX(-50%);
   width: 800px;
   height: 800px;
-  background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(200, 159, 83, 0.15) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -1296,10 +1287,10 @@ button, input, select, textarea {
    التذييل (Footer)
    ============================================================ */
 .footer {
-  background: #090e17;
-  color: #94a3b8;
+  background: #072215;
+  color: #cbd5e1;
   padding: 70px 0 35px;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #16402D;
 }
 
 .footer__inner {
@@ -1318,7 +1309,7 @@ button, input, select, textarea {
 }
 
 .footer__brand .logo__tagline {
-  color: var(--primary-light);
+  color: var(--champagne);
 }
 
 .footer__brand p {
@@ -1361,7 +1352,7 @@ button, input, select, textarea {
 
 .footer__bottom {
   grid-column: 1 / -1;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #16402D;
   margin-top: 45px;
   padding-top: 24px;
   display: flex;
@@ -1776,9 +1767,9 @@ textarea {
 
 /* الصفحات القانونية */
 .draft-banner {
-  background: #fff4e0;
-  border: 1px solid #f0c987;
-  color: #6b4300;
+  background: #FAF4E6;
+  border: 1px solid #E5CE93;
+  color: #6E511D;
   border-radius: var(--radius-sm);
   padding: 14px 16px;
   margin-bottom: 24px;
@@ -1907,8 +1898,8 @@ body.app {
   flex-direction: column;
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 85% -10%, rgba(20, 184, 166, 0.10) 0%, transparent 45%),
-    radial-gradient(circle at 0% 100%, rgba(249, 115, 22, 0.06) 0%, transparent 40%);
+    radial-gradient(circle at 85% -10%, rgba(22, 89, 59, 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(200, 159, 83, 0.06) 0%, transparent 40%);
   background-attachment: fixed;
 }
 
@@ -1939,15 +1930,8 @@ body.app main {
   gap: 12px;
 }
 
-.app-header .logo__symbol {
-  width: 36px;
-  height: 36px;
-  padding: 5px;
-  border-radius: 10px;
-}
-
 .app-header .logo__text {
-  font-size: 1.3rem;
+  font-size: 1.45rem;
 }
 
 .app-header__actions {
@@ -2171,7 +2155,7 @@ input[type="radio"] {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 4px 12px rgba(13, 59, 38, 0.25);
 }
 
 .welcome h1 {
@@ -2332,17 +2316,17 @@ input[type="radio"] {
 
   /* الحالة النشطة الأنيقة مع كبسولة ناعمة */
   .mobile-nav-item.active {
-    color: #0f766e !important;
+    color: #0D3B26 !important;
     font-weight: 800 !important;
   }
 
   .mobile-nav-item.active .nav-icon-wrap {
-    background: #f0fdfa !important;
-    color: #0f766e !important;
+    background: #EEF4F0 !important;
+    color: #0D3B26 !important;
   }
 
   .mobile-nav-item.active .nav-svg {
-    stroke: #0f766e !important;
+    stroke: #0D3B26 !important;
     transform: scale(1.08) !important;
   }
 
@@ -2352,7 +2336,7 @@ input[type="radio"] {
     bottom: 5px !important;
     width: 4px !important;
     height: 4px !important;
-    background: #0f766e !important;
+    background: #0D3B26 !important;
     border-radius: 9999px !important;
   }
 
@@ -2380,7 +2364,7 @@ input[type="radio"] {
     font-weight: 800 !important;
   }
   .day-tab.today-indicator.active {
-    background: linear-gradient(145deg, #0f766e, #0d9488) !important;
+    background: linear-gradient(145deg, #0D3B26, #16593B) !important;
     color: #ffffff !important;
   }
 
@@ -2459,7 +2443,7 @@ input[type="radio"] {
 .skel-box {
   height: 68px;
   border-radius: 13px;
-  background: linear-gradient(90deg, #f8fafc 25%, #eef2f7 50%, #f8fafc 75%);
+  background: linear-gradient(90deg, #FAF8F5 25%, #eef2f7 50%, #FAF8F5 75%);
   background-size: 200% 100%;
   border: 1px solid #f1f5f9;
   animation: mtzShimmer 1.4s ease-in-out infinite;
@@ -2467,7 +2451,7 @@ input[type="radio"] {
 
 
 /* ============================================================
-   تحديث الهوية البصرية المتوازية للصفحة الرئيسية (Parallel Brand UX v2)
+   تحديث الهوية البصرية المتوازنة للصفحة الرئيسية (Parallel Brand UX v2)
    ============================================================ */
 
 /* زر قائمة الجوال في الهيدر الرئيسي */
@@ -2554,7 +2538,7 @@ input[type="radio"] {
   height: 34px;
   border-radius: 50%;
   border: 1px solid var(--border);
-  background: #f8fafc;
+  background: #FAF8F5;
   color: var(--text-muted);
   font-size: 1rem;
   font-weight: 800;
@@ -2577,7 +2561,7 @@ input[type="radio"] {
   gap: 8px;
   padding: 12px 13px;
   border-radius: 14px;
-  background: #f8fafc;
+  background: #FAF8F5;
   border: 1px solid var(--border);
   color: var(--text-dark);
   font-size: 0.9rem;
@@ -2604,12 +2588,12 @@ input[type="radio"] {
 /* شريط الترحيب السريع للمشترك المسجّل دخوله */
 .member-welcome-dock {
   display: none;
-  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 60%, #fff7ed 100%);
-  border: 1.5px solid #99f6e4;
+  background: linear-gradient(135deg, #EEF4F0 0%, #ffffff 60%, #FAF4E6 100%);
+  border: 1.5px solid #C5D9CD;
   border-radius: 18px;
   padding: 14px 16px;
   margin-bottom: 22px;
-  box-shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+  box-shadow: 0 8px 24px rgba(13, 59, 38, 0.08);
 }
 
 .member-welcome-dock.is-visible {
@@ -2636,8 +2620,8 @@ input[type="radio"] {
   font-weight: 800;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #ccfbf1;
-  color: #0f766e;
+  background: #C5D9CD;
+  color: #0D3B26;
 }
 
 .member-welcome-dock__links {
@@ -2672,7 +2656,7 @@ input[type="radio"] {
   transform: translateY(-1px);
 }
 
-/* الجسر البصري الحي للمسارين المتوازيين في الهيرو */
+/* الجسر البصري الحي للمسارين المتوازنين في الهيرو */
 .parallel-concept-bridge {
   background: #ffffff;
   border: 1.5px solid var(--border);
@@ -2730,11 +2714,11 @@ input[type="radio"] {
 }
 
 .parallel-rail--nutrition .parallel-rail__line {
-  background: #ccfbf1;
+  background: #C5D9CD;
 }
 
 .parallel-rail--fitness .parallel-rail__line {
-  background: #ffedd5;
+  background: #E5CE93;
 }
 
 .parallel-rail__pulse {
@@ -2747,11 +2731,11 @@ input[type="radio"] {
 }
 
 .parallel-rail--nutrition .parallel-rail__pulse {
-  background: linear-gradient(90deg, #14b8a6 0%, #0f766e 100%);
+  background: linear-gradient(90deg, #1B6B46 0%, #0D3B26 100%);
 }
 
 .parallel-rail--fitness .parallel-rail__pulse {
-  background: linear-gradient(90deg, #fb923c 0%, #f97316 100%);
+  background: linear-gradient(90deg, #D9B66B 0%, #C89F53 100%);
 }
 
 @keyframes mtzParallelPulseRTL {
@@ -2761,7 +2745,7 @@ input[type="radio"] {
 }
 
 .parallel-bridge__goal {
-  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  background: linear-gradient(135deg, #0D3B26 0%, #16593B 100%);
   color: #ffffff;
   border-radius: 14px;
   padding: 9px 12px;
@@ -2769,7 +2753,7 @@ input[type="radio"] {
   font-size: 0.76rem;
   font-weight: 900;
   line-height: 1.35;
-  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
+  box-shadow: 0 6px 16px rgba(13, 59, 38, 0.22);
   flex-shrink: 0;
 }
 
@@ -2798,7 +2782,7 @@ input[type="radio"] {
   }
 }
 
-/* ترقية بطاقة يومك المتوازي في الهيرو */
+/* ترقية بطاقة يومك المتوازن في الهيرو */
 .mockup-card--parallel {
   padding: 22px 22px 20px;
   border: 1.5px solid #dbeafe;
@@ -2809,7 +2793,7 @@ input[type="radio"] {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #f8fafc;
+  background: #FAF8F5;
   border: 1px solid var(--border);
   padding: 4px 10px;
   border-radius: 999px;
@@ -2857,7 +2841,7 @@ input[type="radio"] {
 .workout-mode-mini-switch {
   display: inline-flex;
   background: #ffffff;
-  border: 1px solid #fed7aa;
+  border: 1px solid #E5CE93;
   border-radius: 999px;
   padding: 2px;
   gap: 2px;
@@ -2866,7 +2850,7 @@ input[type="radio"] {
 .workout-mode-mini-btn {
   border: 0;
   background: transparent;
-  color: #9a3412;
+  color: #6E511D;
   font-size: 0.73rem;
   font-weight: 800;
   padding: 3px 9px;
@@ -2882,7 +2866,7 @@ input[type="radio"] {
 
 .btn-meal-check-demo {
   background: #ffffff;
-  border: 1px solid #99f6e4;
+  border: 1px solid #C5D9CD;
   color: var(--primary);
   font-size: 0.76rem;
   font-weight: 800;
@@ -2898,12 +2882,12 @@ input[type="radio"] {
   color: #ffffff;
 }
 
-/* شريط معادلة التوازي اليومية والاعتماد البشري المزدوج بدون أي تداخل */
+/* شريط معادلة التوازن اليومية والاعتماد البشري المزدوج بدون أي تداخل */
 .harmony-equation-bar {
   margin-top: 14px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: linear-gradient(90deg, #f0fdfa 0%, #fff7ed 100%);
+  background: linear-gradient(90deg, #EEF4F0 0%, #FAF4E6 100%);
   border: 1px solid #cbd5e1;
   display: flex;
   align-items: center;
@@ -2963,7 +2947,7 @@ input[type="radio"] {
 
 .spec-badge--fitness {
   background: var(--accent-soft);
-  color: #c2410c;
+  color: #8F6B29;
   border: 1px solid var(--accent-border);
 }
 
@@ -2974,8 +2958,8 @@ input[type="radio"] {
   width: 100%;
   padding: 11px 14px;
   border-radius: 14px;
-  border: 1.5px solid #0f766e;
-  background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  border: 1.5px solid #0D3B26;
+  background: linear-gradient(135deg, #0f172a 0%, #0D3B26 100%);
   color: #ffffff;
   cursor: pointer;
   align-items: center;
@@ -2991,7 +2975,7 @@ input[type="radio"] {
 
 .demo-video-trigger-banner:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.28);
+  box-shadow: 0 10px 24px rgba(13, 59, 38, 0.28);
 }
 
 .demo-video-play-circle {
@@ -3045,7 +3029,7 @@ input[type="radio"] {
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  color: #f8fafc;
+  color: #FAF8F5;
   font-size: 0.88rem;
   font-weight: 800;
   border-bottom: 1px solid #1e293b;
@@ -3091,7 +3075,7 @@ input[type="radio"] {
 }
 
 /* ============================================================
-   محاكي التوازي التفاعلي في قسم الفلسفة (#philosophy)
+   محاكي التوازن التفاعلي في قسم الفلسفة (#philosophy)
    ============================================================ */
 .parallel-sim-wrap {
   max-width: 960px;
@@ -3129,28 +3113,28 @@ input[type="radio"] {
 
 .parallel-sim-tab:hover {
   color: var(--text-dark);
-  background: #f8fafc;
+  background: #FAF8F5;
 }
 
 .parallel-sim-tab.is-active[data-sim="parallel"] {
-  background: linear-gradient(135deg, #0f766e 0%, #0d9488 65%, #0f766e 100%);
-  border-color: #0f766e;
+  background: linear-gradient(135deg, #0D3B26 0%, #16593B 65%, #0D3B26 100%);
+  border-color: #0D3B26;
   color: #ffffff;
-  box-shadow: 0 8px 22px rgba(15, 118, 110, 0.26);
+  box-shadow: 0 8px 22px rgba(13, 59, 38, 0.26);
 }
 
 .parallel-sim-tab.is-active[data-sim="diet"] {
-  background: #f0fdfa;
-  border-color: #14b8a6;
-  color: #0f766e;
-  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.10);
+  background: #EEF4F0;
+  border-color: #1B6B46;
+  color: #0D3B26;
+  box-shadow: 0 4px 14px rgba(13, 59, 38, 0.10);
 }
 
 .parallel-sim-tab.is-active[data-sim="gym"] {
-  background: #fff7ed;
-  border-color: #fb923c;
-  color: #c2410c;
-  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.12);
+  background: #FAF4E6;
+  border-color: #D9B66B;
+  color: #8F6B29;
+  box-shadow: 0 4px 14px rgba(200, 159, 83, 0.12);
 }
 
 /* شارة الشعار النصفي والمكتمل داخل التبويبات ومنصة المحاكاة */
@@ -3174,11 +3158,11 @@ input[type="radio"] {
 }
 
 .parallel-sim-tab.is-active[data-sim="diet"] .sim-logo-chip {
-  border-color: #99f6e4;
+  border-color: #C5D9CD;
 }
 
 .parallel-sim-tab.is-active[data-sim="gym"] .sim-logo-chip {
-  border-color: #fed7aa;
+  border-color: #E5CE93;
 }
 
 .sim-union-head {
@@ -3229,7 +3213,7 @@ input[type="radio"] {
 
 .parallel-sim-stage {
   background: #ffffff;
-  border: 2px solid #99f6e4;
+  border: 2px solid #C5D9CD;
   border-radius: 24px;
   padding: 28px;
   box-shadow: var(--shadow-md);
@@ -3241,7 +3225,7 @@ input[type="radio"] {
 }
 
 .parallel-sim-stage.is-warn {
-  border-color: #fed7aa;
+  border-color: #E5CE93;
 }
 
 .sim-verdict-badge {
@@ -3284,7 +3268,7 @@ input[type="radio"] {
 }
 
 .sim-meter-row {
-  background: #f8fafc;
+  background: #FAF8F5;
   border: 1px solid var(--border);
   border-radius: 13px;
   padding: 10px 13px;
@@ -3330,7 +3314,7 @@ input[type="radio"] {
 }
 
 .sim-chart-box {
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #FAF8F5 0%, #ffffff 100%);
   border: 1.5px solid var(--border);
   border-radius: 20px;
   padding: 18px 16px 14px;
@@ -3385,7 +3369,7 @@ input[type="radio"] {
 }
 
 /* ============================================================
-   خط الخطوات المتوازي (#how-it-works) وشرائط التحول والباقات
+   خط الخطوات المتوازن (#how-it-works) وشرائط التحول والباقات
    ============================================================ */
 .steps-container--parallel {
   position: relative;
@@ -3405,11 +3389,11 @@ input[type="radio"] {
   }
   .steps-container--parallel::before {
     top: 38px;
-    background: linear-gradient(90deg, rgba(15, 118, 110, 0.25), rgba(15, 118, 110, 0.55));
+    background: linear-gradient(90deg, rgba(13, 59, 38, 0.25), rgba(13, 59, 38, 0.55));
   }
   .steps-container--parallel::after {
     top: 45px;
-    background: linear-gradient(90deg, rgba(249, 115, 22, 0.25), rgba(249, 115, 22, 0.55));
+    background: linear-gradient(90deg, rgba(200, 159, 83, 0.25), rgba(200, 159, 83, 0.55));
   }
   .steps-container--parallel .step-card {
     position: relative;
@@ -3418,7 +3402,7 @@ input[type="radio"] {
 }
 
 .step-card__num--dual {
-  box-shadow: 0 0 0 4px #ccfbf1, 0 0 0 7px #ffedd5;
+  box-shadow: 0 0 0 4px #C5D9CD, 0 0 0 7px #E5CE93;
 }
 
 /* شريط التحول قبل ⟵ بعد في بطاقات قصص النجاح */
@@ -3427,7 +3411,7 @@ input[type="radio"] {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: linear-gradient(90deg, #f8fafc 0%, #f0fdfa 100%);
+  background: linear-gradient(90deg, #FAF8F5 0%, #EEF4F0 100%);
   border: 1px solid #cbd5e1;
   border-radius: 12px;
   padding: 8px 12px;
@@ -3447,7 +3431,7 @@ input[type="radio"] {
 
 .transform-bridge__after {
   color: var(--primary-dark);
-  background: #ccfbf1;
+  background: #C5D9CD;
   padding: 2px 9px;
   border-radius: 999px;
 }
@@ -3516,14 +3500,14 @@ input[type="radio"] {
     pointer-events: auto;
   }
   .home-sticky-cta__text {
-    color: #f8fafc;
+    color: #FAF8F5;
     font-size: 0.8rem;
     font-weight: 800;
     line-height: 1.35;
   }
   .home-sticky-cta__text small {
     display: block;
-    color: #99f6e4;
+    color: #C5D9CD;
     font-size: 0.7rem;
     font-weight: 700;
   }
@@ -3557,7 +3541,7 @@ input[type="radio"] {
 .stat-num-card {
   padding: 12px 10px;
   border-radius: 16px;
-  background: #f8fafc;
+  background: #FAF8F5;
   border: 1px solid var(--border);
 }
 

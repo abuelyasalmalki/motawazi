@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============================================================
-   متوازي · دالّة إنشاء الدفع
+   متوازن · دالّة إنشاء الدفع
    ============================================================
    تستقبل من المتصفّح `plan` **وحده**. المبلغ والمدّة يُشتقّان في الخادم من
    جدول الباقات (plans.js) — ولو وثِقنا بما يرسله المتصفّح لاشترى العميل
@@ -185,7 +185,7 @@ exports.createPayment = onCall(
       inv = await createInvoice({
         secretKey: cfg.MOYASAR_SECRET_KEY.value(),
         amount: p.amount,
-        description: "اشتراك متوازي — باقة " + p.label,
+        description: "اشتراك متوازن — باقة " + p.label,
         successUrl: site + cfg.RETURN_PATH + "?order=" + encodeURIComponent(orderId),
         backUrl: site + cfg.BACK_PATH,
         metadata: { orderId: orderId, uid: uid, plan: p.plan }

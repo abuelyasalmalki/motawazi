@@ -1,5 +1,5 @@
 /* ============================================================
-   متوازي · الاستمارة الصحية على خطوات (المتصفح)
+   متوازن · الاستمارة الصحية على خطوات (المتصفح)
    ============================================================
    الرحلة المبسّطة:
      1) اختيار الأخصائي أو التوزيع التلقائي
@@ -507,7 +507,7 @@
 
       body.appendChild(el("p", {
         class: "step-hint",
-        style: "margin-top:18px; color:#9a3412; font-weight:800;",
+        style: "margin-top:18px; color:#6E511D; font-weight:800;",
         text: "علامات تحتاج مراجعة طبية مباشرة (اختر إن انطبق أي منها):"
       }));
       var rfGrid = el("div", { class: "quick-cond-grid" });
@@ -562,13 +562,13 @@
     box.innerHTML = "";
     if (res.outcome === "apology_gain") {
       box.appendChild(el("h1", { class: "step-title", style: "text-align:center;", text: "نعتذر منك — هدف زيادة الوزن والتضخيم غير متاح حالياً" }));
-      box.appendChild(el("p", { style: "text-align:center; line-height:1.7;", text: "تركّز منصة متوازي حالياً على خطط نزول الوزن والمحافظة عليه فقط، ولا نأخذ أي رسوم أو مدفوعات على طلبات زيادة الوزن أو التضخيم." }));
+      box.appendChild(el("p", { style: "text-align:center; line-height:1.7;", text: "تركّز منصة متوازن حالياً على خطط نزول الوزن والمحافظة عليه فقط، ولا نأخذ أي رسوم أو مدفوعات على طلبات زيادة الوزن أو التضخيم." }));
       box.appendChild(el("a", { href: "/", class: "btn ghost", style: "width:100%; text-align:center; border-radius:14px;", text: "العودة للصفحة الرئيسية" }));
     } else if (res.outcome === "medical_review") {
-      box.appendChild(el("h1", { class: "step-title", style: "text-align:center; color:#9a3412;", text: "سلامتك أولاً — حالتك تحتاج مراجعة طبية مباشرة" }));
+      box.appendChild(el("h1", { class: "step-title", style: "text-align:center; color:#6E511D;", text: "سلامتك أولاً — حالتك تحتاج مراجعة طبية مباشرة" }));
       box.appendChild(el("p", { style: "text-align:center; line-height:1.7;", text: "أوقفنا إكمال الطلب مؤقتاً لأن بعض إجاباتك تشير إلى علامات خطر تستدعي تقييماً طبياً مباشراً قبل بدء أي جدول غذائي أو رياضي." }));
       if (res.reasons && res.reasons.length) {
-        var ul = el("ul", { style: "background:#fff7ed; border:1.5px solid #fed7aa; border-radius:14px; padding:14px 26px; color:#9a3412; font-weight:700; line-height:1.8;" });
+        var ul = el("ul", { style: "background:#FAF4E6; border:1.5px solid #E5CE93; border-radius:14px; padding:14px 26px; color:#6E511D; font-weight:700; line-height:1.8;" });
         res.reasons.forEach(function (r) { ul.appendChild(el("li", { text: r })); });
         box.appendChild(ul);
       }
@@ -1741,7 +1741,7 @@
     setAccountStepBusy(true, isUp ? "جاري إنشاء الحساب وإرسال طلبك…" : "جاري تسجيل الدخول…");
 
     var p = isUp
-      ? Auth.signUpEmail((A.name || "").trim() || "عميل متوازي", em, pw)
+      ? Auth.signUpEmail((A.name || "").trim() || "عميل متوازن", em, pw)
       : Auth.signInEmail(em, pw);
 
     p.then(function () {
@@ -1818,7 +1818,7 @@
     } else {
       if (titleEl) titleEl.textContent = isUp ? "إنشاء حساب جديد" : "تسجيل الدخول لحسابك";
       if (subEl) subEl.textContent = isUp
-        ? "أنشئ حسابك الآن لحفظ إجاباتك ومتابعة خطتك في متوازي."
+        ? "أنشئ حسابك الآن لحفظ إجاباتك ومتابعة خطتك في متوازن."
         : "سجّل دخولك لاستعراض استمارتك السابقة وتعديلها، أو لإكمال طلبك على حسابك الحالي.";
       if (gText) gText.textContent = "المتابعة السريعة بحساب Google";
       if (subBtn) subBtn.textContent = isUp ? "إنشاء الحساب" : "تسجيل الدخول";
@@ -2025,7 +2025,7 @@
           $("qlMsg").textContent = "كلمة المرور قصيرة — اكتب ٦ أحرف أو أرقام على الأقل.";
           return;
         }
-        runQuickAuth(isUp ? Auth.signUpEmail("عميل متوازي", em, pw) : Auth.signInEmail(em, pw), isUp);
+        runQuickAuth(isUp ? Auth.signUpEmail("عميل متوازن", em, pw) : Auth.signInEmail(em, pw), isUp);
       });
     }
 
@@ -2255,7 +2255,7 @@
           return;
         }
 
-        console.warn("[متوازي] دالة السحابة غير متاحة، جاري الحفظ المباشر في قاعدة البيانات:", e);
+        console.warn("[متوازن] دالة السحابة غير متاحة، جاري الحفظ المباشر في قاعدة البيانات:", e);
         directFirestoreSave(user, answersPayload, onErrorCb);
       });
   }
@@ -2309,7 +2309,7 @@
           location.replace("/summary");
         })
         .catch(function (err) {
-          console.error("[متوازي] خطأ عند حفظ الاستمارة في فايرستور:", err);
+          console.error("[متوازن] خطأ عند حفظ الاستمارة في فايرستور:", err);
           resetSubmitButtons();
           var msg = (err && err.code === "permission-denied")
             ? "تعذّر حفظ التعديل حالياً — تأكد من اتصال الإنترنت أو تواصل مع الدعم."
@@ -2318,7 +2318,7 @@
           else $("err").textContent = msg;
         });
     } catch (ex) {
-      console.error("[متوازي] استثناء أثناء إعداد البيانات:", ex);
+      console.error("[متوازن] استثناء أثناء إعداد البيانات:", ex);
       resetSubmitButtons();
       var fallbackMsg = "حدث خطأ غير متوقع، حاول مرة ثانية.";
       if (onErrorCb) onErrorCb(fallbackMsg);
@@ -2441,7 +2441,7 @@
           }
           launchInitialPickerOrPreselected();
         }).catch(function (err) {
-          console.error("[متوازي] فشل تحميل إعداد الاستمارة:", err);
+          console.error("[متوازن] فشل تحميل إعداد الاستمارة:", err);
           fail("تعذّر التحميل، حدّث الصفحة.");
         });
         return;
@@ -2489,7 +2489,7 @@
           launchInitialPickerOrPreselected();
         }
       }).catch(function (err) {
-        console.error("[متوازي] فشل تحميل الملف الشخصي:", err);
+        console.error("[متوازن] فشل تحميل الملف الشخصي:", err);
         fail("تعذّر التحميل، حدّث الصفحة.");
       });
     });

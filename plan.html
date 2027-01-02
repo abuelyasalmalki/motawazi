@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#0D3B26">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="متوازي">
+<meta name="apple-mobile-web-app-title" content="مُتَوازِن">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>جدولي — متوازي</title>
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>جدولي — متوازن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261126d">
+<link rel="stylesheet" href="/style.css?v=20270102a">
 <style>
   /* شريط التنقل السفلي الذكي للهواتف — تصميم أيقونات SVG الفخمة */
   .mobile-bottom-nav {
@@ -84,15 +86,15 @@
       transform: scale(0.92) !important;
     }
     .mobile-nav-item.active {
-      color: #0f766e !important;
+      color: #0D3B26 !important;
       font-weight: 800 !important;
     }
     .mobile-nav-item.active .nav-icon-wrap {
-      background: #f0fdfa !important;
-      color: #0f766e !important;
+      background: #EEF4F0 !important;
+      color: #0D3B26 !important;
     }
     .mobile-nav-item.active .nav-svg {
-      stroke: #0f766e !important;
+      stroke: #0D3B26 !important;
       transform: scale(1.08) !important;
     }
     .mobile-nav-item.active::after {
@@ -101,13 +103,13 @@
       bottom: 5px !important;
       width: 4px !important;
       height: 4px !important;
-      background: #0f766e !important;
+      background: #0D3B26 !important;
       border-radius: 9999px !important;
     }
   }
 
   /* ==========================================================================
-     تصميم متوازي العصري لصفحة الجدول اليومي (Modern Native-App UX v2)
+     تصميم متوازن العصري لصفحة الجدول اليومي (Modern Native-App UX v2)
      ========================================================================== */
 
   @keyframes fadeIn {
@@ -119,9 +121,9 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes pulseGlow {
-    0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.38); }
-    70% { box-shadow: 0 0 0 8px rgba(15, 118, 110, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(13, 59, 38, 0.38); }
+    70% { box-shadow: 0 0 0 8px rgba(13, 59, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(13, 59, 38, 0); }
   }
   @keyframes restFlash {
     0%, 100% { transform: scale(1); }
@@ -130,8 +132,8 @@
 
   /* الهيدر العلوي المدمج (الترحيب + زر الطباعة PDF) */
   .plan-hero-bar {
-    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 58%, #fff7ed 100%);
-    border: 1.5px solid #ccfbf1;
+    background: linear-gradient(135deg, #EEF4F0 0%, #ffffff 58%, #FAF4E6 100%);
+    border: 1.5px solid #C5D9CD;
     border-radius: 18px;
     padding: 14px 16px;
     margin-bottom: 14px;
@@ -139,7 +141,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    box-shadow: 0 4px 18px rgba(15, 118, 110, 0.05);
+    box-shadow: 0 4px 18px rgba(13, 59, 38, 0.05);
     position: relative;
     overflow: hidden;
   }
@@ -194,8 +196,8 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: #f0fdfa;
-    border: 1px solid #99f6e4;
+    background: #EEF4F0;
+    border: 1px solid #C5D9CD;
     color: var(--primary-dark);
     font-size: 0.72rem;
     font-weight: 800;
@@ -236,17 +238,17 @@
   .btn-print:hover {
     border-color: var(--primary);
     color: var(--primary);
-    background: #f0fdfa;
+    background: #EEF4F0;
   }
 
   /* شريط الالتزام اليومي الذكي المدمج والقابل للطي (Compact Smart Tracker) */
   .tracker-card {
     background: #ffffff;
-    border: 1.5px solid #ccfbf1;
+    border: 1.5px solid #C5D9CD;
     border-radius: 18px;
     padding: 13px 15px;
     margin-bottom: 16px;
-    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.05);
+    box-shadow: 0 4px 16px rgba(13, 59, 38, 0.05);
     position: relative;
     overflow: hidden;
     transition: all 0.25s ease;
@@ -339,9 +341,9 @@
     box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
   }
   .streak-badge {
-    background: #fff7ed;
-    color: #c2410c;
-    border: 1px solid #fed7aa;
+    background: #FAF4E6;
+    color: #8F6B29;
+    border: 1px solid #E5CE93;
     padding: 5px 10px;
     border-radius: 999px;
     font-size: 0.78rem;
@@ -352,7 +354,7 @@
     white-space: nowrap;
   }
   .btn-toggle-tracker {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1px solid #e2e8f0;
     color: #475569;
     width: 30px;
@@ -367,8 +369,8 @@
     flex-shrink: 0;
   }
   .tracker-card.is-expanded .btn-toggle-tracker {
-    background: #f0fdfa;
-    border-color: #99f6e4;
+    background: #EEF4F0;
+    border-color: #C5D9CD;
     color: var(--primary);
     transform: rotate(180deg);
   }
@@ -391,8 +393,8 @@
     margin-top: 10px;
     padding: 8px 12px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #f0fdfa, #ecfdf5);
-    border: 1px solid #99f6e4;
+    background: linear-gradient(135deg, #EEF4F0, #ecfdf5);
+    border: 1px solid #C5D9CD;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
@@ -417,7 +419,7 @@
     font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    box-shadow: 0 2px 8px rgba(13, 59, 38, 0.25);
   }
   .tracker-details-drawer {
     display: none;
@@ -443,7 +445,7 @@
     gap: 8px;
   }
   .tracker-check-btn {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1.5px solid #e2e8f0;
     border-radius: 12px;
     padding: 9px 11px;
@@ -464,7 +466,7 @@
     background: #f1f5f9;
   }
   .tracker-check-btn.checked {
-    background: #f0fdfa;
+    background: #EEF4F0;
     border-color: var(--primary);
     color: var(--primary-dark);
   }
@@ -531,10 +533,10 @@
     user-select: none;
   }
   .btn-lock-day.ready {
-    background: linear-gradient(135deg, var(--primary), #0d9488);
+    background: linear-gradient(135deg, var(--primary), #16593B);
     color: #ffffff;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.28);
+    box-shadow: 0 4px 14px rgba(13, 59, 38, 0.28);
     animation: pulseGlow 1.8s infinite;
   }
   .btn-lock-day.locked {
@@ -577,7 +579,7 @@
     margin: 0;
   }
   .day-tab {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1.5px solid transparent;
     border-radius: 13px;
     padding: 8px 3px 7px;
@@ -595,8 +597,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   .day-tab:hover {
-    background: #f0fdfa;
-    border-color: #99f6e4;
+    background: #EEF4F0;
+    border-color: #C5D9CD;
   }
   .day-tab__name {
     font-size: 0.74rem;
@@ -624,8 +626,8 @@
     height: 5px;
   }
   .day-tab.today-indicator {
-    background: #f0fdfa;
-    border-color: #5eead4;
+    background: #EEF4F0;
+    border-color: #C5D9CD;
   }
   .day-tab.today-indicator .day-tab__name {
     color: var(--primary-dark);
@@ -635,10 +637,10 @@
     background: var(--accent);
   }
   .day-tab.active {
-    background: linear-gradient(145deg, #0f766e, #0d9488);
-    border-color: #0f766e;
+    background: linear-gradient(145deg, #0D3B26, #16593B);
+    border-color: #0D3B26;
     color: #ffffff;
-    box-shadow: 0 6px 14px rgba(15, 118, 110, 0.26);
+    box-shadow: 0 6px 14px rgba(13, 59, 38, 0.26);
     transform: translateY(-1px);
   }
   .day-tab.active .day-tab__name,
@@ -658,7 +660,7 @@
     padding: 1px 6px;
     border-radius: 999px;
     line-height: 1.2;
-    box-shadow: 0 2px 5px rgba(249, 115, 22, 0.3);
+    box-shadow: 0 2px 5px rgba(200, 159, 83, 0.3);
   }
 
   /* التبويب المزدوج المثبت (المسار الغذائي | المسار الرياضي) */
@@ -700,12 +702,12 @@
   .plan-mode-btn.active[data-mode="meals"] {
     background: #ffffff;
     color: var(--primary-dark);
-    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.12);
+    box-shadow: 0 3px 10px rgba(13, 59, 38, 0.12);
   }
   .plan-mode-btn.active[data-mode="workout"] {
     background: #ffffff;
-    color: #c2410c;
-    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.14);
+    color: #8F6B29;
+    box-shadow: 0 3px 10px rgba(143, 107, 41, 0.14);
   }
   .mode-badge {
     font-size: 0.72rem;
@@ -716,12 +718,12 @@
     color: #475569;
   }
   .plan-mode-btn.active[data-mode="meals"] .mode-badge {
-    background: #ccfbf1;
-    color: #0f766e;
+    background: #C5D9CD;
+    color: #0D3B26;
   }
   .plan-mode-btn.active[data-mode="workout"] .mode-badge {
-    background: #ffedd5;
-    color: #c2410c;
+    background: #E5CE93;
+    color: #8F6B29;
   }
   .track-panel-section {
     animation: fadeIn 0.22s ease;
@@ -736,12 +738,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
-    border: 1.5px solid #ccfbf1;
+    background: linear-gradient(135deg, #ffffff 0%, #EEF4F0 100%);
+    border: 1.5px solid #C5D9CD;
     border-radius: 18px;
     padding: 15px 18px;
     margin-bottom: 16px;
-    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.05);
+    box-shadow: 0 4px 14px rgba(13, 59, 38, 0.05);
   }
   .kcal-ring-box {
     display: flex;
@@ -820,7 +822,7 @@
     border-radius: 999px;
     transition: width 0.3s ease;
   }
-  .macro-mini-fill.protein { background: #0f766e; }
+  .macro-mini-fill.protein { background: #0D3B26; }
   .macro-mini-fill.carbs { background: #f59e0b; }
   .macro-mini-fill.fat { background: #6366f1; }
 
@@ -836,8 +838,8 @@
     position: relative;
   }
   .meal-slot:hover {
-    border-color: #99f6e4;
-    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.07);
+    border-color: #C5D9CD;
+    box-shadow: 0 6px 18px rgba(13, 59, 38, 0.07);
   }
   .meal-slot.is-completed {
     background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 65%);
@@ -866,21 +868,21 @@
     font-size: 0.82rem;
   }
   .meal-period-pill.breakfast { background: #fef3c7; color: #b45309; }
-  .meal-period-pill.lunch { background: #ffedd5; color: #c2410c; }
+  .meal-period-pill.lunch { background: #E5CE93; color: #8F6B29; }
   .meal-period-pill.dinner { background: #e0e7ff; color: #4338ca; }
-  .meal-period-pill.snack { background: #ccfbf1; color: #0f766e; }
+  .meal-period-pill.snack { background: #C5D9CD; color: #0D3B26; }
 
   .meal-custom-badge {
     font-size: 0.7rem;
     font-weight: 800;
-    color: #0f766e;
-    background: #f0fdfa;
-    border: 1px solid #99f6e4;
+    color: #0D3B26;
+    background: #EEF4F0;
+    border: 1px solid #C5D9CD;
     padding: 2px 8px;
     border-radius: 999px;
   }
   .btn-inline-check {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1.5px solid #cbd5e1;
     color: #475569;
     padding: 5px 11px;
@@ -923,9 +925,9 @@
     margin-bottom: 12px;
     font-size: 0.8rem;
     font-weight: 700;
-    color: #0f766e;
-    background: #f0fdfa;
-    border: 1px solid #99f6e4;
+    color: #0D3B26;
+    background: #EEF4F0;
+    border: 1px solid #C5D9CD;
     padding: 6px 12px;
     border-radius: 10px;
     display: inline-flex;
@@ -944,13 +946,13 @@
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 8px;
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1px solid #e2e8f0;
     color: var(--text);
   }
   .macro-tag.kcal {
     background: var(--primary-soft);
-    border-color: #99f6e4;
+    border-color: #C5D9CD;
     color: var(--primary-dark);
     font-weight: 800;
   }
@@ -980,7 +982,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   .btn-prep {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1.5px solid #cbd5e1;
     color: var(--text-dark);
   }
@@ -994,8 +996,8 @@
     color: var(--primary-dark);
   }
   .btn-swap {
-    background: #f0fdfa;
-    border: 1.5px solid #5eead4;
+    background: #EEF4F0;
+    border: 1.5px solid #C5D9CD;
     color: var(--primary-dark);
   }
   .btn-swap:hover {
@@ -1004,9 +1006,9 @@
     color: #ffffff;
   }
   .btn-swap.lunch {
-    background: #fff7ed;
+    background: #FAF4E6;
     border-color: #fdba74;
-    color: #c2410c;
+    color: #8F6B29;
   }
   .btn-swap.lunch:hover {
     background: var(--accent);
@@ -1016,7 +1018,7 @@
   .prep-accordion {
     margin-top: 12px;
     padding: 14px 16px;
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1px solid #e2e8f0;
     border-radius: 13px;
     animation: fadeIn 0.2s ease-in-out;
@@ -1053,11 +1055,11 @@
 
   /* المسار الرياضي التفاعلي (Interactive Workout Player) */
   .workout-card {
-    background: linear-gradient(160deg, #fff7ed 0%, #ffffff 35%, #ffffff 100%);
-    border: 1.5px solid #fed7aa;
+    background: linear-gradient(160deg, #FAF4E6 0%, #ffffff 35%, #ffffff 100%);
+    border: 1.5px solid #E5CE93;
     border-radius: 20px;
     padding: 18px;
-    box-shadow: 0 4px 16px rgba(234, 88, 12, 0.05);
+    box-shadow: 0 4px 16px rgba(143, 107, 41, 0.05);
   }
   .workout-head {
     display: flex;
@@ -1071,7 +1073,7 @@
     margin: 0;
     font-size: 1.08rem;
     font-weight: 900;
-    color: #c2410c;
+    color: #8F6B29;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1104,12 +1106,12 @@
   }
   .workout-track-btn.active {
     background: #ffffff;
-    color: #c2410c;
+    color: #8F6B29;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   }
   .workout-session-progress {
     background: #ffffff;
-    border: 1px solid #fed7aa;
+    border: 1px solid #E5CE93;
     border-radius: 13px;
     padding: 10px 13px;
     margin-bottom: 14px;
@@ -1128,19 +1130,19 @@
     justify-content: space-between;
     font-size: 0.78rem;
     font-weight: 800;
-    color: #9a3412;
+    color: #6E511D;
     margin-bottom: 5px;
   }
   .workout-session-track {
     width: 100%;
     height: 6px;
-    background: #ffedd5;
+    background: #E5CE93;
     border-radius: 999px;
     overflow: hidden;
   }
   .workout-session-fill {
     height: 100%;
-    background: linear-gradient(90deg, #f97316, #10b981);
+    background: linear-gradient(90deg, #C89F53, #10b981);
     border-radius: 999px;
     transition: width 0.3s ease;
   }
@@ -1171,7 +1173,7 @@
   }
   .exercise-card {
     background: #ffffff;
-    border: 1.5px solid #fed7aa;
+    border: 1.5px solid #E5CE93;
     border-radius: 16px;
     padding: 14px 15px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
@@ -1196,8 +1198,8 @@
     min-width: 0;
   }
   .exercise-check-btn {
-    background: #ffedd5;
-    color: #c2410c;
+    background: #E5CE93;
+    color: #8F6B29;
     border: 2px solid #fdba74;
     width: 28px;
     height: 28px;
@@ -1261,9 +1263,9 @@
     margin-bottom: 8px;
   }
   .exercise-metric-pill {
-    background: #f0fdfa;
-    border: 1px solid #ccfbf1;
-    color: #0f766e;
+    background: #EEF4F0;
+    border: 1px solid #C5D9CD;
+    color: #0D3B26;
     border-radius: 8px;
     padding: 5px 10px;
     display: inline-flex;
@@ -1274,7 +1276,7 @@
   .btn-rest-timer {
     position: relative;
     overflow: hidden;
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1.5px solid #cbd5e1;
     color: #334155;
     border-radius: 999px;
@@ -1291,14 +1293,14 @@
   }
   .btn-rest-timer:hover {
     border-color: var(--accent);
-    color: #c2410c;
-    background: #fff7ed;
+    color: #8F6B29;
+    background: #FAF4E6;
   }
   .btn-rest-timer.is-running {
-    background: #fff7ed;
-    border-color: #f97316;
-    color: #9a3412;
-    box-shadow: 0 2px 10px rgba(249, 115, 22, 0.18);
+    background: #FAF4E6;
+    border-color: #C89F53;
+    color: #6E511D;
+    box-shadow: 0 2px 10px rgba(200, 159, 83, 0.18);
   }
   .btn-rest-timer.is-finished {
     background: #10b981;
@@ -1321,8 +1323,8 @@
   }
   .btn-exercise-visual {
     width: 100%;
-    background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
-    border: 1.5px solid #99f6e4;
+    background: linear-gradient(135deg, #EEF4F0 0%, #ecfeff 100%);
+    border: 1.5px solid #C5D9CD;
     border-radius: 12px;
     padding: 9px 14px;
     font-size: 0.84rem;
@@ -1368,7 +1370,7 @@
     margin-top: 14px;
     padding: 13px 15px;
     border-radius: 14px;
-    background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+    background: linear-gradient(135deg, #ecfdf5, #EEF4F0);
     border: 1.5px solid #6ee7b7;
     align-items: center;
     justify-content: space-between;
@@ -1468,7 +1470,7 @@
     font-family: 'Tajawal', sans-serif;
     font-size: 0.94rem;
     color: var(--text-dark);
-    background: #f8fafc;
+    background: #FAF8F5;
     outline: none;
     transition: all 0.2s;
     box-sizing: border-box;
@@ -1497,7 +1499,7 @@
     padding: 6px 14px;
     border-radius: 999px;
     border: 1px solid #cbd5e1;
-    background: #f8fafc;
+    background: #FAF8F5;
     color: var(--text-dark);
     font-family: inherit;
     font-size: 0.84rem;
@@ -1558,11 +1560,11 @@
   }
   .picker-item-card:hover {
     border-color: var(--primary);
-    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08);
+    box-shadow: 0 4px 12px rgba(13, 59, 38, 0.08);
   }
   .picker-item-card.is-current {
     border-color: var(--primary);
-    background: #f0fdfa;
+    background: #EEF4F0;
   }
   .picker-item-head {
     display: flex;
@@ -1647,7 +1649,7 @@
   }
   .print-option-card:hover {
     border-color: var(--primary);
-    background: #f0fdfa;
+    background: #EEF4F0;
   }
   .print-option-info h4 {
     margin: 0 0 4px;
@@ -1772,12 +1774,9 @@
 <body class="app has-bottom-nav">
 <header class="app-header">
   <div class="app-header__inner">
-    <a href="/" class="logo" aria-label="متوازي — الرئيسية">
-      <span class="logo__symbol" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/><path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/><circle cx="21" cy="9" r="2.5" fill="#0F766E"/><circle cx="25" cy="13" r="2.5" fill="#F97316"/></svg>
-      </span>
-      <span class="logo__text">متوازي</span>
-    </a>
+    <a href="/" class="logo" aria-label="مُتَوازِن — الرئيسية">
+        <span class="logo__text">مُتَوازِن</span>
+      </a>
     <nav class="app-header__actions" aria-label="روابط">
       <a href="/account">حسابي</a>
     </nav>
@@ -1814,7 +1813,7 @@
     <div id="lockedIcon" style="font-size:3rem; margin-bottom:12px;">⏳</div>
     <h1 id="lockedTitle" class="step-title" style="margin-bottom:8px;">جدولك قيد المراجعة والاعتماد</h1>
     <p id="lockedDesc" class="muted" style="max-width:480px; margin:0 auto 20px; line-height:1.65;">
-      أخصائي التغذية ومدرب اللياقة يراجعان إجاباتك الصحية لإعداد خطتك المتوازية. فور اعتماد الجدول، ستفتح لك هذه الصفحة تلقائياً لتصفح وجباتك وتمارينك.
+      أخصائي التغذية ومدرب اللياقة يراجعان إجاباتك الصحية لإعداد خطتك المتوازنة. فور اعتماد الجدول، ستفتح لك هذه الصفحة تلقائياً لتصفح وجباتك وتمارينك.
     </p>
     <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
       <a href="/account#plans" id="lockedPrimaryBtn" class="btn btn--primary" style="width:auto; margin:0; padding:11px 24px;">استعراض الباقات في حسابي</a>
@@ -1824,11 +1823,11 @@
 
   <div id="planContent" class="hidden">
     <!-- شريط حالة باقة الانطلاقة المجانية -->
-    <div id="starterStatusBanner" class="hidden" style="background:linear-gradient(135deg, #f0fdfa 0%, #fff7ed 100%); border:1.5px solid #99f6e4; border-radius:16px; padding:11px 15px; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.84rem;">
-      <div style="font-weight:800; color:#115e59;">
+    <div id="starterStatusBanner" class="hidden" style="background:linear-gradient(135deg, #EEF4F0 0%, #FAF4E6 100%); border:1.5px solid #C5D9CD; border-radius:16px; padding:11px 15px; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.84rem;">
+      <div style="font-weight:800; color:#092B1B;">
         🚀 <span id="starterBannerText">باقة الانطلاقة المجانية نشطة (أول 3 كجم أو 14 يوماً علينا)</span>
       </div>
-      <a href="/account#plans" style="background:#0f766e; color:#ffffff; text-decoration:none; padding:6px 13px; border-radius:999px; font-size:0.78rem; font-weight:800; white-space:nowrap;">⭐ ترقية للمتابعة وقروب التحفيز ←</a>
+      <a href="/account#plans" style="background:#0D3B26; color:#ffffff; text-decoration:none; padding:6px 13px; border-radius:999px; font-size:0.78rem; font-weight:800; white-space:nowrap;">⭐ ترقية للمتابعة وقروب التحفيز ←</a>
     </div>
 
     <!-- الهيدر العلوي المدمج (الترحيب + تصدير PDF) -->
@@ -1837,7 +1836,7 @@
         <div class="greeting-icon" id="greetingIcon">🌱</div>
         <div class="greeting-content">
           <div class="greeting-top-row">
-            <h1 class="greeting-title" id="greetingTitle">أهلاً بك في متوازي! 🎯</h1>
+            <h1 class="greeting-title" id="greetingTitle">أهلاً بك في متوازن! 🎯</h1>
             <span class="greeting-badge">
               <span class="greeting-badge-dot"></span>
               <span>معتمد وموزون</span>
@@ -1859,7 +1858,7 @@
           <div class="tracker-mini-ring" aria-hidden="true">
             <svg viewBox="0 0 40 40">
               <circle cx="20" cy="20" r="16" fill="none" stroke="#e2e8f0" stroke-width="3.8"></circle>
-              <circle id="trackerMiniRingCircle" cx="20" cy="20" r="16" fill="none" stroke="#0f766e" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="100.53" stroke-dashoffset="100.53" style="transition: stroke-dashoffset 0.35s ease;"></circle>
+              <circle id="trackerMiniRingCircle" cx="20" cy="20" r="16" fill="none" stroke="#0D3B26" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="100.53" stroke-dashoffset="100.53" style="transition: stroke-dashoffset 0.35s ease;"></circle>
             </svg>
             <span class="tracker-mini-ring-text" id="trackerProgressPercent">0%</span>
           </div>
@@ -1988,8 +1987,8 @@
         <div class="kcal-ring-box">
           <div class="kcal-ring-svg-wrap" aria-hidden="true">
             <svg viewBox="0 0 60 60">
-              <circle cx="30" cy="30" r="24" fill="none" stroke="#ccfbf1" stroke-width="5.5"></circle>
-              <circle id="calorieRingCircle" cx="30" cy="30" r="24" fill="none" stroke="#0f766e" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="12" style="transition: stroke-dashoffset 0.4s ease;"></circle>
+              <circle cx="30" cy="30" r="24" fill="none" stroke="#C5D9CD" stroke-width="5.5"></circle>
+              <circle id="calorieRingCircle" cx="30" cy="30" r="24" fill="none" stroke="#0D3B26" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="12" style="transition: stroke-dashoffset 0.4s ease;"></circle>
             </svg>
             <span class="kcal-ring-icon">🔥</span>
           </div>
@@ -2028,10 +2027,10 @@
         <div class="workout-head">
           <h3>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12"></path></svg>
-            <span>تمرين اليوم المتوازي</span>
+            <span>تمرين اليوم المتوازن</span>
           </h3>
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span class="macro-tag" style="background:#ffffff; border-color:#fed7aa; color:#c2410c;" id="workoutLevel">مستوى مبتدئ متدرج</span>
+            <span class="macro-tag" style="background:#ffffff; border-color:#E5CE93; color:#8F6B29;" id="workoutLevel">مستوى مبتدئ متدرج</span>
             <button type="button" class="btn-inline-check" id="btnWorkoutInlineCheck" style="display:none;">○ أتممت التمرين</button>
           </div>
         </div>
@@ -2188,8 +2187,8 @@
         <div id="exModalMediaContainer" style="background: #0f172a; border-radius: 14px; overflow: hidden; margin-bottom: 14px; position: relative; min-height: 240px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.12);"></div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-          <span class="macro-tag" id="exModalSetsReps" style="background: #f0fdfa; color: var(--primary); font-weight: 700; border: 1px solid #ccfbf1;"></span>
-          <span class="macro-tag" id="exModalRest" style="background: #f8fafc; color: #475569; font-weight: 700; border: 1px solid #e2e8f0;"></span>
+          <span class="macro-tag" id="exModalSetsReps" style="background: #EEF4F0; color: var(--primary); font-weight: 700; border: 1px solid #C5D9CD;"></span>
+          <span class="macro-tag" id="exModalRest" style="background: #FAF8F5; color: #475569; font-weight: 700; border: 1px solid #e2e8f0;"></span>
         </div>
 
         <div id="exModalTipBox" class="exercise-tip" style="font-size: 0.85rem; padding: 12px 14px; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 10px; line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 0;">
@@ -2200,7 +2199,7 @@
           </div>
         </div>
 
-        <div id="exModalLevelsBox" style="margin-top: 10px; display: none; font-size: 0.81rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; line-height: 1.55;">
+        <div id="exModalLevelsBox" style="margin-top: 10px; display: none; font-size: 0.81rem; background: #FAF8F5; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; line-height: 1.55;">
           <div id="exModalEasierRow" style="color: #0369a1; margin-bottom: 4px; display: none;">
             <strong>⬇️ لتسهيل التمرين:</strong> <span id="exModalEasier"></span>
           </div>
@@ -2218,7 +2217,7 @@
 
 <footer class="app-footer">
   <div class="app-footer__inner">
-    <span>© 2026 متوازي (motawazi.com)</span>
+    <span>© 2026 متوازن (motawazen.com)</span>
     <nav aria-label="روابط قانونية"><a href="/terms">الشروط والأحكام</a><a href="/privacy">سياسة الخصوصية</a></nav>
   </div>
 </footer>
@@ -3884,7 +3883,7 @@
       .then(function(res) { return res.json(); })
       .then(function(data) { WORKOUTS_DATA = data; })
       .catch(function(e) {
-        console.warn("[متوازي] تعذر جلب التمارين، استخدام الاحتياطي:", e);
+        console.warn("[متوازن] تعذر جلب التمارين، استخدام الاحتياطي:", e);
         WORKOUTS_DATA = DEFAULT_WORKOUTS_DATA;
       });
   }
@@ -4179,7 +4178,7 @@
       .catch(function() { return fetch("/meals.json?v=20261229_v6"); })
       .then(function(res) { return res.json(); })
       .then(function(data) { MEALS_DATA = data.meals; })
-      .catch(function(e) { console.warn("[متوازي] تعذر جلب الوجبات:", e); });
+      .catch(function(e) { console.warn("[متوازن] تعذر جلب الوجبات:", e); });
   }
 
   function scaleMeal(meal, targetKcal) {
@@ -4568,7 +4567,7 @@
                 (isCurrent ? ' <span style="color:var(--primary); font-size:0.8rem; font-weight:700;">(مختارة حالياً ✓)</span>' : '') +
               '</h4>' +
               '<div class="picker-item-desc">' + meal.portion + ' — ' + meal.description + '</div>' +
-              (meal.scaleWeightText ? '<div style="margin-top:6px; font-size:11.5px; font-weight:600; color:#0f766e; background:#f0fdfa; border:1px solid #ccfbf1; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:5px;"><span>⚖️ وزن الميزان:</span> <span>' + meal.scaleWeightText + '</span></div>' : '') +
+              (meal.scaleWeightText ? '<div style="margin-top:6px; font-size:11.5px; font-weight:600; color:#0D3B26; background:#EEF4F0; border:1px solid #C5D9CD; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:5px;"><span>⚖️ وزن الميزان:</span> <span>' + meal.scaleWeightText + '</span></div>' : '') +
             '</div>' +
           '</div>' +
           '<div class="picker-item-tags">' +
@@ -4921,7 +4920,7 @@
     firebase.firestore().collection("profiles").doc(currentUserId)
       .collection("tracking").doc(todayKey).set(todayTracking, { merge: true })
       .catch(function(err) {
-        console.warn("[متوازي] تعذر حفظ تقفيل اليوم في فايربيس:", err);
+        console.warn("[متوازن] تعذر حفظ تقفيل اليوم في فايربيس:", err);
       });
 
     updateTrackerUI();
@@ -4968,7 +4967,7 @@
     firebase.firestore().collection("profiles").doc(currentUserId)
       .collection("tracking").doc(todayKey).set(todayTracking, { merge: true })
       .catch(function(err) {
-        console.warn("[متوازي] تعذر حفظ تتبع اليوم في فايربيس:", err);
+        console.warn("[متوازن] تعذر حفظ تتبع اليوم في فايربيس:", err);
       });
   }
 
@@ -5019,7 +5018,7 @@
         refreshStreakBadge();
         updateTrackerUI();
       }).catch(function(e) {
-        console.warn("[متوازي] قراءة تتبع الأيام من فايربيس:", e);
+        console.warn("[متوازن] قراءة تتبع الأيام من فايربيس:", e);
       });
 
     if (!trackerListenersBound) {
@@ -5138,10 +5137,10 @@
       '<div style="padding: 10px 0 20px; border-bottom: 2.5px solid var(--primary); margin-bottom: 24px;">' +
         '<div style="display:flex; justify-content:space-between; align-items:center;">' +
           '<div>' +
-            '<h1 style="color:var(--primary); margin:0 0 4px; font-size:1.7rem; font-weight:800;">خطة التغذية والتمارين الأسبوعية (7 أيام) — متوازي</h1>' +
+            '<h1 style="color:var(--primary); margin:0 0 4px; font-size:1.7rem; font-weight:800;">خطة التغذية والتمارين الأسبوعية (7 أيام) — متوازن</h1>' +
             '<p style="color:#64748b; margin:0; font-size:0.95rem;">خطة مخصصة موزونة على <strong>' + userTargetKcal + ' سعرة حرارية</strong> يومياً بمراجعة الأخصائي</p>' +
           '</div>' +
-          '<div style="text-align:left; font-size:0.85rem; color:#64748b;">motawazi.com</div>' +
+          '<div style="text-align:left; font-size:0.85rem; color:#64748b;">motawazen.com</div>' +
         '</div>' +
       '</div>';
 
@@ -5189,10 +5188,10 @@
           '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 14px;">' +
             '<h2 style="margin:0; font-size:1.2rem; color:var(--text-dark); font-weight:800;">' + DAY_LABELS[d] + '</h2>' +
             '<div style="display:flex; gap:8px; font-size:0.84rem; font-weight:700;">' +
-              '<span class="macro-tag kcal" style="background:#f0fdfa; color:var(--primary);">🔥 ' + totalKcal + ' سعرة</span>' +
-              '<span class="macro-tag" style="background:#f8fafc;">🥩 ' + totalP + 'g بروتين</span>' +
-              '<span class="macro-tag" style="background:#f8fafc;">🌾 ' + totalC + 'g كارب</span>' +
-              '<span class="macro-tag" style="background:#f8fafc;">🥑 ' + totalF + 'g دهون</span>' +
+              '<span class="macro-tag kcal" style="background:#EEF4F0; color:var(--primary);">🔥 ' + totalKcal + ' سعرة</span>' +
+              '<span class="macro-tag" style="background:#FAF8F5;">🥩 ' + totalP + 'g بروتين</span>' +
+              '<span class="macro-tag" style="background:#FAF8F5;">🌾 ' + totalC + 'g كارب</span>' +
+              '<span class="macro-tag" style="background:#FAF8F5;">🥑 ' + totalF + 'g دهون</span>' +
             '</div>' +
           '</div>' +
           '<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">';
@@ -5213,10 +5212,10 @@
 
       html +=
           '</div>' +
-          '<div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:12px 14px;">' +
+          '<div style="background:#FAF4E6; border:1px solid #E5CE93; border-radius:8px; padding:12px 14px;">' +
             '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">' +
-              '<strong style="color:#c2410c; font-size:0.88rem;">🏃‍♂️ تمرين اليوم (' + wTrackLabel + '):</strong>' +
-              '<span style="font-size:0.78rem; color:#9a3412; font-weight:700;">⏱️ ' + wDuration + ' | ⚡ ' + wCal + '</span>' +
+              '<strong style="color:#8F6B29; font-size:0.88rem;">🏃‍♂️ تمرين اليوم (' + wTrackLabel + '):</strong>' +
+              '<span style="font-size:0.78rem; color:#6E511D; font-weight:700;">⏱️ ' + wDuration + ' | ⚡ ' + wCal + '</span>' +
             '</div>' +
             '<div style="font-size:0.92rem; font-weight:800; color:var(--text-dark); margin-bottom:2px;">' + wTitle + '</div>' +
             '<div style="font-size:0.8rem; color:#7c2d12; margin-bottom:6px;">' + wTarget + '</div>' +
@@ -5245,15 +5244,15 @@
       '<div style="padding: 10px 0 20px; border-bottom: 2.5px solid var(--primary); margin-bottom: 24px;">' +
         '<div style="display:flex; justify-content:space-between; align-items:center;">' +
           '<div>' +
-            '<h1 style="color:var(--primary); margin:0 0 4px; font-size:1.7rem; font-weight:800;">مخطط الالتزام الشهري (4 أسابيع) — متوازي</h1>' +
+            '<h1 style="color:var(--primary); margin:0 0 4px; font-size:1.7rem; font-weight:800;">مخطط الالتزام الشهري (4 أسابيع) — متوازن</h1>' +
             '<p style="color:#64748b; margin:0; font-size:0.95rem;">دليل الالتزام ومتابعة الوزن والنتائج | الاحتياج اليومي المستهدف: <strong>' + userTargetKcal + ' سعرة</strong></p>' +
           '</div>' +
-          '<div style="text-align:left; font-size:0.85rem; color:#64748b;">motawazi.com</div>' +
+          '<div style="text-align:left; font-size:0.85rem; color:#64748b;">motawazen.com</div>' +
         '</div>' +
       '</div>' +
 
       '<div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px;">' +
-        '<div style="border:1.5px solid #ccfbf1; background:#f0fdfa; border-radius:8px; padding:12px; text-align:center;">' +
+        '<div style="border:1.5px solid #C5D9CD; background:#EEF4F0; border-radius:8px; padding:12px; text-align:center;">' +
           '<h3 style="margin:0 0 4px; font-size:0.95rem; color:var(--primary-dark);">الأسبوع 1 · التكيف</h3>' +
           '<p style="margin:0; font-size:0.8rem; color:#64748b;">التعود على كميات الوجبات وتنشيط الحرق بالتمارين الخفيفة.</p>' +
         '</div>' +
@@ -5265,8 +5264,8 @@
           '<h3 style="margin:0 0 4px; font-size:0.95rem; color:var(--text-dark);">الأسبوع 3 · التسارع</h3>' +
           '<p style="margin:0; font-size:0.8rem; color:#64748b;">ملاحظة تغير مقاسات الملابس وارتفاع طاقة الجسم اليومية.</p>' +
         '</div>' +
-        '<div style="border:1.5px solid #ffedd5; background:#fff7ed; border-radius:8px; padding:12px; text-align:center;">' +
-          '<h3 style="margin:0 0 4px; font-size:0.95rem; color:#c2410c;">الأسبوع 4 · الحصاد</h3>' +
+        '<div style="border:1.5px solid #E5CE93; background:#FAF4E6; border-radius:8px; padding:12px; text-align:center;">' +
+          '<h3 style="margin:0 0 4px; font-size:0.95rem; color:#8F6B29;">الأسبوع 4 · الحصاد</h3>' +
           '<p style="margin:0; font-size:0.8rem; color:#64748b;">قياس الوزن والنتائج ومراجعة التطور مع الأخصائي.</p>' +
         '</div>' +
       '</div>' +
@@ -5291,7 +5290,7 @@
         '</div>' +
       '</div>' +
 
-      '<div style="border:1.5px solid #e2e8f0; border-radius:10px; padding:14px 18px; background:#f8fafc;">' +
+      '<div style="border:1.5px solid #e2e8f0; border-radius:10px; padding:14px 18px; background:#FAF8F5;">' +
         '<h4 style="margin:0 0 8px; font-size:0.98rem; color:var(--text-dark);">⚖️ جدول تسجيل الأوزان الأسبوعية (صباحاً على الريق):</h4>' +
         '<div style="display:flex; justify-content:space-between; gap:10px; font-size:0.86rem; color:#475569;">' +
           '<div>• وزن البداية: _______ كجم</div>' +
@@ -5400,7 +5399,7 @@
 
     rawName = (rawName || "").trim();
     var hasArabic = /[\u0600-\u06FF]/.test(rawName);
-    var greetingText = "أهلاً بك في متوازي! 🎯";
+    var greetingText = "أهلاً بك في متوازن! 🎯";
     if (hasArabic) {
       var firstName = rawName.split(" ")[0];
       greetingText = "أهلاً بك، " + firstName + "! 🎯";

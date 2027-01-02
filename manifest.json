@@ -1,13 +1,13 @@
 {
-  "name": "متوازي | رشاقة متوازية",
-  "short_name": "متوازي",
-  "description": "منصة متوازي للتغذية والتمارين الرياضية المتوازية",
+  "name": "مُتَوازِن | تغذية ولياقة بتوازن",
+  "short_name": "مُتَوازِن",
+  "description": "منصة مُتَوازِن للتغذية والتمارين الرياضية المتوازنة",
   "start_url": "/plan",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f8fafc",
-  "theme_color": "#0f766e",
+  "background_color": "#FAF8F5",
+  "theme_color": "#0D3B26",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
@@ -24,9 +24,9 @@
       "purpose": "any maskable"
     },
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

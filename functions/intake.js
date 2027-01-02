@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============================================================
-   متوازي · دالّة إرسال الاستمارة الصحية — submitIntake
+   مُتَوازِن · دالّة إرسال الاستمارة الصحية — submitIntake
    ============================================================
    المتصفح يرسل **الإجابات فقط**. هنا وحده:
      ١. التحقّق (قائمة سماح — nutrition.js)
@@ -328,7 +328,7 @@ exports.submitIntake = onCall(
         const actionLabel = isUpdate ? "تعديل استمارة" : "استمارة جديدة";
         await Notify.sendResendEmail({
           apiKey: apiKey,
-          from: String(cfg.RESEND_FROM.value() || "متوازي <onboarding@resend.dev>"),
+          from: String(cfg.RESEND_FROM.value() || "مُتَوازِن <onboarding@resend.dev>"),
           to: notifyTo,
           subject: `${flagPrefix}${actionLabel}: ${a.name} (${a.weightKg} كجم)`,
           html: html

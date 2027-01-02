@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============================================================
-   متوازي · إعدادات الدوال — الأسرار والإقليم والأصل والوضع
+   مُتَوازِن · إعدادات الدوال — الأسرار والإقليم والأصل والوضع
    ============================================================
    🔴 لا مفتاح حقيقيّ في المستودع، ولا في أي ملفٍ يُرفَع.
    القيم تُوضَع من خارج الكود في Secret Manager:
@@ -22,12 +22,12 @@ const MOYASAR_WEBHOOK_TOKEN = MOYASAR_ENABLED ? defineSecret("MOYASAR_WEBHOOK_TO
 
 /* أصل الموقع — منه تُبنى روابط العودة بعد الدفع.
    يُضبط عند اللزوم في functions/.env (مُستبعَد من Git). */
-const SITE_ORIGIN = defineString("SITE_ORIGIN", { default: "https://motawazi.com" });
+const SITE_ORIGIN = defineString("SITE_ORIGIN", { default: "https://motawazen.com" });
 
 /* إعدادات إشعار استمارة العميل للأخصائي عبر البريد (Resend) — لا تُعطّل النشر إن كانت فارغة */
 const NOTIFY_EMAIL = defineString("NOTIFY_EMAIL", { default: "abuelyasalmalki@gmail.com" });
 const RESEND_API_KEY = defineString("RESEND_API_KEY", { default: "" });
-const RESEND_FROM = defineString("RESEND_FROM", { default: "متوازي <onboarding@resend.dev>" });
+const RESEND_FROM = defineString("RESEND_FROM", { default: "مُتَوازِن <onboarding@resend.dev>" });
 
 /* 🔴 الإقليم — اجعله **إقليم Firestore نفسه** الذي تختاره عند إنشاء قاعدة
    البيانات، وإلا صارت كل قراءةٍ وكتابةٍ عبورًا بين إقليمين.
@@ -37,8 +37,9 @@ const RESEND_FROM = defineString("RESEND_FROM", { default: "متوازي <onboar
 const REGION = "europe-west1";
 
 /* أصول متصفّح مسموح لها بنداء الدالّة (CORS):
-   الإنتاج motawazi.com، وبيئات معاينة Cloudflare Pages. */
+   الإنتاج motawazen.com (ومؤقتاً motawazi.com)، وبيئات معاينة Cloudflare Pages. */
 const ORIGINS = [
+  /^https:\/\/(www\.)?motawazen\.com$/,
   /^https:\/\/(www\.)?motawazi\.com$/,
   /^https:\/\/[a-z0-9-]+\.pages\.dev$/
 ];

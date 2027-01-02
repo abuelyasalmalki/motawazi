@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#0D3B26">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="متوازي">
+<meta name="apple-mobile-web-app-title" content="مُتَوازِن">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>متابعتي — متوازي</title>
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>متابعتي — متوازن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261126d">
+<link rel="stylesheet" href="/style.css?v=20270102a">
 <style>
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(4px); }
@@ -26,8 +28,8 @@
 
   /* الهيدر العلوي المدمج لصفحة المتابعة */
   .track-hero-bar {
-    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 58%, #fff7ed 100%);
-    border: 1.5px solid #ccfbf1;
+    background: linear-gradient(135deg, #EEF4F0 0%, #ffffff 58%, #FAF4E6 100%);
+    border: 1.5px solid #C5D9CD;
     border-radius: 18px;
     padding: 15px 18px;
     margin-bottom: 14px;
@@ -36,7 +38,7 @@
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-    box-shadow: 0 4px 18px rgba(15, 118, 110, 0.05);
+    box-shadow: 0 4px 18px rgba(13, 59, 38, 0.05);
     position: relative;
     overflow: hidden;
   }
@@ -132,12 +134,12 @@
   .track-mode-btn.active[data-mode="weight"] {
     background: #ffffff;
     color: var(--primary-dark);
-    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.12);
+    box-shadow: 0 3px 10px rgba(13, 59, 38, 0.12);
   }
   .track-mode-btn.active[data-mode="commitment"] {
     background: #ffffff;
-    color: #c2410c;
-    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.14);
+    color: #8F6B29;
+    box-shadow: 0 3px 10px rgba(143, 107, 41, 0.14);
   }
   .track-tab-badge {
     font-size: 0.72rem;
@@ -148,12 +150,12 @@
     color: #475569;
   }
   .track-mode-btn.active[data-mode="weight"] .track-tab-badge {
-    background: #ccfbf1;
-    color: #0f766e;
+    background: #C5D9CD;
+    color: #0D3B26;
   }
   .track-mode-btn.active[data-mode="commitment"] .track-tab-badge {
-    background: #ffedd5;
-    color: #c2410c;
+    background: #E5CE93;
+    color: #8F6B29;
   }
   .track-panel {
     display: flex;
@@ -167,11 +169,11 @@
 
   /* كارت الموعد القادم مع الأخصائي */
   .appt-card {
-    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
-    border: 1.5px solid #99f6e4;
+    background: linear-gradient(135deg, #EEF4F0 0%, #ffffff 100%);
+    border: 1.5px solid #C5D9CD;
     border-radius: 20px;
     padding: 20px;
-    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.05);
+    box-shadow: 0 4px 16px rgba(13, 59, 38, 0.05);
   }
   .appt-head {
     display: flex;
@@ -238,7 +240,7 @@
     text-align: center;
   }
   .weight-stat-box {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 12px 8px;
@@ -255,8 +257,8 @@
     font-weight: 700;
   }
   .weight-stat-box.highlight {
-    background: linear-gradient(135deg, #f0fdfa, #ecfdf5);
-    border-color: #99f6e4;
+    background: linear-gradient(135deg, #EEF4F0, #ecfdf5);
+    border-color: #C5D9CD;
   }
   .weight-stat-box.highlight b {
     color: var(--primary-dark);
@@ -264,7 +266,7 @@
 
   /* شريط التقدم نحو الوزن المستهدف */
   .goal-progress-card {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 12px 14px;
@@ -282,7 +284,7 @@
   }
   .goal-progress-pct {
     color: var(--primary-dark);
-    background: #ccfbf1;
+    background: #C5D9CD;
     padding: 2px 9px;
     border-radius: 999px;
     font-size: 0.74rem;
@@ -303,7 +305,7 @@
 
   /* منحنى الوزن البصري التفاعلي (SVG Smooth Curve) */
   .weight-chart-wrap {
-    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    background: linear-gradient(180deg, #FAF8F5 0%, #ffffff 100%);
     border: 1.5px solid #e2e8f0;
     border-radius: 16px;
     padding: 14px 12px 10px;
@@ -342,7 +344,7 @@
 
   /* نموذج إدخال الوزن الجديد */
   .log-weight-form {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1.5px solid #e2e8f0;
     border-radius: 16px;
     padding: 16px;
@@ -428,7 +430,7 @@
     text-align: center;
   }
   .streak-stat-box {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 13px 8px;
@@ -445,11 +447,11 @@
     font-weight: 700;
   }
   .streak-stat-box.highlight {
-    background: linear-gradient(135deg, #fff7ed, #ffedd5);
-    border-color: #fed7aa;
+    background: linear-gradient(135deg, #FAF4E6, #E5CE93);
+    border-color: #E5CE93;
   }
   .streak-stat-box.highlight b {
-    color: #c2410c;
+    color: #8F6B29;
   }
 
   /* تقويم سجل الالتزام */
@@ -489,7 +491,7 @@
     display: inline-block;
   }
   .legend-dot.golden { background: #eab308; }
-  .legend-dot.done { background: #f97316; }
+  .legend-dot.done { background: #C89F53; }
   .legend-dot.today { background: var(--primary); }
 
   .history-calendar-grid {
@@ -534,11 +536,11 @@
   }
   .cal-cell.is-today {
     border-color: var(--primary);
-    background: #f0fdfa;
+    background: #EEF4F0;
     box-shadow: 0 0 0 2px var(--primary-soft);
   }
   .cal-cell.is-done {
-    background: #fff7ed;
+    background: #FAF4E6;
     border-color: #fdba74;
   }
   .cal-cell.is-golden {
@@ -546,7 +548,7 @@
     border-color: #fde047;
   }
   .cal-cell.is-future {
-    background: #f8fafc;
+    background: #FAF8F5;
     opacity: 0.52;
     cursor: default;
   }
@@ -556,7 +558,7 @@
   }
 
   .day-detail-box {
-    background: #f8fafc;
+    background: #FAF8F5;
     border: 1.5px solid #cbd5e1;
     border-radius: 14px;
     padding: 14px 16px;
@@ -602,8 +604,8 @@
     color: #94a3b8;
   }
   .detail-task-pill.checked {
-    background: #f0fdfa;
-    border-color: #99f6e4;
+    background: #EEF4F0;
+    border-color: #C5D9CD;
     color: var(--primary-dark);
   }
 
@@ -643,12 +645,9 @@
 <body class="app has-bottom-nav">
 <header class="app-header">
   <div class="app-header__inner">
-    <a href="/" class="logo" aria-label="متوازي — الرئيسية">
-      <span class="logo__symbol" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/><path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/><circle cx="21" cy="9" r="2.5" fill="#0F766E"/><circle cx="25" cy="13" r="2.5" fill="#F97316"/></svg>
-      </span>
-      <span class="logo__text">متوازي</span>
-    </a>
+    <a href="/" class="logo" aria-label="مُتَوازِن — الرئيسية">
+        <span class="logo__text">مُتَوازِن</span>
+      </a>
     <nav class="app-header__actions" aria-label="روابط">
       <a href="/plan">جدولي</a>
       <a href="/account">حسابي</a>
@@ -779,7 +778,7 @@
           <div class="weight-chart-head">
             <span class="weight-chart-title">📈 منحنى تغيّر الوزن (كجم)</span>
             <div class="weight-chart-legend">
-              <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#0f766e;margin-left:4px;"></span>قراءاتك</span>
+              <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#0D3B26;margin-left:4px;"></span>قراءاتك</span>
               <span id="chartTargetLegend" style="display:none;"><span style="display:inline-block;width:10px;height:2px;background:#10b981;margin-left:4px;vertical-align:middle;"></span>الهدف</span>
             </div>
           </div>
@@ -808,9 +807,9 @@
         </div>
 
         <!-- رسالة قفل تسجيل الوزن الأسبوعي (7 أيام بعد الاعتماد) -->
-        <div id="weightLockedBox" class="hidden" style="background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:14px 16px; margin-bottom:18px;">
-          <div style="font-weight:800; color:#0f766e; font-size:0.93rem; margin-bottom:4px;">✓ تم اعتماد وتثبيت وزنك لهذا الأسبوع بنجاح</div>
-          <p id="weightNextDateText" style="margin:0; font-size:0.82rem; color:#115e59; line-height:1.55;">
+        <div id="weightLockedBox" class="hidden" style="background:#EEF4F0; border:1.5px solid #C5D9CD; border-radius:14px; padding:14px 16px; margin-bottom:18px;">
+          <div style="font-weight:800; color:#0D3B26; font-size:0.93rem; margin-bottom:4px;">✓ تم اعتماد وتثبيت وزنك لهذا الأسبوع بنجاح</div>
+          <p id="weightNextDateText" style="margin:0; font-size:0.82rem; color:#092B1B; line-height:1.55;">
             يتاح تسجيل قراءتك الأسبوعية القادمة بعد مرور 7 أيام لضمان قياس النزول الفعلي بدقة بعيداً عن تذبذب السوائل اليومي.
           </p>
         </div>
@@ -919,7 +918,7 @@
 
 <footer class="app-footer">
   <div class="app-footer__inner">
-    <span>© 2026 متوازي (motawazi.com)</span>
+    <span>© 2026 متوازن (motawazen.com)</span>
     <nav aria-label="روابط قانونية"><a href="/terms">الشروط والأحكام</a><a href="/privacy">سياسة الخصوصية</a></nav>
   </div>
 </footer>
@@ -1093,8 +1092,8 @@
     if (pts.length === 1) {
       var singleW = pts[0].weight;
       box.innerHTML =
-        '<div style="text-align:center; padding:18px 12px; background:#f0fdfa; border:1px dashed #99f6e4; border-radius:12px;">' +
-          '<div style="font-size:0.9rem; font-weight:800; color:#0f766e; margin-bottom:4px;">🚀 نقطة انطلاقك الموثقة: ' + singleW + ' كجم</div>' +
+        '<div style="text-align:center; padding:18px 12px; background:#EEF4F0; border:1px dashed #C5D9CD; border-radius:12px;">' +
+          '<div style="font-size:0.9rem; font-weight:800; color:#0D3B26; margin-bottom:4px;">🚀 نقطة انطلاقك الموثقة: ' + singleW + ' كجم</div>' +
           '<div style="font-size:0.8rem; color:#475569;">مع أول قراءة أسبوعية تسجلها، سيظهر منحنى نزولك البياني هنا تلقائياً!</div>' +
         '</div>';
       if (targetLeg) targetLeg.style.display = "none";
@@ -1162,7 +1161,7 @@
     coords.forEach(function (c, idx) {
       var isLatest = (idx === coords.length - 1);
       nodesHtml +=
-        '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + (isLatest ? 5.5 : 4.2) + '" fill="' + (isLatest ? '#f97316' : '#0f766e') + '" stroke="#ffffff" stroke-width="2"/>' +
+        '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + (isLatest ? 5.5 : 4.2) + '" fill="' + (isLatest ? '#C89F53' : '#0D3B26') + '" stroke="#ffffff" stroke-width="2"/>' +
         '<text x="' + c.x + '" y="' + (c.y - 10) + '" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">' + c.w + '</text>' +
         '<text x="' + c.x + '" y="' + (H - 10) + '" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="10.5" font-weight="700" fill="#64748b">' + c.lbl + '</text>';
     });
@@ -1171,14 +1170,14 @@
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="منحنى تغير الوزن">' +
         '<defs>' +
           '<linearGradient id="mtzWeightGrad" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#0f766e" stop-opacity="0.22"/>' +
-            '<stop offset="100%" stop-color="#0f766e" stop-opacity="0.0"/>' +
+            '<stop offset="0%" stop-color="#0D3B26" stop-opacity="0.22"/>' +
+            '<stop offset="100%" stop-color="#0D3B26" stop-opacity="0.0"/>' +
           '</linearGradient>' +
         '</defs>' +
         gridHtml +
         targetHtml +
         '<path d="' + dArea + '" fill="url(#mtzWeightGrad)"/>' +
-        '<path d="' + dLine + '" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="' + dLine + '" fill="none" stroke="#0D3B26" stroke-width="3" stroke-linecap="round"/>' +
         nodesHtml +
       '</svg>';
   }
@@ -1249,7 +1248,7 @@
         renderWeightsUI();
       })
       .catch(function (err) {
-        console.warn("[متوازي] قراءة سجل الوزن من فايربيس:", err);
+        console.warn("[متوازن] قراءة سجل الوزن من فايربيس:", err);
         renderWeightsUI();
       });
   }
@@ -1396,7 +1395,7 @@
     }).catch(function (err) {
       savingWeight = false;
       updateWeightBtnState();
-      console.warn("[متوازي] حفظ الوزن فشل:", err);
+      console.warn("[متوازن] حفظ الوزن فشل:", err);
       $("weightMsg").className = "msg err";
       $("weightMsg").textContent = "تعذّر حفظ الوزن حالياً، تأكد من الاتصال وحاول مجدداً.";
     });
@@ -1470,7 +1469,7 @@
         });
         renderHistoryUI(getRiyadhParts());
       }).catch(function(err) {
-        console.warn("[متوازي] قراءة سجل الالتزام من فايربيس:", err);
+        console.warn("[متوازن] قراءة سجل الالتزام من فايربيس:", err);
       });
 
     var btnCloseDet = $("btnCloseDetail");

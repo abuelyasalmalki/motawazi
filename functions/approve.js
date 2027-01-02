@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============================================================
-   متوازي · دالّة اعتماد جدول العميل بنقرة من بريد الأخصائي
+   متوازن · دالّة اعتماد جدول العميل بنقرة من بريد الأخصائي
    ============================================================
    GET  ⇒ تعرض بطاقة تأكيد سريعة (تحمي من الفتح التلقائي لبرامج البريد،
           وتسمح للأخصائي بتعديل هدف السعرات قبل الاعتماد إن رغب).
@@ -21,18 +21,18 @@ function renderPage(title, bodyHtml) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escHtml(title)} — متوازي</title>
+  <title>${escHtml(title)} — مُتَوازِن</title>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body { margin:0; padding:24px 16px; background:#f8fafc; font-family:'Tajawal',sans-serif; color:#0f172a; }
+    body { margin:0; padding:24px 16px; background:#FAF8F5; font-family:'Tajawal',sans-serif; color:#0f172a; }
     .card { max-width:480px; margin:24px auto; background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:26px 22px; box-shadow:0 8px 24px rgba(15,23,42,0.06); }
-    h1 { font-size:1.35rem; margin:0 0 10px; color:#0f766e; }
+    h1 { font-size:1.35rem; margin:0 0 10px; color:#0D3B26; }
     p { line-height:1.6; color:#475569; margin:0 0 14px; }
     label { display:block; font-weight:800; margin:14px 0 6px; font-size:0.92rem; }
     input[type="number"] { width:100%; box-sizing:border-box; padding:11px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:1.1rem; font-family:inherit; font-weight:800; direction:ltr; text-align:center; }
-    .btn { display:block; width:100%; box-sizing:border-box; text-align:center; background:#0f766e; color:#fff; border:none; border-radius:999px; padding:13px 20px; font-size:1rem; font-weight:800; font-family:inherit; cursor:pointer; text-decoration:none; margin-top:16px; }
+    .btn { display:block; width:100%; box-sizing:border-box; text-align:center; background:#0D3B26; color:#fff; border:none; border-radius:999px; padding:13px 20px; font-size:1rem; font-weight:800; font-family:inherit; cursor:pointer; text-decoration:none; margin-top:16px; }
     .btn-wa { background:#16a34a; margin-top:10px; }
-    .pill { display:inline-block; background:#f0fdfa; border:1px solid #99f6e4; color:#115e59; padding:4px 12px; border-radius:999px; font-size:0.84rem; font-weight:800; margin-bottom:12px; }
+    .pill { display:inline-block; background:#EEF4F0; border:1px solid #C5D9CD; color:#092B1B; padding:4px 12px; border-radius:999px; font-size:0.84rem; font-weight:800; margin-bottom:12px; }
   </style>
 </head>
 <body><div class="card">${bodyHtml}</div></body>
@@ -124,7 +124,7 @@ exports.approvePlan = onRequest(
 
       const waNotifyUrl = a.phone ? (() => {
         const base = toWhatsAppUrl(a.phone, a.country, a.name).split("?")[0];
-        const msg = "أهلاً " + (a.name || "بك") + " 🌟\nتمت مراجعة استمارتك واعتماد جدولك الغذائي والرياضي (هدية التحديث الجديد — الباقة الأساسية لمدة 30 يوماً) في منصة متوازي! يمكنك تصفحه والبدء الآن مباشرة من حسابك:\nhttps://motawazi.com/plan";
+        const msg = "أهلاً " + (a.name || "بك") + " 🌟\nتمت مراجعة استمارتك واعتماد جدولك الغذائي والرياضي (هدية التحديث الجديد — الباقة الأساسية لمدة 30 يوماً) في منصة متوازن! يمكنك تصفحه والبدء الآن مباشرة من حسابك:\nhttps://motawazen.com/plan";
         return base + "?text=" + encodeURIComponent(msg);
       })() : "";
 

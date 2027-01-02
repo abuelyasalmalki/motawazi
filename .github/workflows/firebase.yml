@@ -1,5 +1,5 @@
 # ============================================================
-# متوازي · اختبار ونشر Firebase (الدوال + قواعد Firestore)
+# مُتَوازِن · اختبار ونشر Firebase (الدوال + قواعد Firestore)
 # ============================================================
 # - كل push يمسّ الدوال أو القواعد ⇒ الاختبارات (منطق الدفع والتغذية،
 #   وقواعد Firestore على المحاكي).
@@ -123,10 +123,10 @@ jobs:
         env:
           PROJECT: ${{ vars.FIREBASE_PROJECT_ID || 'motawazi-prod' }}
           PAYMENT_READY: ${{ steps.moyasar.outputs.payment_ready }}
-          SITE_ORIGIN_VAL: ${{ vars.SITE_ORIGIN || 'https://motawazi.com' }}
+          SITE_ORIGIN_VAL: ${{ vars.SITE_ORIGIN || 'https://motawazen.com' }}
           NOTIFY_EMAIL_VAL: ${{ vars.NOTIFY_EMAIL || 'abuelyasalmalki@gmail.com' }}
           RESEND_API_KEY_VAL: ${{ secrets.RESEND_API_KEY }}
-          RESEND_FROM_VAL: ${{ vars.RESEND_FROM || 'متوازي <onboarding@resend.dev>' }}
+          RESEND_FROM_VAL: ${{ vars.RESEND_FROM || 'مُتَوازِن <onboarding@resend.dev>' }}
         run: |
           cat <<EOF > functions/.env
           SITE_ORIGIN="${SITE_ORIGIN_VAL}"

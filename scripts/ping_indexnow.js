@@ -2,11 +2,11 @@
 "use strict";
 
 /* ============================================================================
-   متوازي · التبليغ الفوري للأرشفة عبر بروتوكول IndexNow
+   متوازن · التبليغ الفوري للأرشفة عبر بروتوكول IndexNow
    ============================================================================
    يرسل جميع روابط dist/sitemap.xml في طلب واحد إلى api.indexnow.org
    ليتم إشعار Bing (المحرّك المغذّي لبحث ChatGPT) وYandex وSeznam وNaver فوراً.
-   الاستخدام بعد نشر الموقع على motawazi.com:
+   الاستخدام بعد نشر الموقع على motawazen.com:
      node scripts/ping_indexnow.js
    ============================================================================ */
 
@@ -14,7 +14,7 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 
-const HOST = "motawazi.com";
+const HOST = "motawazen.com";
 const KEY = "e7a4c9f12b8d46309a51c7e3b208f4d6";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP_PATH = path.resolve(__dirname, "..", "dist", "sitemap.xml");

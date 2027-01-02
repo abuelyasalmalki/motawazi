@@ -2,7 +2,7 @@
 "use strict";
 
 /* ============================================================================
-   متوازي · مولّد الأرشفة البرمجية (Programmatic SEO Generator)
+   متوازن · مولّد الأرشفة البرمجية (Programmatic SEO Generator)
    ============================================================================
    يُستدعى تلقائياً من build_site.sh بعد نسخ الملفات الأساسية إلى dist/ ليولّد:
    1. الصفحة الأم التفاعلية: dist/calories.html  ──► /calories
@@ -133,7 +133,7 @@ const SEO_CATEGORIES = [
     title: "سعرات الأكلات الشعبية السعودية في الدايت",
     shortTitle: "الأكلات الشعبية السعودية",
     icon: "🇸🇦",
-    metaTitle: "جدول سعرات الأكلات الشعبية السعودية للدايت (كبسة، معصوب، عريكة، جريش، فول) — متوازي",
+    metaTitle: "جدول سعرات الأكلات الشعبية السعودية للدايت (كبسة، معصوب، عريكة، جريش، فول) — متوازن",
     metaDesc: "دليل السعرات الحرارية والماكروز للأكلات الشعبية والتراثية السعودية من كل المناطق بحصص موزونة بالميزان والمقاييس المنزلية لنزول الوزن بدون حرمان.",
     intro: "لا تحتاج تحرم نفسك من أكلات ديرتك عشان ينزل وزنك. هذا الدليل يوضّح السعرات الحرارية والبروتين والحصة الموزونة لأشهر الأكلات الشعبية والتراثية السعودية من نجد والحجاز والجنوب والشرقية والشمال.",
     filter: (m) => isSaudiTraditional(m)
@@ -143,7 +143,7 @@ const SEO_CATEGORIES = [
     title: "سعرات أكلات المطاعم والبوفيهات والكافيهات في السعودية",
     shortTitle: "المطاعم والكافيهات والبوفيه",
     icon: "🍽️",
-    metaTitle: "سعرات أكلات المطاعم والبوفيهات والكافيهات للدايت في السعودية — متوازي",
+    metaTitle: "سعرات أكلات المطاعم والبوفيهات والكافيهات للدايت في السعودية — متوازن",
     metaDesc: "تعرف على السعرات الحرارية ونصائح الطلب الذكي من المطاعم، الشواية، البخاري، البوفيهات، الكافيهات، والبقالة أثناء الدايت ونزول الوزن.",
     intro: "طلعة المطعم أو فطور الدوام أو قهوة العصر ما تخرب دايتك إذا عرفت تطلب بذكاء. استعرض خيارات المطاعم والكافيهات والبوفيهات المحسوبة بالسعرات والبروتين مع نصائح الطلب الذكي.",
     filter: (m) => isDiningOut(m)
@@ -153,7 +153,7 @@ const SEO_CATEGORIES = [
     title: "وجبات دايت عالية البروتين للشبع وحماية العضل",
     shortTitle: "وجبات عالية البروتين",
     icon: "🥩",
-    metaTitle: "وجبات دايت عالية البروتين محسوبة السعرات والماكروز — متوازي",
+    metaTitle: "وجبات دايت عالية البروتين محسوبة السعرات والماكروز — متوازن",
     metaDesc: "قائمة وجبات فطور وغداء وعشاء عالية البروتين من أكل البيت والمطاعم لزيادة الشبع وحماية الكتلة العضلية أثناء نزول الوزن.",
     intro: "البروتين الكافي هو سر الشبع الطويل وحماية عضلاتك أثناء حرق الدهون. اخترنا لك هنا أعلى الوجبات غنىً بالبروتين بمقادير واضحة وسهلة التطبيق.",
     filter: (m) => (m.tags || []).includes("عالي_البروتين") || (m.macros && m.macros.protein >= 28)
@@ -163,7 +163,7 @@ const SEO_CATEGORIES = [
     title: "سعرات وجبات الفطور الصحي والشعبي للدايت",
     shortTitle: "وجبات الفطور",
     icon: "🍳",
-    metaTitle: "سعرات فطور الدايت السعودي والشعبي والسريع (90 وجبة محسوبة) — متوازي",
+    metaTitle: "سعرات فطور الدايت السعودي والشعبي والسريع (90 وجبة محسوبة) — متوازن",
     metaDesc: "جدول سعرات وجبات الفطور لنزول الوزن: شكشوكة، فول، تميس، بيض، شوفان، ساندويشات الدوام، وفطور البوفيه بحصص موزونة.",
     intro: "فطور مشبع وموزون يضبط شهيتك طول اليوم. تصفّح خيارات الفطور الشعبي والمنزلي وفطور الدوام السريع بالسعرات والماكروز الدقيقة.",
     filter: (m) => m.category === "breakfast"
@@ -173,7 +173,7 @@ const SEO_CATEGORIES = [
     title: "سعرات وجبات الغداء للدايت (كبسات، مشاوي، إيدامات، وبحري)",
     shortTitle: "وجبات الغداء",
     icon: "🍗",
-    metaTitle: "سعرات وجبات الغداء للدايت: كبسة، رز بخاري، مشاوي، وأكل البيت — متوازي",
+    metaTitle: "سعرات وجبات الغداء للدايت: كبسة، رز بخاري، مشاوي، وأكل البيت — متوازن",
     metaDesc: "كم سعرة في غداء الدايت؟ دليل شامل لـ 120 وجبة غداء مشبعة من الكبسات، الإيدامات، المشاوي، والأسماك بحصص الميزان والكوب.",
     intro: "وجبة الغداء هي عمود اليوم في البيت السعودي. اكتشف كيف تاكل الكبسة والمضغوط والإيدامات والمشاوي بحصص ذكية تحافظ على عجز السعرات.",
     filter: (m) => m.category === "lunch"
@@ -183,7 +183,7 @@ const SEO_CATEGORIES = [
     title: "سعرات العشاء الخفيف والسناكات وحلى القهوة السعودية",
     shortTitle: "العشاء والسناكات والقهوة",
     icon: "☕",
-    metaTitle: "سعرات العشاء الخفيف للدايت وسناكات القهوة السعودية والكافيهات — متوازي",
+    metaTitle: "سعرات العشاء الخفيف للدايت وسناكات القهوة السعودية والكافيهات — متوازن",
     metaDesc: "خيارات عشاء خفيف ومشبع للنوم المريح + سناكات وحلى القهوة السعودية والبقالة والكافيهات بسعرات محسوبة لنزول الوزن.",
     intro: "عشاء خفيف يريح معدتك قبل النوم، وسناكات موزونة مع فنجان القهوة السعودية تمنع نوبات الجوع والحرمان آخر الليل.",
     filter: (m) => m.category === "dinner" || m.category === "snack"
@@ -193,19 +193,19 @@ const SEO_CATEGORIES = [
 /* الأنماط المشتركة لصفحات دليل السعرات */
 const SHARED_STYLES = `
   :root {
-    --primary: #0f766e;
-    --primary-dark: #115e59;
-    --primary-soft: #f0fdfa;
-    --primary-border: #99f6e4;
-    --accent: #f97316;
-    --accent-soft: #fff7ed;
-    --accent-border: #fed7aa;
+    --primary: #0D3B26;
+    --primary-dark: #092B1B;
+    --primary-soft: #EEF4F0;
+    --primary-border: #C5D9CD;
+    --accent: #C89F53;
+    --accent-soft: #FAF4E6;
+    --accent-border: #E5CE93;
     --text-dark: #0f172a;
     --text-muted: #64748b;
     --border: #e2e8f0;
   }
   body.cal-guide-body {
-    background: #f8fafc;
+    background: #FAF8F5;
     font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
     color: var(--text-dark);
     margin: 0;
@@ -234,9 +234,9 @@ const SHARED_STYLES = `
   }
   .cal-hero {
     background:
-      radial-gradient(circle at 85% 15%, rgba(15, 118, 110, 0.08) 0%, transparent 45%),
-      radial-gradient(circle at 12% 85%, rgba(249, 115, 22, 0.08) 0%, transparent 45%),
-      linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
+      radial-gradient(circle at 85% 15%, rgba(13, 59, 38, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 12% 85%, rgba(200, 159, 83, 0.08) 0%, transparent 45%),
+      linear-gradient(180deg, #EEF4F0 0%, #FAF8F5 100%);
     border-bottom: 1px solid var(--border);
     padding: 36px 16px 28px;
     text-align: center;
@@ -315,7 +315,7 @@ const SHARED_STYLES = `
   .meal-seo-card:hover {
     transform: translateY(-2px);
     border-color: var(--primary-border);
-    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.07);
+    box-shadow: 0 8px 20px rgba(13, 59, 38, 0.07);
   }
   .meal-seo-card__top {
     display: flex;
@@ -336,7 +336,7 @@ const SHARED_STYLES = `
   .meal-seo-card__kcal {
     font-size: 0.88rem;
     font-weight: 900;
-    color: #c2410c;
+    color: #8F6B29;
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
     padding: 3px 10px;
@@ -366,12 +366,12 @@ const SHARED_STYLES = `
     padding-top: 10px;
   }
   .meal-seo-card__macros span {
-    background: #f8fafc;
+    background: #FAF8F5;
     padding: 3px 8px;
     border-radius: 6px;
   }
   .cta-parallel-banner {
-    background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #0D3B26 100%);
     color: #ffffff;
     border-radius: 20px;
     padding: 24px 20px;
@@ -409,7 +409,7 @@ const SHARED_STYLES = `
     font-weight: 900;
     font-size: 0.95rem;
   }
-  .btn-cta-orange:hover { background: #ea580c; }
+  .btn-cta-orange:hover { background: #8F6B29; }
   .btn-cta-ghost {
     display: inline-flex;
     align-items: center;
@@ -439,16 +439,8 @@ function renderHeaderHtml() {
   return `
   <header class="app-header">
     <div class="app-header__inner">
-      <a href="/" class="logo" aria-label="متوازي — الرئيسية">
-        <span class="logo__symbol" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-            <path d="M7 23C7 15.268 13.268 9 21 9" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M11 27C11 19.268 17.268 13 25 13" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="21" cy="9" r="2.5" fill="#0F766E"/>
-            <circle cx="25" cy="13" r="2.5" fill="#F97316"/>
-          </svg>
-        </span>
-        <span class="logo__text">متوازي</span>
+      <a href="/" class="logo" aria-label="مُتَوازِن — الرئيسية">
+        <span class="logo__text">مُتَوازِن</span>
       </a>
       <nav class="app-header__actions" aria-label="روابط سريعة">
         <a href="/calories">دليل السعرات</a>
@@ -462,17 +454,17 @@ function renderHeaderHtml() {
 function renderFooterLinksHtml() {
   return `
   <div style="text-align:center; margin-top:26px; padding-top:18px; border-top:1px solid #e2e8f0; font-size:0.84rem; color:#64748b;">
-    <a href="/" style="color:#0f766e; font-weight:800; text-decoration:none;">الرئيسية</a> ·
-    <a href="/guides" style="color:#0f766e; font-weight:800; text-decoration:none;">أدلة نزول الوزن</a> ·
-    <a href="/calories" style="color:#0f766e; font-weight:800; text-decoration:none;">دليل سعرات الأكلات (${allMeals.length} وجبة)</a> ·
-    <a href="/calculator" style="color:#0f766e; font-weight:800; text-decoration:none;">حاسبة السعرات</a> ·
-    <a href="/bmi" style="color:#0f766e; font-weight:800; text-decoration:none;">حاسبة الوزن المثالي (BMI)</a> ·
-    <a href="/stories" style="color:#0f766e; font-weight:800; text-decoration:none;">قصص النجاح</a> ·
-    <a href="/start" style="color:#0f766e; font-weight:800; text-decoration:none;">ابدأ الاستمارة الصحية</a> ·
+    <a href="/" style="color:#0D3B26; font-weight:800; text-decoration:none;">الرئيسية</a> ·
+    <a href="/guides" style="color:#0D3B26; font-weight:800; text-decoration:none;">أدلة نزول الوزن</a> ·
+    <a href="/calories" style="color:#0D3B26; font-weight:800; text-decoration:none;">دليل سعرات الأكلات (${allMeals.length} وجبة)</a> ·
+    <a href="/calculator" style="color:#0D3B26; font-weight:800; text-decoration:none;">حاسبة السعرات</a> ·
+    <a href="/bmi" style="color:#0D3B26; font-weight:800; text-decoration:none;">حاسبة الوزن المثالي (BMI)</a> ·
+    <a href="/stories" style="color:#0D3B26; font-weight:800; text-decoration:none;">قصص النجاح</a> ·
+    <a href="/start" style="color:#0D3B26; font-weight:800; text-decoration:none;">ابدأ الاستمارة الصحية</a> ·
     <a href="/terms" style="color:#64748b; text-decoration:none;">الشروط</a> ·
     <a href="/privacy" style="color:#64748b; text-decoration:none;">الخصوصية</a> ·
-    <a href="https://www.instagram.com/motawazicom" target="_blank" rel="me noopener noreferrer" style="color:#64748b; text-decoration:none;">إنستقرام</a> ·
-    <a href="https://www.tiktok.com/@motawazi.com" target="_blank" rel="me noopener noreferrer" style="color:#64748b; text-decoration:none;">تيك توك</a>
+    <a href="https://www.instagram.com/motawazin" target="_blank" rel="me noopener noreferrer" style="color:#64748b; text-decoration:none;">إنستقرام</a> ·
+    <a href="https://www.tiktok.com/@motawazen" target="_blank" rel="me noopener noreferrer" style="color:#64748b; text-decoration:none;">تيك توك</a>
   </div>`;
 }
 
@@ -511,28 +503,30 @@ function renderHeadCommon({ title, desc, canonical, jsonLd, extraCss }) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#0D3B26">
   <link rel="canonical" href="${esc(canonical)}">
   <link rel="manifest" href="/manifest.json">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ar_SA">
-  <meta property="og:site_name" content="متوازي">
+  <meta property="og:site_name" content="مُتَوازِن">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
-  <meta property="og:image" content="https://motawazi.com/og-image.jpg">
+  <meta property="og:image" content="https://motawazen.com/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
-  <meta name="twitter:image" content="https://motawazi.com/og-image.jpg">
+  <meta name="twitter:image" content="https://motawazen.com/og-image.jpg">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=20261126d">
+  <link rel="stylesheet" href="/style.css?v=20270102a">
   <style>${SHARED_STYLES}${extraCss || ""}</style>
 </head>`;
 }
@@ -541,8 +535,8 @@ function renderHeadCommon({ title, desc, canonical, jsonLd, extraCss }) {
    1. توليد الصفحة الأم: /calories (dist/calories.html)
    ============================================================================ */
 function buildHubPage() {
-  const canonical = "https://motawazi.com/calories";
-  const title = `دليل السعرات الحرارية للأكلات السعودية والمطاعم (${allMeals.length} وجبة للدايت) — متوازي`;
+  const canonical = "https://motawazen.com/calories";
+  const title = `دليل السعرات الحرارية للأكلات السعودية والمطاعم (${allMeals.length} وجبة للدايت) — متوازن`;
   const desc = `ابحث في جدول السعرات الحرارية لـ ${allMeals.length} أكلة سعودية وشعبية ومطاعم وكافيهات مع وزن الميزان والحصة المنزلية والبروتين والكارب والدهون لنزول الوزن بدون حرمان.`;
 
   const jsonLd = {
@@ -551,7 +545,7 @@ function buildHubPage() {
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "متوازي", "item": "https://motawazi.com/" },
+          { "@type": "ListItem", "position": 1, "name": "متوازن", "item": "https://motawazen.com/" },
           { "@type": "ListItem", "position": 2, "name": "دليل السعرات الحرارية للأكلات", "item": canonical }
         ]
       },
@@ -562,7 +556,7 @@ function buildHubPage() {
         "name": title,
         "description": desc,
         "inLanguage": "ar-SA",
-        "isPartOf": { "@id": "https://motawazi.com/#website" }
+        "isPartOf": { "@id": "https://motawazen.com/#website" }
       }
     ]
   };
@@ -583,7 +577,7 @@ function buildHubPage() {
       font-size: 1rem;
       font-weight: 700;
       background: #ffffff;
-      box-shadow: 0 4px 16px rgba(15, 118, 110, 0.08);
+      box-shadow: 0 4px 16px rgba(13, 59, 38, 0.08);
     }
     .hub-search-input:focus {
       outline: none;
@@ -610,7 +604,7 @@ function buildHubPage() {
 <body class="cal-guide-body">
   ${renderHeaderHtml()}
   <section class="cal-hero">
-    <div class="cal-pill-badge">🍱 موسوعة متوازي الغذائية · ${allMeals.length} وجبة محسوبة بالميزان والحصة المنزلية</div>
+    <div class="cal-pill-badge">🍱 موسوعة متوازن الغذائية · ${allMeals.length} وجبة محسوبة بالميزان والحصة المنزلية</div>
     <h1>دليل السعرات الحرارية للأكلات السعودية والمطاعم</h1>
     <p>اعرف سعرات وبروتين أكلات بيتك، الأكلات الشعبية، وخيارات المطاعم والكافيهات — وتعلّم كيف تاكلها بحصة موزونة بدون حرمان.</p>
     <div class="hub-search-box">
@@ -689,7 +683,7 @@ function buildCategoryPages() {
 
   SEO_CATEGORIES.forEach((cat) => {
     const items = allMeals.filter(cat.filter);
-    const canonical = `https://motawazi.com/calories/category/${cat.slug}`;
+    const canonical = `https://motawazen.com/calories/category/${cat.slug}`;
 
     const jsonLd = {
       "@context": "https://schema.org",
@@ -697,8 +691,8 @@ function buildCategoryPages() {
         {
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "متوازي", "item": "https://motawazi.com/" },
-            { "@type": "ListItem", "position": 2, "name": "دليل السعرات الحرارية", "item": "https://motawazi.com/calories" },
+            { "@type": "ListItem", "position": 1, "name": "متوازن", "item": "https://motawazen.com/" },
+            { "@type": "ListItem", "position": 2, "name": "دليل السعرات الحرارية", "item": "https://motawazen.com/calories" },
             { "@type": "ListItem", "position": 3, "name": cat.shortTitle, "item": canonical }
           ]
         },
@@ -709,7 +703,7 @@ function buildCategoryPages() {
           "itemListElement": items.slice(0, 30).map((m, idx) => ({
             "@type": "ListItem",
             "position": idx + 1,
-            "url": `https://motawazi.com/calories/${m.slug}`,
+            "url": `https://motawazen.com/calories/${m.slug}`,
             "name": `${m.name} (${m.baseCalories} سعرة حرارية)`
           }))
         }
@@ -740,7 +734,7 @@ function buildCategoryPages() {
 
   <main class="cal-wrap">
     <nav class="cal-breadcrumbs" aria-label="مسار الصفحة">
-      <a href="/">متوازي</a> <span>←</span>
+      <a href="/">متوازن</a> <span>←</span>
       <a href="/calories">دليل السعرات</a> <span>←</span>
       <span>${esc(cat.shortTitle)}</span>
     </nav>
@@ -794,7 +788,7 @@ function buildIndividualMealPages() {
       border-radius: 22px;
       padding: 24px;
       margin-top: 10px;
-      box-shadow: 0 10px 28px rgba(15, 118, 110, 0.06);
+      box-shadow: 0 10px 28px rgba(13, 59, 38, 0.06);
     }
     .meal-detail-top {
       display: flex;
@@ -827,7 +821,7 @@ function buildIndividualMealPages() {
       max-width: 620px;
     }
     .kcal-big-badge {
-      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      background: linear-gradient(135deg, #FAF4E6 0%, #E5CE93 100%);
       border: 1.5px solid #fdba74;
       border-radius: 18px;
       padding: 14px 20px;
@@ -838,13 +832,13 @@ function buildIndividualMealPages() {
       display: block;
       font-size: 2.1rem;
       font-weight: 900;
-      color: #c2410c;
+      color: #8F6B29;
       line-height: 1.05;
     }
     .kcal-big-badge__lbl {
       font-size: 0.8rem;
       font-weight: 800;
-      color: #9a3412;
+      color: #6E511D;
     }
     .detail-macros-row {
       display: grid;
@@ -853,7 +847,7 @@ function buildIndividualMealPages() {
       margin-bottom: 20px;
     }
     .detail-macro-pill {
-      background: #f8fafc;
+      background: #FAF8F5;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 10px;
@@ -882,7 +876,7 @@ function buildIndividualMealPages() {
       .meal-detail-title { font-size: 1.35rem; }
     }
     .detail-subbox {
-      background: #f8fafc;
+      background: #FAF8F5;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px 18px;
@@ -965,7 +959,7 @@ function buildIndividualMealPages() {
     }
     /* شريط ضبط الحصة التفاعلي ومطابقة الجسم */
     .portion-scaler-bar {
-      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+      background: linear-gradient(135deg, #EEF4F0 0%, #ffffff 100%);
       border: 1.5px solid var(--primary-border);
       border-radius: 16px;
       padding: 14px 16px;
@@ -1024,8 +1018,8 @@ function buildIndividualMealPages() {
     }
     .portion-btn--fit {
       border-color: #fdba74;
-      background: #fff7ed;
-      color: #c2410c;
+      background: #FAF4E6;
+      color: #8F6B29;
     }
     .portion-btn--fit.is-active {
       background: var(--accent);
@@ -1120,7 +1114,7 @@ function buildIndividualMealPages() {
       cursor: pointer;
       text-decoration: none;
     }
-    .bf-upsell-btn:hover { background: #ea580c; }
+    .bf-upsell-btn:hover { background: #8F6B29; }
     .weight-scaled-val {
       font-weight: 800;
       color: var(--primary-dark);
@@ -1137,9 +1131,9 @@ function buildIndividualMealPages() {
   allMeals.forEach((meal) => {
     const cm = CAT_META[meal.category] || CAT_META.lunch;
     const dining = isDiningOut(meal);
-    const canonical = `https://motawazi.com/calories/${meal.slug}`;
+    const canonical = `https://motawazen.com/calories/${meal.slug}`;
 
-    const title = `سعرات ${meal.name} (${meal.baseCalories} سعرة) والماكروز للدايت — متوازي`;
+    const title = `سعرات ${meal.name} (${meal.baseCalories} سعرة) والماكروز للدايت — متوازن`;
     const desc = `كم سعرة حرارية في ${meal.name}؟ تحتوي الحصة الموزونة (${meal.portion}) على ${meal.baseCalories} سعرة، ${meal.macros.protein} جم بروتين، ${meal.macros.carbs} جم كارب، و${meal.macros.fat} جم دهون.`;
 
     const stepsTitle = dining
@@ -1190,8 +1184,8 @@ function buildIndividualMealPages() {
         {
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "متوازي", "item": "https://motawazi.com/" },
-            { "@type": "ListItem", "position": 2, "name": "دليل السعرات الحرارية", "item": "https://motawazi.com/calories" },
+            { "@type": "ListItem", "position": 1, "name": "متوازن", "item": "https://motawazen.com/" },
+            { "@type": "ListItem", "position": 2, "name": "دليل السعرات الحرارية", "item": "https://motawazen.com/calories" },
             { "@type": "ListItem", "position": 3, "name": meal.name, "item": canonical }
           ]
         },
@@ -1235,7 +1229,7 @@ function buildIndividualMealPages() {
     const relatedHtml = related.map(renderMealCardHtml).join("\n");
 
     const waText =
-      `🍽️ سعرات ${meal.name} في دليل متوازي:\n` +
+      `🍽️ سعرات ${meal.name} في دليل متوازن:\n` +
       `🔥 السعرات: ${meal.baseCalories} سعرة (${meal.portion})\n` +
       `🥩 بروتين: ${meal.macros.protein} جم | 🌾 كارب: ${meal.macros.carbs} جم | 🥑 دهون: ${meal.macros.fat} جم\n\n` +
       `التفاصيل والمقادير هنا:\n${canonical}`;
@@ -1247,7 +1241,7 @@ function buildIndividualMealPages() {
 
   <main class="cal-wrap">
     <nav class="cal-breadcrumbs" aria-label="مسار الصفحة">
-      <a href="/">متوازي</a> <span>←</span>
+      <a href="/">متوازن</a> <span>←</span>
       <a href="/calories">دليل السعرات</a> <span>←</span>
       <span>${esc(meal.name)}</span>
     </nav>
@@ -1303,9 +1297,9 @@ function buildIndividualMealPages() {
         </div>
 
         <!-- شريط الترحيب التلقائي لمن سبق له حساب سعراته في الموقع -->
-        <div id="savedCalcQuickBar" style="display:none; margin-top:10px; padding:9px 12px; background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; font-size:0.84rem; font-weight:700; color:#9a3412; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <div id="savedCalcQuickBar" style="display:none; margin-top:10px; padding:9px 12px; background:#FAF4E6; border:1px solid #E5CE93; border-radius:10px; font-size:0.84rem; font-weight:700; color:#6E511D; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <span id="savedCalcQuickText"></span>
-          <button type="button" id="btnApplySavedCalc" style="background:#f97316; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-family:inherit; font-size:0.8rem; font-weight:800; cursor:pointer;">اضبط المقادير على سعراتي ⚡</button>
+          <button type="button" id="btnApplySavedCalc" style="background:#C89F53; color:#0D3B26; border:none; border-radius:8px; padding:6px 12px; font-family:inherit; font-size:0.8rem; font-weight:800; cursor:pointer;">اضبط المقادير على سعراتي ⚡</button>
         </div>
 
         <!-- درج إدخال بيانات الجسم لضبط الحصة تلقائياً -->
@@ -1345,14 +1339,14 @@ function buildIndividualMealPages() {
           <div id="bfErr" style="color:#dc2626; font-size:0.8rem; font-weight:700; margin-top:6px;"></div>
         </div>
 
-        <!-- نتيجة التخصيص + جسر البيع الذكي لاشتراك متوازي -->
+        <!-- نتيجة التخصيص + جسر البيع الذكي لاشتراك متوازن -->
         <div class="bf-result-banner" id="bfResultBanner"></div>
       </section>
 
       <div class="detail-two-cols">
         <section class="detail-subbox" aria-labelledby="portion-h">
           <h2 id="portion-h">⚖️ الحصة الموزونة (بالميزان والمقياس المنزلي)</h2>
-          <p id="portionSummaryLine" data-base-portion="${esc(meal.portion)}" style="margin:0 0 10px; font-size:0.88rem; color:#0f766e; font-weight:800;">الحصة الكاملة: ${esc(meal.portion)}</p>
+          <p id="portionSummaryLine" data-base-portion="${esc(meal.portion)}" style="margin:0 0 10px; font-size:0.88rem; color:#0D3B26; font-weight:800;">الحصة الكاملة: ${esc(meal.portion)}</p>
           ${weightsRowsHtml ? `
           <table class="weights-table">
             <thead>
@@ -1376,7 +1370,7 @@ function buildIndividualMealPages() {
       </div>
     </article>
 
-    <!-- جسر التحويل الذكي لمتوازي -->
+    <!-- جسر التحويل الذكي لمتوازن -->
     <section class="cta-parallel-banner" aria-labelledby="meal-cta-h">
       <h2 id="meal-cta-h">🚀 أول 3 كيلو علينا مجاناً.. تاكل فيها «${esc(meal.name)}» بدون حرمان!</h2>
       <p>ابدأ اليوم <strong>مجاناً في باقة الانطلاقة</strong> (أول 3 كجم أو 14 يوماً للأصحاء بدون بطاقة بنكية): تفتح جدولك اليومي الكامل مع <strong>زر «بدّل»</strong> ومسار تمارين آمن لمفاصلك، مع إشراف الأخصائي وقروب التحفيز في باقات المتابعة.</p>
@@ -1543,7 +1537,7 @@ function buildIndividualMealPages() {
         banner.classList.add("is-visible");
         banner.innerHTML =
           '<div>✅ <strong>ضبطنا مقادير «' + mealName + '» على مقاس جسمك!</strong></div>' +
-          '<div style="color:#cbd5e1; margin-top:4px;">احتياجك اليومي التقريبي لنزول الوزن هو <strong style="color:#5eead4;">' + dailyKcal.toLocaleString("en-US") + ' سعرة</strong>، وحصتك المناسبة لـ (' + mealCatAr + ') هي نحو <strong style="color:#fdba74;">' + actualScaledKcal + ' سعرة</strong> — حدّثنا أوزان الميزان في الجدول أدناه تلقائياً!</div>' +
+          '<div style="color:#cbd5e1; margin-top:4px;">احتياجك اليومي التقريبي لنزول الوزن هو <strong style="color:#C5D9CD;">' + dailyKcal.toLocaleString("en-US") + ' سعرة</strong>، وحصتك المناسبة لـ (' + mealCatAr + ') هي نحو <strong style="color:#fdba74;">' + actualScaledKcal + ' سعرة</strong> — حدّثنا أوزان الميزان في الجدول أدناه تلقائياً!</div>' +
           '<button type="button" class="bf-upsell-btn" id="btnFitToIntake">' +
             '<span>🚀 ابدأ جدول يومك كامل مجاناً (أول 3 كجم علينا) على ' + dailyKcal.toLocaleString("en-US") + ' سعرة</span>' +
             '<span>←</span>' +
@@ -1673,7 +1667,7 @@ function buildGuidesPages() {
     .guide-index-card:hover {
       transform: translateY(-2px);
       border-color: var(--primary);
-      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.08);
+      box-shadow: 0 10px 24px rgba(13, 59, 38, 0.08);
     }
     .guide-index-card h2 {
       font-size: 1.15rem;
@@ -1747,7 +1741,7 @@ function buildGuidesPages() {
       border-bottom: 1px solid #f1f5f9;
     }
     .guide-table th {
-      background: #f0fdfa;
+      background: #EEF4F0;
       color: var(--primary-dark);
       font-weight: 900;
       font-size: 0.82rem;
@@ -1756,8 +1750,8 @@ function buildGuidesPages() {
   `;
 
   /* 1. صفحة فهرس الأدلة /guides */
-  const hubCanonical = "https://motawazi.com/guides";
-  const hubTitle = "أدلة متوازي العلمية لنزول الوزن والدايت في السعودية — متوازي";
+  const hubCanonical = "https://motawazen.com/guides";
+  const hubTitle = "أدلة متوازن العلمية لنزول الوزن والدايت في السعودية — متوازن";
   const hubDesc = "أدلة عملية وعلمية لنزول الوزن بدون حرمان: جدول دايت سعودي من أكل البيت، حل ثبات الوزن، دليل أكل المطاعم والبوفيهات، وتمارين الأوزان العالية الآمنة للركب.";
 
   const hubJsonLd = {
@@ -1766,7 +1760,7 @@ function buildGuidesPages() {
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "متوازي", "item": "https://motawazi.com/" },
+          { "@type": "ListItem", "position": 1, "name": "متوازن", "item": "https://motawazen.com/" },
           { "@type": "ListItem", "position": 2, "name": "أدلة نزول الوزن", "item": hubCanonical }
         ]
       },
@@ -1797,7 +1791,7 @@ function buildGuidesPages() {
 <body class="cal-guide-body">
   ${renderHeaderHtml()}
   <section class="cal-hero">
-    <div class="cal-pill-badge">📖 مكتبة متوازي المعرفية · علم مبسّط وواقعي</div>
+    <div class="cal-pill-badge">📖 مكتبة متوازن المعرفية · علم مبسّط وواقعي</div>
     <h1>أدلة نزول الوزن والدايت بدون حرمان</h1>
     <p>خلاصة علمية وعملية مكتوبة لواقع حياتنا في السعودية والخليج — من سفرة البيت وفطور الدوام إلى كسر ثبات الوزن وحماية المفاصل.</p>
   </section>
@@ -1823,14 +1817,14 @@ function buildGuidesPages() {
 
   /* 2. صفحات الأدلة الـ 4 المستقلة */
   GUIDES.forEach((g) => {
-    const canonical = `https://motawazi.com/guides/${g.slug}`;
+    const canonical = `https://motawazen.com/guides/${g.slug}`;
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "متوازي", "item": "https://motawazi.com/" },
+            { "@type": "ListItem", "position": 1, "name": "متوازن", "item": "https://motawazen.com/" },
             { "@type": "ListItem", "position": 2, "name": "أدلة نزول الوزن", "item": hubCanonical },
             { "@type": "ListItem", "position": 3, "name": g.title, "item": canonical }
           ]
@@ -1843,9 +1837,9 @@ function buildGuidesPages() {
           "datePublished": TODAY,
           "dateModified": TODAY,
           "mainEntityOfPage": canonical,
-          "image": "https://motawazi.com/og-image.jpg",
-          "author": { "@id": "https://motawazi.com/#organization" },
-          "publisher": { "@id": "https://motawazi.com/#organization" }
+          "image": "https://motawazen.com/og-image.jpg",
+          "author": { "@id": "https://motawazen.com/#organization" },
+          "publisher": { "@id": "https://motawazen.com/#organization" }
         },
         {
           "@type": "FAQPage",
@@ -1880,7 +1874,7 @@ function buildGuidesPages() {
   ${renderHeaderHtml()}
   <main class="cal-wrap">
     <nav class="cal-breadcrumbs" aria-label="مسار الصفحة">
-      <a href="/">متوازي</a> <span>←</span>
+      <a href="/">متوازن</a> <span>←</span>
       <a href="/guides">أدلة نزول الوزن</a> <span>←</span>
       <span>${esc(g.title)}</span>
     </nav>
@@ -1888,7 +1882,7 @@ function buildGuidesPages() {
     <article class="guide-article-card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
         <span class="cal-pill-badge" style="margin:0;">${esc(g.badge)}</span>
-        <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">⏱️ ${esc(g.readTime)} · مراجعة فريق متوازي</span>
+        <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">⏱️ ${esc(g.readTime)} · مراجعة فريق متوازن</span>
       </div>
       <h1>${esc(g.title)}</h1>
       <div class="guide-body">
@@ -1936,14 +1930,14 @@ function buildGuidesPages() {
    ============================================================================ */
 function buildSitemap() {
   const urls = [
-    { loc: "https://motawazi.com/", lastmod: TODAY, changefreq: "weekly", priority: "1.0" },
-    { loc: "https://motawazi.com/specialists", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
-    { loc: "https://motawazi.com/calculator", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
-    { loc: "https://motawazi.com/bmi", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
-    { loc: "https://motawazi.com/calories", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
-    { loc: "https://motawazi.com/guides", lastmod: TODAY, changefreq: "weekly", priority: "0.9" },
-    { loc: "https://motawazi.com/stories", lastmod: TODAY, changefreq: "monthly", priority: "0.9" },
-    { loc: "https://motawazi.com/start", lastmod: TODAY, changefreq: "monthly", priority: "0.85" }
+    { loc: "https://motawazen.com/", lastmod: TODAY, changefreq: "weekly", priority: "1.0" },
+    { loc: "https://motawazen.com/specialists", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
+    { loc: "https://motawazen.com/calculator", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
+    { loc: "https://motawazen.com/bmi", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
+    { loc: "https://motawazen.com/calories", lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
+    { loc: "https://motawazen.com/guides", lastmod: TODAY, changefreq: "weekly", priority: "0.9" },
+    { loc: "https://motawazen.com/stories", lastmod: TODAY, changefreq: "monthly", priority: "0.9" },
+    { loc: "https://motawazen.com/start", lastmod: TODAY, changefreq: "monthly", priority: "0.85" }
   ];
 
   const SPECS_CONFIG_PATH = path.join(ROOT, "config", "specialists.demo.json");
@@ -1953,7 +1947,7 @@ function buildSitemap() {
       (Array.isArray(specs) ? specs : []).forEach((s) => {
         if (s && !s.hidden && s.is_demo !== true && s.slug) {
           urls.push({
-            loc: `https://motawazi.com/specialists/${s.slug}`,
+            loc: `https://motawazen.com/specialists/${s.slug}`,
             lastmod: TODAY,
             changefreq: "weekly",
             priority: "0.9"
@@ -1965,7 +1959,7 @@ function buildSitemap() {
 
   GUIDES.forEach((g) => {
     urls.push({
-      loc: `https://motawazi.com/guides/${g.slug}`,
+      loc: `https://motawazen.com/guides/${g.slug}`,
       lastmod: TODAY,
       changefreq: "monthly",
       priority: "0.9"
@@ -1974,7 +1968,7 @@ function buildSitemap() {
 
   SEO_CATEGORIES.forEach((cat) => {
     urls.push({
-      loc: `https://motawazi.com/calories/category/${cat.slug}`,
+      loc: `https://motawazen.com/calories/category/${cat.slug}`,
       lastmod: TODAY,
       changefreq: "weekly",
       priority: "0.85"
@@ -1983,7 +1977,7 @@ function buildSitemap() {
 
   allMeals.forEach((meal) => {
     urls.push({
-      loc: `https://motawazi.com/calories/${meal.slug}`,
+      loc: `https://motawazen.com/calories/${meal.slug}`,
       lastmod: TODAY,
       changefreq: "monthly",
       priority: "0.75"
@@ -1991,8 +1985,8 @@ function buildSitemap() {
   });
 
   urls.push(
-    { loc: "https://motawazi.com/terms", lastmod: "2026-11-26", changefreq: "yearly", priority: "0.4" },
-    { loc: "https://motawazi.com/privacy", lastmod: "2026-11-26", changefreq: "yearly", priority: "0.4" }
+    { loc: "https://motawazen.com/terms", lastmod: "2026-11-26", changefreq: "yearly", priority: "0.4" },
+    { loc: "https://motawazen.com/privacy", lastmod: "2026-11-26", changefreq: "yearly", priority: "0.4" }
   );
 
   const xml =
@@ -2026,7 +2020,7 @@ function buildStaticSpecialistPages() {
   (Array.isArray(specs) ? specs : []).forEach((s) => {
     if (!s || s.hidden || !s.slug) return;
     const isDemo = s.is_demo === true;
-    const canonical = `https://motawazi.com/specialists/${encodeURIComponent(s.slug)}`;
+    const canonical = `https://motawazen.com/specialists/${encodeURIComponent(s.slug)}`;
     const robots = isDemo ? "noindex, nofollow" : "index, follow";
     const startUrl = `/start?specialist=${encodeURIComponent(s.id)}`;
     const tagsHtml = (Array.isArray(s.specialties) ? s.specialties : [])
@@ -2039,9 +2033,9 @@ function buildStaticSpecialistPages() {
       name: s.name,
       jobTitle: s.title || "أخصائي تغذية",
       description: s.bio || "",
-      image: s.avatarUrl ? `https://motawazi.com${s.avatarUrl}` : "https://motawazi.com/og-image.jpg",
+      image: s.avatarUrl ? `https://motawazen.com${s.avatarUrl}` : "https://motawazen.com/og-image.jpg",
       url: canonical,
-      worksFor: { "@type": "Organization", name: "متوازي", url: "https://motawazi.com" }
+      worksFor: { "@type": "Organization", name: "متوازن", url: "https://motawazen.com" }
     })}</script>` : "";
 
     const html = `<!DOCTYPE html>
@@ -2050,18 +2044,19 @@ function buildStaticSpecialistPages() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="${robots}">
-<title>${esc(s.name)} — ${esc(s.title || "أخصائي تغذية")} | متوازي</title>
-<meta name="description" content="${esc(s.name)} — ${esc(s.title || "أخصائي تغذية")} في منصة متوازي: ${esc(s.bio || "")}">
+<title>${esc(s.name)} — ${esc(s.title || "أخصائي تغذية")} | متوازن</title>
+<meta name="description" content="${esc(s.name)} — ${esc(s.title || "أخصائي تغذية")} في منصة متوازن: ${esc(s.bio || "")}">
 <link rel="canonical" href="${canonical}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261126d">
+<link rel="stylesheet" href="/style.css?v=20270102a">
 ${personJsonLd}
 </head>
 <body class="app">
 <header class="app-header">
   <div class="app-header__inner">
-    <a href="/" class="logo"><span class="logo__text">متوازي</span></a>
+    <a href="/" class="logo">
+        <span class="logo__text">مُتَوازِن</span>
+      </a>
     <nav class="app-header__actions"><a href="/specialists" style="font-weight:700;text-decoration:none;color:var(--primary-dark);">كل الأخصائيين</a></nav>
   </div>
 </header>
@@ -2069,7 +2064,7 @@ ${personJsonLd}
   <a href="/specialists" style="display:inline-block;color:var(--primary-dark);font-weight:800;font-size:0.88rem;text-decoration:none;margin-bottom:14px;">→ تصفّح جميع الأخصائيين</a>
   <article class="card" style="border-radius:24px;padding:24px 20px;${isDemo ? "border:1.5px dashed #f59e0b;background:#fffdf7;" : ""}">
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
-      <div style="width:96px;height:96px;border-radius:22px;overflow:hidden;border:2.5px solid #5eead4;background:#f0fdfa;flex-shrink:0;">
+      <div style="width:96px;height:96px;border-radius:22px;overflow:hidden;border:2.5px solid #C5D9CD;background:#EEF4F0;flex-shrink:0;">
         ${s.avatarUrl ? `<img src="${esc(s.avatarUrl)}" alt="${esc(s.name)}" style="width:100%;height:100%;object-fit:cover;">` : ""}
       </div>
       <div style="flex:1;min-width:200px;">
@@ -2083,7 +2078,7 @@ ${personJsonLd}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:7px;margin:14px 0;">${tagsHtml}</div>
     <p style="line-height:1.75;color:#334155;font-size:0.94rem;">${esc(s.bio || "")}</p>
-    ${s.welcomeMessage ? `<div style="background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:18px;padding:16px 18px;margin:16px 0;line-height:1.75;font-weight:600;">${esc(s.welcomeMessage)}</div>` : ""}
+    ${s.welcomeMessage ? `<div style="background:#EEF4F0;border:1.5px solid #C5D9CD;border-radius:18px;padding:16px 18px;margin:16px 0;line-height:1.75;font-weight:600;">${esc(s.welcomeMessage)}</div>` : ""}
     <a href="${esc(startUrl)}" class="btn" style="display:block;width:100%;box-sizing:border-box;text-align:center;border-radius:14px;font-size:1.02rem;padding:14px 18px;text-decoration:none;margin-top:10px;">${s.gender === "female" ? "ابدأ جدولك معها ←" : "ابدأ جدولك معه ←"}</a>
   </article>
   <p class="disclaimer">النتائج تختلف من شخص لآخر حسب الالتزام والحالة الصحية.</p>

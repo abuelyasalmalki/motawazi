@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============================================================
-   متوازي · إشعارات الاستمارة ورابط الاعتماد المشفّر للأخصائي
+   متوازن · إشعارات الاستمارة ورابط الاعتماد المشفّر للأخصائي
    ============================================================
    يرسل ملخص الاستمارة الصحية لبريد الإدارة/الأخصائي فور إرسالها،
    مرفقاً بزر مراسلة العميل على واتساب وزر اعتماد مشفّر بـHMAC-SHA256.
@@ -65,7 +65,7 @@ function toWhatsAppUrl(phone, countryCode, clientName) {
       digits = cc + digits;
     }
   }
-  const msg = "أهلاً " + (clientName || "بك") + "، معك فريق متوازي بخصوص استمارتك الصحية وجدولك المتوازي 🌿";
+  const msg = "أهلاً " + (clientName || "بك") + "، معك فريق متوازن بخصوص استمارتك الصحية وجدولك المتوازن 🌿";
   return "https://wa.me/" + digits + "?text=" + encodeURIComponent(msg);
 }
 
@@ -111,10 +111,10 @@ function buildIntakeEmailHtml(opts) {
 
   const flagBadges = (tri.reasons || []).map((r) => LABELS.reasons[r] || r).join(" · ");
   const statusBanner = tri.flagged
-    ? `<div style="background:#fff7ed;border:1.5px solid #fed7aa;color:#9a3412;padding:12px 14px;border-radius:10px;margin-bottom:16px;font-weight:700;">
+    ? `<div style="background:#FAF4E6;border:1.5px solid #E5CE93;color:#6E511D;padding:12px 14px;border-radius:10px;margin-bottom:16px;font-weight:700;">
          ⚠️ حالة تحتاج انتباه الأخصائي: ${escHtml(flagBadges)}
        </div>`
-    : `<div style="background:#f0fdfa;border:1.5px solid #99f6e4;color:#115e59;padding:12px 14px;border-radius:10px;margin-bottom:16px;font-weight:700;">
+    : `<div style="background:#EEF4F0;border:1.5px solid #C5D9CD;color:#092B1B;padding:12px 14px;border-radius:10px;margin-bottom:16px;font-weight:700;">
          ✅ الفرز الصحي سليم (لا توجد موانع صحية مسجلة)
        </div>`;
 
@@ -129,16 +129,16 @@ function buildIntakeEmailHtml(opts) {
 
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<body style="margin:0;padding:20px;background:#f8fafc;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#0f172a;direction:rtl;text-align:right;">
+<body style="margin:0;padding:20px;background:#FAF8F5;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#0f172a;direction:rtl;text-align:right;">
   <div style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;">
-    <h2 style="margin:0 0 6px;color:#0f766e;font-size:20px;">📋 استمارة عميل جديدة — متوازي</h2>
+    <h2 style="margin:0 0 6px;color:#0D3B26;font-size:20px;">📋 استمارة عميل جديدة — مُتَوازِن</h2>
     <p style="margin:0 0 18px;color:#64748b;font-size:13px;">معرّف الحساب: <code dir="ltr">${escHtml(opts.uid)}</code></p>
 
     ${statusBanner}
 
     <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:18px;">
       <tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;width:36%;">الاسم الكريم</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;font-weight:700;">${escHtml(a.name || "—")}</td></tr>
-      ${opts.specialist && opts.specialist.name ? `<tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">الأخصائي المختار</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;font-weight:700;color:#0f766e;">${escHtml(opts.specialist.name)}${opts.specialist.is_demo ? " (نموذج تجريبي)" : ""}</td></tr>` : ""}
+      ${opts.specialist && opts.specialist.name ? `<tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">الأخصائي المختار</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;font-weight:700;color:#0D3B26;">${escHtml(opts.specialist.name)}${opts.specialist.is_demo ? " (نموذج تجريبي)" : ""}</td></tr>` : ""}
       <tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">رقم الواتساب</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;font-weight:700;" dir="ltr">${escHtml(a.phone || "—")}</td></tr>
       <tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">البريد الإلكتروني</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;" dir="ltr">${escHtml(opts.email || "—")}</td></tr>
       <tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">الدولة · الجنس · العمر</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;">${escHtml(opts.countryName || a.country)} · ${escHtml(LABELS.sex[a.sex] || a.sex)} · ${escHtml(a.age)} سنة</td></tr>
@@ -151,14 +151,14 @@ function buildIntakeEmailHtml(opts) {
       <tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;color:#64748b;">أكلات غير مفضلة / نباتي</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;">${escHtml(a.dislikes || "—")} · نباتي: ${a.vegetarian ? "نعم" : "لا"}</td></tr>
     </table>
 
-    <div style="background:#f0fdfa;border:1px solid #ccfbf1;border-radius:12px;padding:14px;margin-bottom:20px;text-align:center;">
-      <div style="font-size:13px;color:#115e59;font-weight:700;">السعرات التقديرية المحسوبة</div>
-      <div style="font-size:26px;font-weight:900;color:#0f766e;margin:4px 0;">${escHtml(calc.kcal)} سعرة / يوم</div>
+    <div style="background:#EEF4F0;border:1px solid #C5D9CD;border-radius:12px;padding:14px;margin-bottom:20px;text-align:center;">
+      <div style="font-size:13px;color:#092B1B;font-weight:700;">السعرات التقديرية المحسوبة</div>
+      <div style="font-size:26px;font-weight:900;color:#0D3B26;margin:4px 0;">${escHtml(calc.kcal)} سعرة / يوم</div>
       <div style="font-size:13px;color:#334155;">بروتين: <b>${escHtml(macros.protein)} جم</b> · كارب: <b>${escHtml(macros.carbs)} جم</b> · دهون: <b>${escHtml(macros.fat)} جم</b></div>
     </div>
 
     <div style="text-align:center;margin-top:18px;">
-      ${opts.approveUrl ? `<a href="${escHtml(opts.approveUrl)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:800;font-size:15px;padding:12px 24px;border-radius:999px;margin:6px;">✅ مراجعة واعتماد جدول العميل</a>` : ""}
+      ${opts.approveUrl ? `<a href="${escHtml(opts.approveUrl)}" style="display:inline-block;background:#0D3B26;color:#ffffff;text-decoration:none;font-weight:800;font-size:15px;padding:12px 24px;border-radius:999px;margin:6px;">✅ مراجعة واعتماد جدول العميل</a>` : ""}
       ${opts.whatsappUrl ? `<a href="${escHtml(opts.whatsappUrl)}" style="display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:800;font-size:14px;padding:12px 22px;border-radius:999px;margin:6px;">💬 مراسلة العميل على واتساب</a>` : ""}
     </div>
   </div>
@@ -174,7 +174,7 @@ async function sendResendEmail({ apiKey, from, to, subject, html }) {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      from: from || "متوازي <onboarding@resend.dev>",
+      from: from || "مُتَوازِن <onboarding@resend.dev>",
       to: [to],
       subject: subject,
       html: html
