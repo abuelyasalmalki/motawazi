@@ -1,0 +1,32 @@
+{
+  "brand": "Motawazen (مُتَوازِن)",
+  "palette": {
+    "surface": "#FAF8F5",
+    "primary": "#0D3B26",
+    "accent": "#C89F53"
+  },
+  "mealStylePrefix": "Editorial natural-light food photography on a warm cream matte linen and travertine stone surface (#FAF8F5), subtle deep forest green (#0D3B26) ceramic or linen napkin accent and understated warm muted gold (#C89F53) rim or spoon detail, authentic Saudi and Gulf home-style healthy plating, realistic measured diet portion (never oversized or greasy), crisp focus, shallow depth of field, soft morning window light, rich appetizing natural texture.",
+  "guideStylePrefix": "Clean modern editorial nutrition and lifestyle photography for a Saudi Arabic wellness platform, warm natural daylight on cream linen and light wood surface (#FAF8F5), subtle deep forest green (#0D3B26) and warm muted gold (#C89F53) styling accents, balanced Saudi home meal spread, inviting, calm, minimal clutter.",
+  "negativeRules": "STRICTLY NO text, NO Arabic or English words, NO letters, NO numbers, NO watermarks, NO logos, NO UI badges, NO calorie labels, NO hands, NO distorted cutlery, NO artificial neon lighting, NO overly oily or greasy fast-food look.",
+  "angles": {
+    "breakfast": "45-degree editorial food photography angle",
+    "lunch": "45-degree editorial food photography angle",
+    "dinner": "45-degree cozy warm editorial food angle",
+    "snack": "90-degree flat-lay overhead shot",
+    "guide": "45-degree wide editorial table composition"
+  },
+  "aspectRatio": "16:9",
+  "dimensions": {
+    "main": {
+      "width": 1200,
+      "height": 675,
+      "quality": 82
+    },
+    "thumb": {
+      "width": 480,
+      "height": 270,
+      "quality": 78
+    }
+  },
+  "styleAnchors": []
+}
