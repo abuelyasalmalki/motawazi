@@ -125,15 +125,32 @@ jobs:
           PAYMENT_READY: ${{ steps.moyasar.outputs.payment_ready }}
           SITE_ORIGIN_VAL: ${{ vars.SITE_ORIGIN || 'https://motawazen.com' }}
           NOTIFY_EMAIL_VAL: ${{ vars.NOTIFY_EMAIL || 'abuelyasalmalki@gmail.com' }}
-          RESEND_API_KEY_VAL: ${{ secrets.RESEND_API_KEY }}
-          RESEND_FROM_VAL: ${{ vars.RESEND_FROM || 'مُتَوازِن <info@motawazen.com>' }}
+          RESEND_API_KEY_VAL: ${{ secrets.RESEND_API_KEY || vars.RESEND_API_KEY }}
+          RESEND_FROM_VAL: ${{ vars.RESEND_FROM || 'Motawazen <info@motawazen.com>' }}
         run: |
+          CLEAN_RESEND_KEY="$(printf '%s' "$RESEND_API_KEY_VAL" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          HAS_RESEND_KEY="false"
+          if [ -n "$CLEAN_RESEND_KEY" ]; then
+            HAS_RESEND_KEY="true"
+          else
+            echo "::warning::متغير RESEND_API_KEY غير مضبوط أو فارغ في GitHub Secrets/Variables — لن تُرسل إيميلات الاستمارة عبر Resend!"
+          fi
+
           cat <<EOF > functions/.env
           SITE_ORIGIN="${SITE_ORIGIN_VAL}"
           NOTIFY_EMAIL="${NOTIFY_EMAIL_VAL}"
-          RESEND_API_KEY="${RESEND_API_KEY_VAL}"
+          RESEND_API_KEY="${CLEAN_RESEND_KEY}"
           RESEND_FROM="${RESEND_FROM_VAL}"
           EOF
+
+          {
+            echo "### إعدادات البريد والنطاق المُمرَّرة إلى الدوال"
+            echo "- **SITE_ORIGIN:** \`${SITE_ORIGIN_VAL}\`"
+            echo "- **NOTIFY_EMAIL:** \`${NOTIFY_EMAIL_VAL}\`"
+            echo "- **RESEND_FROM:** \`${RESEND_FROM_VAL}\`"
+            echo "- **RESEND_API_KEY مضبوط:** \`${HAS_RESEND_KEY}\`"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
 
           if [ "$PAYMENT_READY" = "true" ]; then
             TARGETS="$FULL_DEPLOY_TARGETS"

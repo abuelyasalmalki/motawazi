@@ -326,16 +326,26 @@ exports.submitIntake = onCall(
 
         const flagPrefix = tri.flagged ? "⚠️ [حالة خاصة] " : "📋 ";
         const actionLabel = isUpdate ? "تعديل استمارة" : "استمارة جديدة";
-        await Notify.sendResendEmail({
+        const fromAddr = String(cfg.RESEND_FROM.value() || "").trim() || "Motawazen <info@motawazen.com>";
+        const mailRes = await Notify.sendResendEmail({
           apiKey: apiKey,
-          from: String(cfg.RESEND_FROM.value() || "مُتَوازِن <info@motawazen.com>"),
+          from: fromAddr,
           to: notifyTo,
           subject: `${flagPrefix}${actionLabel}: ${a.name} (${a.weightKg} كجم)`,
           html: html
         });
-        logger.info("تم إرسال بريد الاستمارة للأخصائي", { uid: uid, to: notifyTo });
+        logger.info("تم إرسال بريد الاستمارة للأخصائي", {
+          uid: uid,
+          to: notifyTo,
+          from: fromAddr,
+          resendId: (mailRes && mailRes.id) || null
+        });
       } else {
-        logger.info("تخطّي إرسال بريد الاستمارة (RESEND_API_KEY غير مضبوط بعد)", { uid: uid });
+        logger.warn("تخطّي إرسال بريد الاستمارة — إعداد Resend ناقص", {
+          uid: uid,
+          hasApiKey: Boolean(apiKey),
+          hasNotifyTo: Boolean(notifyTo)
+        });
       }
     } catch (mailErr) {
       /* فشل البريد لا يعطّل حفظ استمارة العميل أبداً */

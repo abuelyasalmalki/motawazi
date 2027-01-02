@@ -27,7 +27,7 @@ const SITE_ORIGIN = defineString("SITE_ORIGIN", { default: "https://motawazen.co
 /* إعدادات إشعار استمارة العميل للأخصائي عبر البريد (Resend) — لا تُعطّل النشر إن كانت فارغة */
 const NOTIFY_EMAIL = defineString("NOTIFY_EMAIL", { default: "abuelyasalmalki@gmail.com" });
 const RESEND_API_KEY = defineString("RESEND_API_KEY", { default: "" });
-const RESEND_FROM = defineString("RESEND_FROM", { default: "مُتَوازِن <info@motawazen.com>" });
+const RESEND_FROM = defineString("RESEND_FROM", { default: "Motawazen <info@motawazen.com>" });
 
 /* 🔴 الإقليم — اجعله **إقليم Firestore نفسه** الذي تختاره عند إنشاء قاعدة
    البيانات، وإلا صارت كل قراءةٍ وكتابةٍ عبورًا بين إقليمين.
